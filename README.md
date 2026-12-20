@@ -1,0 +1,171 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/LeonardSEO/arrakit/main/docs/media/arrakit.jpg" width="100%" alt="Arrakit. Give coding agents boundaries. Get browser evidence back.">
+</p>
+
+<p align="center">
+  <a href="https://github.com/LeonardSEO/arrakit/actions/workflows/quality.yml"><img src="https://github.com/LeonardSEO/arrakit/actions/workflows/quality.yml/badge.svg?branch=main" alt="Quality workflow on main"></a>
+  <a href="https://github.com/LeonardSEO/arrakit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-12665e" alt="MIT license"></a>
+  <a href="https://github.com/LeonardSEO/arrakit/releases"><img src="https://img.shields.io/badge/npm-not%20published-525d67" alt="npm publication pending"></a>
+</p>
+
+<p align="center">
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#watch-a-feature-pass">Demo</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="https://github.com/LeonardSEO/arrakit/blob/main/docs/architecture/README.md">Architecture</a> ·
+  <a href="https://github.com/LeonardSEO/arrakit/discussions">Discussions</a>
+</p>
+
+# Arrakit
+
+**A React starter that checks what your coding agent changed and shows what worked in the browser.**
+
+Give two agents separate features. Each can add a route, UI and browser scenario without editing a shared route list. If one imports the other's private code, the architecture check fails. If the screen loses a saved invoice after reload, the browser check can catch it.
+
+## Quickstart
+
+Use Git, Node.js 22.24.0 and pnpm 10.34.6. The first release is available through GitHub. Start with a clean checkout.
+
+```sh
+git clone https://github.com/LeonardSEO/arrakit.git
+cd arrakit && pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open the URL Vite prints. The home page is deliberately empty. You choose the first feature.
+
+## Watch a feature pass
+
+<table>
+<tr>
+<td width="42%" align="center">
+<img src="https://raw.githubusercontent.com/LeonardSEO/arrakit/main/docs/media/invoices.gif" width="318" alt="Chromium saves an invoice, edits and deletes it, then recovers from an error and reloads the saved record.">
+</td>
+<td valign="top">
+
+### Did the invoice survive a reload?
+
+This recording comes from <code>pnpm verify:evidence --feature invoices</code> in a temporary project with the [invoice fixture](https://github.com/LeonardSEO/arrakit/tree/main/tooling/fixtures/invoices). It uses synthetic data and local browser storage.
+
+The [verification map](https://github.com/LeonardSEO/arrakit/blob/main/tooling/fixtures/invoices/verification.json) describes the clicks, expected messages and stored value. Playwright runs the scenario at **390 and 1280 pixels**.
+
+Run the included examples without adding any of them to your app. Install FFmpeg on your PATH for MP4 output.
+
+```sh
+pnpm browser:install
+pnpm demo
+```
+
+Look in `artifacts/verification/` for the screenshots, video, trace, assertions and build digest for each run.
+
+</td>
+</tr>
+</table>
+
+## Why Arrakit?
+
+**Features have owners.** A feature exposes its public API through `index.ts`. Importing a private module through a re-export still fails the graph check. Only the feature's storage owner can write its local key.
+
+**The rules run even when an agent skips the instructions.** Strict TypeScript, typed ESLint and architecture checks run through `pnpm check`. A direct React effect in product code triggers [a diagnostic with alternatives](https://github.com/LeonardSEO/arrakit/blob/main/docs/rules/no-direct-use-effect.md). An adapter exception needs a specific file, API and reason.
+
+**A clickable screen needs a behavioral check.** The generated page starts with a heading assertion. When you add a supported interactive control, add a user action and a specific result to the map. A heading alone will no longer pass.
+
+### How it compares
+
+| When you need to… | Plain React + Vite | Arrakit |
+| --- | --- | --- |
+| Add a screen | Choose a router and registration convention | Generate a feature folder and discover it automatically |
+| Keep a feature private | Define and configure import rules | Check public entry points, cycles and storage ownership |
+| Review an agent's work | Set up browser checks and reporting | Run the feature map and inspect a trace or recording |
+| Start small | Use the default starter files | Start with an empty app and the full set of checks |
+
+The extra checks take time. In the [local comparison](https://github.com/LeonardSEO/arrakit/blob/main/tooling/evals/README.md), Arrakit caught all ten seeded violations and the reference configuration caught two. Eight cases targeted Arrakit policies. This measures rule coverage on a selected sample. Agent productivity remains unmeasured.
+
+## Build your first feature
+
+```sh
+pnpm feature:create orders
+pnpm check
+pnpm verify:feature orders
+```
+
+The generator writes three files under `apps/web/src/features/orders/`. Open `/orders` in the running app.
+
+| File | Responsibility |
+| --- | --- |
+| `entrypoint.ts` | Navigation title. The folder name supplies the route. |
+| `view.tsx` | Lazy-loaded React screen. |
+| `verification.json` | Actions, expected results and test data. |
+
+Add domain logic, an API client or a storage owner when the feature needs one. See the [dashboard race condition](https://github.com/LeonardSEO/arrakit/tree/main/tooling/fixtures/dashboard) for a test that deliberately delivers the oldest response last.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Start Vite |
+| `pnpm feature:create <slug>` | Generate an isolated feature |
+| `pnpm check` | Check policy integrity, types, lint, dependency graphs, tests and dead code |
+| `pnpm build` | Build for production and report React Compiler coverage |
+| `pnpm browser:install` | Install the matching Chromium version |
+| `pnpm verify` | Run the production app and every discovered map in Chromium |
+| `pnpm verify:feature <slug>` | Run one feature at both widths |
+| `pnpm verify:evidence` | Add screenshots, trace and video to the reports |
+| `pnpm demo` | Exercise invoices, settings and dashboard in an isolated copy |
+| `pnpm smoke` | Pack, install offline, create a feature and check intentional violations |
+
+<details>
+<summary>Maintenance and evaluation commands</summary>
+
+| Command | Scope |
+| --- | --- |
+| `pnpm agents:link` | Link project skills for Claude Code and OpenCode |
+| `pnpm hooks` | Opt into Lefthook after reviewing the Git hooks path |
+| `pnpm format` | Format authored code with Oxfmt |
+| `pnpm mutate` | Run Stryker on the core package |
+| `pnpm pack:local` | Prepare local tarballs and inspect their contents |
+| `pnpm benchmark` | Exercise concurrent generators and prepare the agent study schedule |
+| `pnpm benchmark:compare` | Compare static controls on identical source batches |
+| `pnpm benchmark:report results.json` | Validate paired agent measurements |
+| `pnpm research:catalog` | Regenerate the effective TypeScript and ESLint inventory |
+| `pnpm research:extract` | Rebuild the pstack candidate index |
+
+</details>
+
+## FAQ
+
+### Can I use this in an existing project?
+
+Yes. Set `arrakit_root` to the absolute path of this checkout. From your project, preview the proposed audit baseline first.
+
+```sh
+node "$arrakit_root/packages/cli/index.js" init
+node "$arrakit_root/packages/cli/index.js" init --apply
+node "$arrakit_root/packages/cli/index.js" audit
+```
+
+Review `.arrakit.json` before tracking it. The audit supports `src` and `apps/web/src`. It keeps existing ESLint and package configuration intact. Review resolved fingerprints before removing them from the baseline.
+
+### Can I generate a separate project?
+
+Run `node packages/create-arrakit/index.js ../my-app` in this checkout. Use a new directory. Pass `--no-install` to defer installation. The generator copies the distribution list and locked skills, so it leaves your own features behind.
+
+### Do I need a particular AI agent?
+
+No. The checks run locally without model credentials. [AGENTS.md](https://github.com/LeonardSEO/arrakit/blob/main/AGENTS.md) is the shared entry point. Codex reads `.agents/skills`. Claude Code and OpenCode can use the optional links. Cursor has a project rule. In T3 Code, check discovery with the selected provider.
+
+### Can I install just the skills?
+
+Run `node "$arrakit_root/packages/skills/index.js"` in the target project to preview the files. Add `--apply` to install. Conflicts stop installation. To roll back, remove only newly created files after checking for local edits. The [notices](https://github.com/LeonardSEO/arrakit/blob/main/THIRD_PARTY_NOTICES.md) list the sources and exclusions.
+
+### What does a passing check prove?
+
+It covers the configured rules and the behavior you described. Chromium runs automated accessibility checks, but keyboard usability and assistive technology still need human review. The examples use local or mocked data. Verify your real backend separately.
+
+## Contributing
+
+Start with a reproducible failure. For a new rule, include a case it must reject and one it must allow. Read the [contribution guide](https://github.com/LeonardSEO/arrakit/blob/main/CONTRIBUTING.md) and [release checklist](https://github.com/LeonardSEO/arrakit/blob/main/docs/RELEASE.md). The [research notes](https://github.com/LeonardSEO/arrakit/blob/main/research/findings.md) distinguish Lauren Tan's public work on Dune from Arrakit's own decisions.
+
+## License
+
+[MIT](https://github.com/LeonardSEO/arrakit/blob/main/LICENSE) for Arrakit's original code. Bundled skills and media retain [their own licenses and credits](https://github.com/LeonardSEO/arrakit/blob/main/THIRD_PARTY_NOTICES.md).
