@@ -1,0 +1,944 @@
+[
+  {
+    "title": "Enforced Architecture",
+    "url": "https://github.com/GLips/enforced-architecture/tree/5dc47eab23799ba4674bc0e2d8aa46862ea80859",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "Harness",
+    "url": "https://github.com/YunosukeYoshino/harness/tree/0d5f4de5498284211b6423bf01dcccaeadabe9ce",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "Antidrift",
+    "url": "https://github.com/joedeleeuw/antidrift/tree/a84755638ea74f8d1f3ec052e2072cedfb0a7cef",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "Agentic React Express TS",
+    "url": "https://github.com/Avinava/agentic-react-express-ts/tree/f1b9a85b379cdb74d18bf93646fc2968a031d4ae",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "Agent Harness Starter",
+    "url": "https://github.com/kim-dongho/agent-harness-starter/tree/c259127d7284caa2ea464aa0b87865f0d2c52cbb",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "Bulletproof React",
+    "url": "https://github.com/alan2207/bulletproof-react/tree/9506629ed003a561c6627735480cce4994244bb4",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "testopzet",
+    "url": "https://github.com/GLips/enforced-architecture/blob/5dc47eab23799ba4674bc0e2d8aa46862ea80859/harness/README.md",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "Feature visibility",
+    "url": "https://github.com/GLips/enforced-architecture/blob/5dc47eab23799ba4674bc0e2d8aa46862ea80859/skills/enforced-architecture/references/lint/structural/api/feature-visibility.ts",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "Dependency Cruiser",
+    "url": "https://github.com/YunosukeYoshino/harness/blob/0d5f4de5498284211b6423bf01dcccaeadabe9ce/.dependency-cruiser.cjs",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "CI",
+    "url": "https://github.com/YunosukeYoshino/harness/blob/0d5f4de5498284211b6423bf01dcccaeadabe9ce/.github/workflows/ci.yml",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "licentietekst",
+    "url": "https://github.com/YunosukeYoshino/harness/blob/0d5f4de5498284211b6423bf01dcccaeadabe9ce/LICENSE",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "Selectie per engine",
+    "url": "https://github.com/joedeleeuw/antidrift/blob/a84755638ea74f8d1f3ec052e2072cedfb0a7cef/src/oxlint-config/select-rules.js",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "NOTICE",
+    "url": "https://github.com/joedeleeuw/antidrift/blob/a84755638ea74f8d1f3ec052e2072cedfb0a7cef/NOTICE",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "zes parallelle pre-commitjobs",
+    "url": "https://github.com/Avinava/agentic-react-express-ts/blob/f1b9a85b379cdb74d18bf93646fc2968a031d4ae/lefthook.yml",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "Consistente type-imports",
+    "url": "https://github.com/Avinava/agentic-react-express-ts/blob/f1b9a85b379cdb74d18bf93646fc2968a031d4ae/eslint.config.js#L44-L78",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "Init",
+    "url": "https://github.com/kim-dongho/agent-harness-starter/blob/c259127d7284caa2ea464aa0b87865f0d2c52cbb/src/commands/init.ts",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "één route",
+    "url": "https://github.com/alan2207/bulletproof-react/blob/9506629ed003a561c6627735480cce4994244bb4/apps/react-vite/src/app/routes/app/discussions/discussion.tsx",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "ESLint-configuratie",
+    "url": "https://github.com/alan2207/bulletproof-react/blob/9506629ed003a561c6627735480cce4994244bb4/apps/react-vite/.eslintrc.cjs#L46-L83",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "structuurgids",
+    "url": "https://github.com/alan2207/bulletproof-react/blob/9506629ed003a561c6627735480cce4994244bb4/docs/project-structure.md#L61-L65",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "Oxlint-plugin",
+    "url": "https://github.com/GLips/enforced-architecture/blob/5dc47eab23799ba4674bc0e2d8aa46862ea80859/skills/enforced-architecture/references/lint/oxlint/plugin.ts",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "structurele register",
+    "url": "https://github.com/GLips/enforced-architecture/blob/5dc47eab23799ba4674bc0e2d8aa46862ea80859/skills/enforced-architecture/references/lint/structural/registry.ts",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "asynchrone effectregel",
+    "url": "https://github.com/GLips/enforced-architecture/blob/5dc47eab23799ba4674bc0e2d8aa46862ea80859/skills/enforced-architecture/references/lint/oxlint/react/no-async-effect.ts",
+    "snapshot": "2026-12-20",
+    "analysis": "comparison-matrix.md"
+  },
+  {
+    "title": "officiële boom 0.15.51",
+    "url": "https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "documentatie",
+    "url": "https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/docs",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "Benny-skills",
+    "url": "https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/automations/benny",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "LeonardSEO 1566fa0",
+    "url": "https://github.com/LeonardSEO/pstack-for-codex/tree/1566fa0074ffa0a18f3a1293f91fcbd8846afb93/plugins/pstack-for-codex",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "De pin",
+    "url": "https://github.com/LeonardSEO/pstack-for-codex/blob/1566fa0074ffa0a18f3a1293f91fcbd8846afb93/upstream.json",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "MIT-reviewskill uit Cursor Team Kit",
+    "url": "https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/cursor-team-kit/skills/thermo-nuclear-code-quality-review",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "lokale aanvullende licentie",
+    "url": "https://github.com/LeonardSEO/pstack-for-codex/blob/1566fa0074ffa0a18f3a1293f91fcbd8846afb93/plugins/pstack-for-codex/LICENSE-MITNC",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "skills",
+    "url": "https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "architect",
+    "url": "https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/architect",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "correct",
+    "url": "https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/correct",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "Codex-contract",
+    "url": "https://github.com/LeonardSEO/pstack-for-codex/blob/1566fa0074ffa0a18f3a1293f91fcbd8846afb93/plugins/pstack-for-codex/CODEX-RUNTIME.md#L13-L21",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "setup-pstack",
+    "url": "https://github.com/LeonardSEO/pstack-for-codex/blob/1566fa0074ffa0a18f3a1293f91fcbd8846afb93/plugins/pstack-for-codex/skills/setup-pstack/SKILL.md#L53",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "22 playbooks",
+    "url": "https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/poteto-mode/playbooks",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "Eval",
+    "url": "https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/poteto-mode/playbooks/eval.md",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "Officiële generator",
+    "url": "https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/scripts/generate-pstack-harness-trees.mjs",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "Pstack Claude",
+    "url": "https://github.com/michael-denyer/pstack-claude/tree/ef14a979d2c0769e98d11ec2d45ac0a41ceaea6c",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "Portable Skills",
+    "url": "https://github.com/pasevin/pstack-portable-skills/tree/74a304705e9cbf7921ce897af3e1d1ebf0e46aa7",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "T3 Pstack",
+    "url": "https://github.com/chhoumann/t3-pstack/tree/5055ebb2ee86696634477f81e5d1204ed6996f4d",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "Pstack T3",
+    "url": "https://github.com/mariusflorescu/pstack-t3/tree/cdb933132dad52ff1fc94e3d58648aa1435ce8cd",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "Open Pstack",
+    "url": "https://github.com/ericlitman/open-pstack/tree/30383d5d8f5ed519fb80950d89485aaf4e782900",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/pstack/README.md"
+  },
+  {
+    "title": "publieke lijst van poteto",
+    "url": "https://github.com/poteto?tab=repositories",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "verification-skill-example",
+    "url": "https://github.com/poteto/verification-skill-example/tree/d5abe70d0d8c671672b6cef4069363f26c488feb",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "index",
+    "url": "https://github.com/poteto/verification-skill-example/blob/d5abe70d0d8c671672b6cef4069363f26c488feb/.cursor/skills/verify-atlas/references/features/README.md",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "Noodle",
+    "url": "https://github.com/poteto/noodle/tree/82d2921c52370f23f29086de81ccfb600939c037/ui",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "React Compiler",
+    "url": "https://github.com/poteto/noodle/commit/75517633cba57ce704b476451fbcbda2ffb3f5a6",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "strict TypeScript, Oxlint en Oxfmt",
+    "url": "https://github.com/poteto/noodle/commit/a38b5dbbc3efcec356b5b4050545a19fb7fb8161",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "uitsluiting van gegenereerde routercode",
+    "url": "https://github.com/poteto/noodle/commit/ed08cd9d39b49568b0d96fafddf9a00bd33f4f24",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "lintconfiguratie",
+    "url": "https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/ui/.oxlintrc.json",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "WebSocket-synchronisatie",
+    "url": "https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/ui/src/routes/__root.tsx#L58-L62",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "Grensvalidatie",
+    "url": "https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/brain/principles/boundary-discipline.md",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "verouderde HTTP-data na een WebSocket-update",
+    "url": "https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/ui/src/client/snapshot-freshness.test.ts",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "de herstelmeldingen in het Go-script",
+    "url": "https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/scripts/lint-arch.sh",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "CI",
+    "url": "https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/.github/workflows/test.yml",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "Brainmaxxing",
+    "url": "https://github.com/poteto/brainmaxxing/tree/ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "How",
+    "url": "https://github.com/poteto/how/tree/b1ef42969ea7a2bb50aa26c2480274828a0385e7",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "Hiring Without Whiteboards",
+    "url": "https://github.com/poteto/hiring-without-whiteboards/blob/cd113af70fca95241cffe8ac7bfb3fd6d40bef9d/.github/workflows/node.js.yml",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "eigen Remark-regel",
+    "url": "https://github.com/poteto/remark-lint-hiring-without-whiteboards-links/blob/5148f4c6fef6e03c48f19e533a40ba2482fca38d/lib/item-link.js",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "Tape",
+    "url": "https://github.com/poteto/remark-lint-hiring-without-whiteboards-links/blob/5148f4c6fef6e03c48f19e533a40ba2482fca38d/test.js",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "haar artikel over type narrowing",
+    "url": "https://www.no.lol/2019-12-27-type-narrowing/",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "validated-proxy",
+    "url": "https://github.com/poteto/validated-proxy",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "reproductie met Next.js",
+    "url": "https://github.com/poteto/react-compiler-styled-jsx/commit/59823742864c6a087cf689fa5ee3db06c8bc0bdb",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "React-review op diagnostiek",
+    "url": "https://github.com/react/react/pull/33296#discussion_r2096445114",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "Negatieve invoer",
+    "url": "https://github.com/react/react/pull/33089#discussion_r2071848859",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "uitvoerbare voorbeelden",
+    "url": "https://github.com/react/react/pull/34557#discussion_r2373154803",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "invarianten",
+    "url": "https://github.com/react/react/pull/33045#discussion_r2069030190",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "Benchmark",
+    "url": "https://github.com/react/react/pull/33074#discussion_r2069544521",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "cachegebruik",
+    "url": "https://github.com/react/react/pull/34176#discussion_r2288975596",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "Ongebruikte opt-outs",
+    "url": "https://github.com/react/react/pull/30721",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "presets",
+    "url": "https://github.com/react/react/pull/34757",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "useMemo zonder return",
+    "url": "https://github.com/react/react/pull/33990",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "use in try/catch",
+    "url": "https://github.com/react/react/pull/34040",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "Het post-await-geval",
+    "url": "https://github.com/react/react/pull/36734",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "migratievoorstel",
+    "url": "https://github.com/react/react/issues/32571",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "publicatie van Compiler v1",
+    "url": "https://github.com/reactjs/react.dev/pull/8065",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "platformonderhoud in React Native",
+    "url": "https://github.com/react/react-native/commit/8c9c402baf71f7a9aef9f7ebefcc4230054cc57e",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "pstack #573",
+    "url": "https://github.com/cursor/plugins/pull/573",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "#633",
+    "url": "https://github.com/cursor/plugins/pull/633",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "#721",
+    "url": "https://github.com/cursor/plugins/pull/721",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/poteto-repositories/README.md"
+  },
+  {
+    "title": "All Code Is Slop (Except Mine)",
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=122s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "AI Engineer",
+    "url": "https://ai.engineer/code/2026/talks/lauren-tan",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "156 ondertitelregels",
+    "url": "https://talks.tomv.uk/transcripts/O_zcc6Xl12g",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "50 gepubliceerde beelden",
+    "url": "https://shared.btbytes.com/2026/all-code-is-slop-except-mine.html",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "How Cursor Turned AI Agents Into Better Engineers",
+    "url": "https://maven.com/p/e23d9c/how-cursor-turned-ai-agents-into-better-engineers",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "YouTube-opname",
+    "url": "https://www.youtube.com/watch?v=ONeM6YDmvqA&t=2840s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "LIVE met Matt Pocock",
+    "url": "https://www.youtube.com/watch?v=MN9dGgmLyso",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "Eerder archief",
+    "url": "https://github.com/pySam1459/software-factory-notes/tree/b1390dc82c1ac4e9e02df1330ad1cc923e47fd11/poteto-advice/raw/transcripts",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "Lauren Tan AI Agent Development Workflow",
+    "url": "https://www.youtube.com/watch?v=OLYuAekOBeA",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "hoofdstukoverzicht",
+    "url": "https://pogovet.com/youtube/lauren-tan-ai-agent-development-workflow",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "How I Merged 1000 PRs in a Month",
+    "url": "https://tobysguide.com/episodes/2026-08-24-lauren-tan-1000-prs-with-agents/",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "Gekoppelde X-opname",
+    "url": "https://x.com/Michaelzsguo/status/2092578668316864525",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "Aanvullende eigen voordracht van Lauren",
+    "url": "https://x.com/poteto/status/2102050467505430555",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "02:03–02:59",
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=123s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "slide 9",
+    "url": "https://shared.btbytes.com/2026/all-code-is-slop-except-mine.html#s9",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "03:01–04:51",
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=181s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "05:00–05:25",
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=300s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "slide 18",
+    "url": "https://shared.btbytes.com/2026/all-code-is-slop-except-mine.html#s18",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "05:26–06:02",
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=326s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "05:52",
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=352s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "06:10–06:46",
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=370s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "slide 21",
+    "url": "https://shared.btbytes.com/2026/all-code-is-slop-except-mine.html#s21",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "06:56–08:12",
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=416s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "slide 23",
+    "url": "https://shared.btbytes.com/2026/all-code-is-slop-except-mine.html#s23",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "08:20–09:23",
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=500s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "09:40–10:37",
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=580s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "slide 28",
+    "url": "https://shared.btbytes.com/2026/all-code-is-slop-except-mine.html#s28",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "10:50–11:45",
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=650s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "11:51–12:22",
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=711s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "12:54–13:18",
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=774s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "13:32–14:51",
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=812s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "slide 40",
+    "url": "https://shared.btbytes.com/2026/all-code-is-slop-except-mine.html#s40",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "15:11–16:44",
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=911s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "Workshop 41:10, 45:54 en 47:20",
+    "url": "https://www.youtube.com/watch?v=ONeM6YDmvqA&t=2840s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "Eigen voordracht op X",
+    "url": "https://x.com/poteto/status/2102050467505430555",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "Workshop 12:19–14:37",
+    "url": "https://www.youtube.com/watch?v=ONeM6YDmvqA&t=739s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "21:18–24:00",
+    "url": "https://www.youtube.com/watch?v=ONeM6YDmvqA&t=1278s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "41:26–42:15",
+    "url": "https://www.youtube.com/watch?v=ONeM6YDmvqA&t=2486s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "44:45–48:48",
+    "url": "https://www.youtube.com/watch?v=ONeM6YDmvqA&t=2685s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "50:06",
+    "url": "https://www.youtube.com/watch?v=ONeM6YDmvqA&t=3006s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "Pocock 30:10–31:18",
+    "url": "https://www.youtube.com/watch?v=MN9dGgmLyso&t=1810s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "44:52–45:23",
+    "url": "https://www.youtube.com/watch?v=MN9dGgmLyso&t=2692s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "53:56–56:48",
+    "url": "https://www.youtube.com/watch?v=MN9dGgmLyso&t=3236s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "Tech Bridge 01:14–03:56",
+    "url": "https://www.youtube.com/watch?v=OLYuAekOBeA&t=74s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "04:35–06:19",
+    "url": "https://www.youtube.com/watch?v=OLYuAekOBeA&t=275s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "08:06–10:37",
+    "url": "https://www.youtube.com/watch?v=OLYuAekOBeA&t=486s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "Lauren over React en StyleX",
+    "url": "https://x.com/poteto/status/2089227731305464150",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "Haar ontwerp vanuit een tutorial",
+    "url": "https://x.com/poteto/status/2097732320606507506",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "De piramide op X",
+    "url": "https://x.com/poteto/status/2111133080526495985",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "Pstack en verificatie",
+    "url": "https://x.com/poteto/status/2094457600259842065",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "structurele correcties",
+    "url": "https://x.com/poteto/status/2090546476464451907",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "interviewindex",
+    "url": "https://poteto.fyi/en/interviews",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "React Compiler 1.0",
+    "url": "https://react.dev/blog/2025/10/07/react-compiler-1",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/interviews/README.md"
+  },
+  {
+    "title": "workshop op 47:20",
+    "url": "https://www.youtube.com/watch?v=ONeM6YDmvqA&t=2840s",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "Laurens eigen voordracht op 29:16–29:23",
+    "url": "https://x.com/poteto/status/2102050467505430555",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "gist van Cantue35",
+    "url": "https://gist.github.com/Cantue35/6bc5b6a3c8f04fdaa1d8501afc5272c7",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "kortere weergave van michaelaflores",
+    "url": "https://gist.github.com/michaelaflores/5bfed43ea91f89f425be0915c025d2d6",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "Agent Ready",
+    "url": "https://github.com/RayFernando1337/agent-ready/tree/22e71b0",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "Dune Contract",
+    "url": "https://github.com/RayFernando1337/agent-ready/blob/22e71b0/references/dune-contract.md",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "Korallis Skills Collection",
+    "url": "https://github.com/korallis/skills-collection/tree/325fd07/scaffolding",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "How to Build a Software Factory",
+    "url": "https://www.benclmnt.com/slides/software-factory-talk/",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "poteto-kit",
+    "url": "https://github.com/epistex-dev/poteto-kit/tree/7d0e29008d567d6f2516771a1cf6e980dab80958/example",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "Discovery",
+    "url": "https://github.com/epistex-dev/poteto-kit/blob/7d0e290/example/src/framework/discover.ts",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "Dekking",
+    "url": "https://github.com/epistex-dev/poteto-kit/blob/7d0e290/example/scripts/verify-coverage.ts",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "Marram",
+    "url": "https://github.com/raresportan/marram/tree/a4c5303/packages/marram",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "Dunst",
+    "url": "https://github.com/drsh4dow/dunst/tree/64ca8ba/templates",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "K-pi",
+    "url": "https://github.com/korallis/K-pi/blob/c2b3920/test/dune-fixtures.test.ts",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "Kotlin en Angular",
+    "url": "https://github.com/ruufimon/agent-friendly-architecture/blob/871fe15/docs/GUARDRAILS.md",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": ".NET Roslyn",
+    "url": "https://github.com/tobiasesquivel/full-stack-template/tree/e58e7a8/dune",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "Agent Kanban",
+    "url": "https://github.com/zonuko/agent-kanban/blob/277c1d7/tools/eslint-plugin-slop-guard/index.mjs",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "feature-map",
+    "url": "https://github.com/nicoliniyo/feature-map/tree/93b2ec0/evals",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "Touch Grass",
+    "url": "https://github.com/Brgraul/touch-grass/tree/b4495a0",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "AI Engineer-profiel",
+    "url": "https://ai.engineer/speakers/lauren-tan",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "Laurens uitleg over structurele grenzen",
+    "url": "https://x.com/poteto/status/2078527882499150286",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "haar opmerking over automatisering",
+    "url": "https://x.com/poteto/status/2118613050462728659",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "bronindex",
+    "url": "https://poteto.fyi/en/sources/",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  },
+  {
+    "title": "GitHubs richtlijnen over hergebruik",
+    "url": "https://docs.github.com/en/get-started/learning-to-code/reusing-other-peoples-code-in-your-projects",
+    "snapshot": "2026-12-20",
+    "analysis": "sources/dune-reconstructions/README.md"
+  }
+]

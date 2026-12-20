@@ -1,0 +1,135 @@
+[
+  {
+    "id": "verification/feature-map",
+    "category": "verification",
+    "description": "A route needs observable expectations.",
+    "severity": "error",
+    "origin": "documented-dune",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=580s",
+      "timestamp": "09:40"
+    },
+    "enforcement": "playwright",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Record an expected end state and a path."
+    ],
+    "bad": "steps = []",
+    "good": "steps = [[\"expect\",\"Orders\"]]",
+    "test": "tooling/tests/architecture.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "verification/evidence",
+    "category": "verification",
+    "description": "Bind evidence to the built assets and scenario.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#verification"
+    },
+    "enforcement": "playwright",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Run pnpm verify:evidence."
+    ],
+    "bad": "Screenshot alone",
+    "good": "Assertions and build digest",
+    "test": "packages/verify/index.js",
+    "status": "implemented"
+  },
+  {
+    "id": "verification/browser",
+    "category": "verification",
+    "description": "Check keyboard navigation, layout, console, requests and accessibility.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#verification"
+    },
+    "enforcement": "playwright",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Correct the observed failure before acceptance."
+    ],
+    "bad": "Page renders with script errors",
+    "good": "Clean desktop and mobile traces",
+    "test": "packages/verify/index.js",
+    "status": "implemented"
+  },
+  {
+    "id": "verification/persistence",
+    "category": "verification",
+    "description": "Reload after a write and test recovery.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#verification"
+    },
+    "enforcement": "playwright",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Add reload and explicit postconditions."
+    ],
+    "bad": "Confirmation toast alone",
+    "good": "Reloaded row and checked storage value",
+    "test": "tooling/fixtures/invoices/verification.json",
+    "status": "implemented"
+  },
+  {
+    "id": "verification/interactive-result",
+    "category": "verification",
+    "description": "An interactive feature needs a user action and a specific postcondition.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0002-controls.md#runtime"
+    },
+    "enforcement": "playwright",
+    "scope": [
+      "apps/web/src/features/*/verification.json"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Add click, fill or press followed by an observable result."
+    ],
+    "bad": "Heading only on an editable screen",
+    "good": "Save, reload, then assert the persisted row",
+    "test": "tooling/tests/architecture.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "verification/response-order",
+    "category": "verification",
+    "description": "Every declared test response must be delivered exactly once.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0002-controls.md#runtime"
+    },
+    "enforcement": "playwright",
+    "scope": [
+      "apps/web/src/features/*/verification.json"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Declare same-origin /api/ mock bodies and numbered respond steps."
+    ],
+    "bad": "Unchecked stale update",
+    "good": "Show the newest result after the older response arrives",
+    "test": "tooling/tests/architecture.test.js",
+    "status": "implemented"
+  }
+]

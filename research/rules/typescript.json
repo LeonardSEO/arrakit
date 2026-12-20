@@ -1,0 +1,178 @@
+[
+  {
+    "id": "typescript/strict",
+    "category": "typescript",
+    "description": "Enable strict null checks and prevent implicit any.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#typescript"
+    },
+    "enforcement": "tsc",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Describe the domain type."
+    ],
+    "bad": "function id(x) { return x }",
+    "good": "function id(x: string) { return x }",
+    "test": "tooling/tests/policy.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "typescript/optional",
+    "category": "typescript",
+    "description": "Distinguish a missing property from undefined.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#typescript"
+    },
+    "enforcement": "tsc",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Omit absent keys."
+    ],
+    "bad": "{name: undefined} for name?: string",
+    "good": "{}",
+    "test": "tooling/tests/policy.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "typescript/indexed",
+    "category": "typescript",
+    "description": "Guard access by index.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#typescript"
+    },
+    "enforcement": "tsc",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Handle absence explicitly."
+    ],
+    "bad": "items[0].id",
+    "good": "items[0]?.id",
+    "test": "tooling/tests/policy.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "typescript/assertions",
+    "category": "typescript",
+    "description": "Avoid assertions and non-null overrides.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#typescript"
+    },
+    "enforcement": "eslint",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Validate the boundary and narrow the type."
+    ],
+    "bad": "value as User",
+    "good": "if (isUser(value)) return value",
+    "test": "tooling/tests/policy.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "typescript/any",
+    "category": "typescript",
+    "description": "Reject explicit any and unsafe operations.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#typescript"
+    },
+    "enforcement": "eslint",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Parse unknown input before use."
+    ],
+    "bad": "data: any",
+    "good": "data: unknown",
+    "test": "tooling/tests/policy.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "typescript/promises",
+    "category": "typescript",
+    "description": "Handle promise rejections.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#typescript"
+    },
+    "enforcement": "eslint",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Await the operation and handle failure."
+    ],
+    "bad": "save()",
+    "good": "await save()",
+    "test": "tooling/tests/policy.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "typescript/exhaustive",
+    "category": "typescript",
+    "description": "Cover every branch of a union switch.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#typescript"
+    },
+    "enforcement": "eslint",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Add missing variants."
+    ],
+    "bad": "switch without failed",
+    "good": "switch handles saved and failed",
+    "test": "tooling/tests/policy.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "typescript/empty-catch",
+    "category": "typescript",
+    "description": "Avoid empty catch bodies.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#typescript"
+    },
+    "enforcement": "eslint",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Propagate or return an explicit failure."
+    ],
+    "bad": "catch {}",
+    "good": "catch { return {kind:\"failed\"} }",
+    "test": "tooling/tests/policy.test.js",
+    "status": "implemented"
+  }
+]

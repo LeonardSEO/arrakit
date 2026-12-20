@@ -1,0 +1,1 @@
+[Unslop](https://github.com/heydamir/unslop/tree/896748a3220f50b16070b065941d9abba9e9b4f3/skills/unslop) by [Damir Sokolovsky](https://heydamir.design/unslop), adapted by Arrakit to use the skill identifier and display name Unslop Design under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

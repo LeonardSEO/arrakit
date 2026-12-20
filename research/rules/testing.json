@@ -1,0 +1,94 @@
+[
+  {
+    "id": "testing/idempotent",
+    "category": "testing",
+    "description": "Repeated invoice commands must converge.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#testing"
+    },
+    "enforcement": "vitest",
+    "scope": [
+      "tooling/**",
+      "apps/web/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Compare normalized references before writing."
+    ],
+    "bad": "Two rows after replay",
+    "good": "One saved, one duplicate",
+    "test": "tooling/tests/core.spec.ts",
+    "status": "implemented"
+  },
+  {
+    "id": "testing/coverage",
+    "category": "testing",
+    "description": "Reject focused or disabled tests, skipped and TODO runner results, lost case titles and removed map assertions at a PR merge base.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#testing"
+    },
+    "enforcement": "integrity and runner results",
+    "scope": [
+      "tooling/**",
+      "apps/web/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Restore the skipped scenario."
+    ],
+    "bad": "it.skip",
+    "good": "it",
+    "test": "tooling/tests/coverage.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "testing/control-integrity",
+    "category": "testing",
+    "description": "Check skill hashes and reject silent suppressions.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#testing"
+    },
+    "enforcement": "integrity",
+    "scope": [
+      "tooling/**",
+      "apps/web/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Reconcile upstream and submit a separate review."
+    ],
+    "bad": "Unreviewed skill change",
+    "good": "Pinned tree with notices",
+    "test": "tooling/integrity.js",
+    "status": "implemented"
+  },
+  {
+    "id": "testing/dead-code",
+    "category": "testing",
+    "description": "Remove unused files and dependencies.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#testing"
+    },
+    "enforcement": "knip",
+    "scope": [
+      "tooling/**",
+      "apps/web/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Delete the unused layer."
+    ],
+    "bad": "An unused wrapper",
+    "good": "Direct call",
+    "test": "knip.json",
+    "status": "implemented"
+  }
+]

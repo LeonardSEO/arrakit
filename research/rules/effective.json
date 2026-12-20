@@ -1,0 +1,3360 @@
+{
+  "contexts": {
+    "product": "features/orders/domain/example.ts",
+    "view": "features/orders/view.tsx",
+    "adapter": "platform/adapters/resize.ts",
+    "sharedUI": "shared/ui/control.tsx"
+  },
+  "adapters": [],
+  "controls": [
+    {
+      "id": "eslint/@typescript-eslint/await-thenable",
+      "description": "Disallow awaiting a value that is not a Thenable",
+      "source": "https://typescript-eslint.io/rules/await-thenable/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/ban-ts-comment",
+      "description": "Disallow `@ts-<directive>` comments or require descriptions after directives",
+      "source": "https://typescript-eslint.io/rules/ban-ts-comment/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "ts-expect-error": true
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "ts-expect-error": true
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "ts-expect-error": true
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "ts-expect-error": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/consistent-type-assertions",
+      "description": "Enforce consistent usage of type assertions",
+      "source": "https://typescript-eslint.io/rules/consistent-type-assertions/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "assertionStyle": "never"
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "assertionStyle": "never"
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "assertionStyle": "never"
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "assertionStyle": "never"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-array-constructor",
+      "description": "Disallow generic `Array` constructors",
+      "source": "https://typescript-eslint.io/rules/no-array-constructor/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-array-delete",
+      "description": "Disallow using the `delete` operator on array values",
+      "source": "https://typescript-eslint.io/rules/no-array-delete/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-base-to-string",
+      "description": "Require `.toString()` and `.toLocaleString()` to only be called on objects which provide useful information when stringified",
+      "source": "https://typescript-eslint.io/rules/no-base-to-string/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-duplicate-enum-values",
+      "description": "Disallow duplicate enum member values",
+      "source": "https://typescript-eslint.io/rules/no-duplicate-enum-values/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-duplicate-type-constituents",
+      "description": "Disallow duplicate constituents of union or intersection types",
+      "source": "https://typescript-eslint.io/rules/no-duplicate-type-constituents/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-empty-object-type",
+      "description": "Disallow accidentally using the \"empty object\" type",
+      "source": "https://typescript-eslint.io/rules/no-empty-object-type/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-explicit-any",
+      "description": "Disallow the `any` type",
+      "source": "https://typescript-eslint.io/rules/no-explicit-any/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-extra-non-null-assertion",
+      "description": "Disallow extra non-null assertions",
+      "source": "https://typescript-eslint.io/rules/no-extra-non-null-assertion/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-floating-promises",
+      "description": "Require Promise-like statements to be handled appropriately",
+      "source": "https://typescript-eslint.io/rules/no-floating-promises/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "ignoreVoid": false
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "ignoreVoid": false
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "ignoreVoid": false
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "ignoreVoid": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-for-in-array",
+      "description": "Disallow iterating over an array with a for-in loop",
+      "source": "https://typescript-eslint.io/rules/no-for-in-array/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-implied-eval",
+      "description": "Disallow the use of `eval()`-like functions",
+      "source": "https://typescript-eslint.io/rules/no-implied-eval/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-misused-new",
+      "description": "Enforce valid definition of `new` and `constructor`",
+      "source": "https://typescript-eslint.io/rules/no-misused-new/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-misused-promises",
+      "description": "Disallow Promises in places not designed to handle them",
+      "source": "https://typescript-eslint.io/rules/no-misused-promises/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-namespace",
+      "description": "Disallow TypeScript namespaces",
+      "source": "https://typescript-eslint.io/rules/no-namespace/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-non-null-asserted-optional-chain",
+      "description": "Disallow non-null assertions after an optional chain expression",
+      "source": "https://typescript-eslint.io/rules/no-non-null-asserted-optional-chain/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-non-null-assertion",
+      "description": "Disallow non-null assertions using the `!` postfix operator",
+      "source": "https://typescript-eslint.io/rules/no-non-null-assertion/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-redundant-type-constituents",
+      "description": "Disallow members of unions and intersections that do nothing or override type information",
+      "source": "https://typescript-eslint.io/rules/no-redundant-type-constituents/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-require-imports",
+      "description": "Disallow invocation of `require()`",
+      "source": "https://typescript-eslint.io/rules/no-require-imports/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-this-alias",
+      "description": "Disallow aliasing `this`",
+      "source": "https://typescript-eslint.io/rules/no-this-alias/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-unnecessary-type-assertion",
+      "description": "Disallow type assertions that do not change the type of an expression",
+      "source": "https://typescript-eslint.io/rules/no-unnecessary-type-assertion/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-unnecessary-type-constraint",
+      "description": "Disallow unnecessary constraints on generic types",
+      "source": "https://typescript-eslint.io/rules/no-unnecessary-type-constraint/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-unsafe-argument",
+      "description": "Disallow calling a function with a value with type `any`",
+      "source": "https://typescript-eslint.io/rules/no-unsafe-argument/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-unsafe-assignment",
+      "description": "Disallow assigning a value with type `any` to variables and properties",
+      "source": "https://typescript-eslint.io/rules/no-unsafe-assignment/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-unsafe-call",
+      "description": "Disallow calling a value with type `any`",
+      "source": "https://typescript-eslint.io/rules/no-unsafe-call/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-unsafe-declaration-merging",
+      "description": "Disallow unsafe declaration merging",
+      "source": "https://typescript-eslint.io/rules/no-unsafe-declaration-merging/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-unsafe-enum-comparison",
+      "description": "Disallow comparing an enum value with a non-enum value",
+      "source": "https://typescript-eslint.io/rules/no-unsafe-enum-comparison/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-unsafe-function-type",
+      "description": "Disallow using the unsafe built-in Function type",
+      "source": "https://typescript-eslint.io/rules/no-unsafe-function-type/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-unsafe-member-access",
+      "description": "Disallow member access on a value with type `any`",
+      "source": "https://typescript-eslint.io/rules/no-unsafe-member-access/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-unsafe-return",
+      "description": "Disallow returning a value with type `any` from a function",
+      "source": "https://typescript-eslint.io/rules/no-unsafe-return/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-unsafe-unary-minus",
+      "description": "Require unary negation to take a number",
+      "source": "https://typescript-eslint.io/rules/no-unsafe-unary-minus/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-unused-expressions",
+      "description": "Disallow unused expressions",
+      "source": "https://typescript-eslint.io/rules/no-unused-expressions/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowShortCircuit": false,
+              "allowTaggedTemplates": false,
+              "allowTernary": false
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowShortCircuit": false,
+              "allowTaggedTemplates": false,
+              "allowTernary": false
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowShortCircuit": false,
+              "allowTaggedTemplates": false,
+              "allowTernary": false
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowShortCircuit": false,
+              "allowTaggedTemplates": false,
+              "allowTernary": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-unused-vars",
+      "description": "Disallow unused variables",
+      "source": "https://typescript-eslint.io/rules/no-unused-vars/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/no-wrapper-object-types",
+      "description": "Disallow using confusing built-in primitive class wrappers",
+      "source": "https://typescript-eslint.io/rules/no-wrapper-object-types/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/only-throw-error",
+      "description": "Disallow throwing non-`Error` values as exceptions",
+      "source": "https://typescript-eslint.io/rules/only-throw-error/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/prefer-as-const",
+      "description": "Enforce the use of `as const` over literal type",
+      "source": "https://typescript-eslint.io/rules/prefer-as-const/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/prefer-namespace-keyword",
+      "description": "Require using `namespace` keyword over `module` keyword to declare custom TypeScript modules",
+      "source": "https://typescript-eslint.io/rules/prefer-namespace-keyword/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/prefer-promise-reject-errors",
+      "description": "Require using Error objects as Promise rejection reasons",
+      "source": "https://typescript-eslint.io/rules/prefer-promise-reject-errors/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/require-await",
+      "description": "Disallow async functions which do not return promises and have no `await` expression",
+      "source": "https://typescript-eslint.io/rules/require-await/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/restrict-plus-operands",
+      "description": "Require both operands of addition to be the same type and be `bigint`, `number`, or `string`",
+      "source": "https://typescript-eslint.io/rules/restrict-plus-operands/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/restrict-template-expressions",
+      "description": "Enforce template literal expressions to be of `string` type",
+      "source": "https://typescript-eslint.io/rules/restrict-template-expressions/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/switch-exhaustiveness-check",
+      "description": "Require switch-case statements to be exhaustive",
+      "source": "https://typescript-eslint.io/rules/switch-exhaustiveness-check/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/triple-slash-reference",
+      "description": "Disallow certain triple slash directives in favor of ES6-style import declarations",
+      "source": "https://typescript-eslint.io/rules/triple-slash-reference/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/@typescript-eslint/unbound-method",
+      "description": "Enforce unbound methods are called with their expected scope",
+      "source": "https://typescript-eslint.io/rules/unbound-method/",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/arrakit/no-direct-use-effect",
+      "description": "Direct React effects introduce lifecycle dependencies.",
+      "source": "docs/rules/no-direct-use-effect.md",
+      "origin": "original",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/arrakit/no-product-comments",
+      "description": "Comments drift as code changes.",
+      "source": "docs/rules/no-product-comments.md",
+      "origin": "original",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/arrakit/no-ui-io",
+      "description": "UI must not manage transport, timers or document state.",
+      "source": "docs/rules/no-ui-io.md",
+      "origin": "original",
+      "enforcement": "eslint",
+      "profiles": {
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/for-direction",
+      "description": "Enforce `for` loop update clause moving the counter in the right direction",
+      "source": "https://eslint.org/docs/latest/rules/for-direction",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-async-promise-executor",
+      "description": "Disallow using an async function as a Promise executor",
+      "source": "https://eslint.org/docs/latest/rules/no-async-promise-executor",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-case-declarations",
+      "description": "Disallow lexical declarations in case clauses",
+      "source": "https://eslint.org/docs/latest/rules/no-case-declarations",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-compare-neg-zero",
+      "description": "Disallow comparing against `-0`",
+      "source": "https://eslint.org/docs/latest/rules/no-compare-neg-zero",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-cond-assign",
+      "description": "Disallow assignment operators in conditional expressions",
+      "source": "https://eslint.org/docs/latest/rules/no-cond-assign",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            "except-parens"
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            "except-parens"
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            "except-parens"
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            "except-parens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/no-constant-binary-expression",
+      "description": "Disallow expressions where the operation doesn't affect the value",
+      "source": "https://eslint.org/docs/latest/rules/no-constant-binary-expression",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "checkRelationalComparisons": false
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "checkRelationalComparisons": false
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "checkRelationalComparisons": false
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "checkRelationalComparisons": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/no-constant-condition",
+      "description": "Disallow constant expressions in conditions",
+      "source": "https://eslint.org/docs/latest/rules/no-constant-condition",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "checkLoops": "allExceptWhileTrue"
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "checkLoops": "allExceptWhileTrue"
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "checkLoops": "allExceptWhileTrue"
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "checkLoops": "allExceptWhileTrue"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/no-control-regex",
+      "description": "Disallow control characters in regular expressions",
+      "source": "https://eslint.org/docs/latest/rules/no-control-regex",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-debugger",
+      "description": "Disallow the use of `debugger`",
+      "source": "https://eslint.org/docs/latest/rules/no-debugger",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-delete-var",
+      "description": "Disallow deleting variables",
+      "source": "https://eslint.org/docs/latest/rules/no-delete-var",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-dupe-else-if",
+      "description": "Disallow duplicate conditions in if-else-if chains",
+      "source": "https://eslint.org/docs/latest/rules/no-dupe-else-if",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-duplicate-case",
+      "description": "Disallow duplicate case labels",
+      "source": "https://eslint.org/docs/latest/rules/no-duplicate-case",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-empty",
+      "description": "Disallow empty block statements",
+      "source": "https://eslint.org/docs/latest/rules/no-empty",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowEmptyCatch": false
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowEmptyCatch": false
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowEmptyCatch": false
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowEmptyCatch": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/no-empty-character-class",
+      "description": "Disallow empty character classes in regular expressions",
+      "source": "https://eslint.org/docs/latest/rules/no-empty-character-class",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-empty-pattern",
+      "description": "Disallow empty destructuring patterns",
+      "source": "https://eslint.org/docs/latest/rules/no-empty-pattern",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowObjectPatternsAsParameters": false
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowObjectPatternsAsParameters": false
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowObjectPatternsAsParameters": false
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowObjectPatternsAsParameters": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/no-empty-static-block",
+      "description": "Disallow empty static blocks",
+      "source": "https://eslint.org/docs/latest/rules/no-empty-static-block",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-ex-assign",
+      "description": "Disallow reassigning exceptions in `catch` clauses",
+      "source": "https://eslint.org/docs/latest/rules/no-ex-assign",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-extra-boolean-cast",
+      "description": "Disallow unnecessary boolean casts",
+      "source": "https://eslint.org/docs/latest/rules/no-extra-boolean-cast",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {}
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {}
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {}
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/no-fallthrough",
+      "description": "Disallow fallthrough of `case` statements",
+      "source": "https://eslint.org/docs/latest/rules/no-fallthrough",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowEmptyCase": false,
+              "reportUnusedFallthroughComment": false
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowEmptyCase": false,
+              "reportUnusedFallthroughComment": false
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowEmptyCase": false,
+              "reportUnusedFallthroughComment": false
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowEmptyCase": false,
+              "reportUnusedFallthroughComment": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/no-global-assign",
+      "description": "Disallow assignments to native objects or read-only global variables",
+      "source": "https://eslint.org/docs/latest/rules/no-global-assign",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "exceptions": []
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "exceptions": []
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "exceptions": []
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "exceptions": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/no-invalid-regexp",
+      "description": "Disallow invalid regular expression strings in `RegExp` constructors",
+      "source": "https://eslint.org/docs/latest/rules/no-invalid-regexp",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {}
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {}
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {}
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/no-irregular-whitespace",
+      "description": "Disallow irregular whitespace",
+      "source": "https://eslint.org/docs/latest/rules/no-irregular-whitespace",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "skipComments": false,
+              "skipJSXText": false,
+              "skipRegExps": false,
+              "skipStrings": true,
+              "skipTemplates": false
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "skipComments": false,
+              "skipJSXText": false,
+              "skipRegExps": false,
+              "skipStrings": true,
+              "skipTemplates": false
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "skipComments": false,
+              "skipJSXText": false,
+              "skipRegExps": false,
+              "skipStrings": true,
+              "skipTemplates": false
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "skipComments": false,
+              "skipJSXText": false,
+              "skipRegExps": false,
+              "skipStrings": true,
+              "skipTemplates": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/no-loss-of-precision",
+      "description": "Disallow literal numbers that lose precision",
+      "source": "https://eslint.org/docs/latest/rules/no-loss-of-precision",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-misleading-character-class",
+      "description": "Disallow characters which are made with multiple code points in character class syntax",
+      "source": "https://eslint.org/docs/latest/rules/no-misleading-character-class",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowEscape": false
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowEscape": false
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowEscape": false
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowEscape": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/no-nonoctal-decimal-escape",
+      "description": "Disallow `\\8` and `\\9` escape sequences in string literals",
+      "source": "https://eslint.org/docs/latest/rules/no-nonoctal-decimal-escape",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-octal",
+      "description": "Disallow octal literals",
+      "source": "https://eslint.org/docs/latest/rules/no-octal",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-prototype-builtins",
+      "description": "Disallow calling some `Object.prototype` methods directly on objects",
+      "source": "https://eslint.org/docs/latest/rules/no-prototype-builtins",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-regex-spaces",
+      "description": "Disallow multiple spaces in regular expressions",
+      "source": "https://eslint.org/docs/latest/rules/no-regex-spaces",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-self-assign",
+      "description": "Disallow assignments where both sides are exactly the same",
+      "source": "https://eslint.org/docs/latest/rules/no-self-assign",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "props": true
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "props": true
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "props": true
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "props": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/no-shadow-restricted-names",
+      "description": "Disallow identifiers from shadowing restricted names",
+      "source": "https://eslint.org/docs/latest/rules/no-shadow-restricted-names",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "reportGlobalThis": true
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "reportGlobalThis": true
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "reportGlobalThis": true
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "reportGlobalThis": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/no-sparse-arrays",
+      "description": "Disallow sparse arrays",
+      "source": "https://eslint.org/docs/latest/rules/no-sparse-arrays",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-unassigned-vars",
+      "description": "Disallow `let` or `var` variables that are read but never assigned",
+      "source": "https://eslint.org/docs/latest/rules/no-unassigned-vars",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-unexpected-multiline",
+      "description": "Disallow confusing multiline expressions",
+      "source": "https://eslint.org/docs/latest/rules/no-unexpected-multiline",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-unsafe-finally",
+      "description": "Disallow control flow statements in `finally` blocks",
+      "source": "https://eslint.org/docs/latest/rules/no-unsafe-finally",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-unsafe-optional-chaining",
+      "description": "Disallow use of optional chaining in contexts where the `undefined` value is not allowed",
+      "source": "https://eslint.org/docs/latest/rules/no-unsafe-optional-chaining",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "disallowArithmeticOperators": false
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "disallowArithmeticOperators": false
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "disallowArithmeticOperators": false
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "disallowArithmeticOperators": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/no-unused-labels",
+      "description": "Disallow unused labels",
+      "source": "https://eslint.org/docs/latest/rules/no-unused-labels",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-unused-private-class-members",
+      "description": "Disallow unused private class members",
+      "source": "https://eslint.org/docs/latest/rules/no-unused-private-class-members",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-useless-assignment",
+      "description": "Disallow variable assignments when the value is not used",
+      "source": "https://eslint.org/docs/latest/rules/no-useless-assignment",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-useless-backreference",
+      "description": "Disallow useless backreferences in regular expressions",
+      "source": "https://eslint.org/docs/latest/rules/no-useless-backreference",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-useless-catch",
+      "description": "Disallow unnecessary `catch` clauses",
+      "source": "https://eslint.org/docs/latest/rules/no-useless-catch",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/no-useless-escape",
+      "description": "Disallow unnecessary escape characters",
+      "source": "https://eslint.org/docs/latest/rules/no-useless-escape",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowRegexCharacters": []
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowRegexCharacters": []
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowRegexCharacters": []
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "allowRegexCharacters": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/no-var",
+      "description": "Require `let` or `const` instead of `var`",
+      "source": "https://eslint.org/docs/latest/rules/no-var",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/prefer-const",
+      "description": "Require `const` declarations for variables that are never reassigned after declared",
+      "source": "https://eslint.org/docs/latest/rules/prefer-const",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "destructuring": "any",
+              "ignoreReadBeforeAssign": false
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "destructuring": "any",
+              "ignoreReadBeforeAssign": false
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "destructuring": "any",
+              "ignoreReadBeforeAssign": false
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "destructuring": "any",
+              "ignoreReadBeforeAssign": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/prefer-rest-params",
+      "description": "Require rest parameters instead of `arguments`",
+      "source": "https://eslint.org/docs/latest/rules/prefer-rest-params",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/prefer-spread",
+      "description": "Require spread operators instead of `.apply()`",
+      "source": "https://eslint.org/docs/latest/rules/prefer-spread",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/preserve-caught-error",
+      "description": "Disallow losing originally caught error when re-throwing custom errors",
+      "source": "https://eslint.org/docs/latest/rules/preserve-caught-error",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "requireCatchParameter": false,
+              "errorClassNames": []
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "requireCatchParameter": false,
+              "errorClassNames": []
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "requireCatchParameter": false,
+              "errorClassNames": []
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "requireCatchParameter": false,
+              "errorClassNames": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/config",
+      "description": "Validates the compiler configuration options",
+      "source": "https://react.dev/reference/eslint-plugin-react-hooks/lints/config",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/error-boundaries",
+      "description": "Validates usage of error boundaries instead of try/catch for errors in child components",
+      "source": "https://react.dev/reference/eslint-plugin-react-hooks/lints/error-boundaries",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/exhaustive-deps",
+      "description": "verifies the list of dependencies for Hooks like useEffect and similar",
+      "source": "https://github.com/facebook/react/issues/14920",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "warn",
+          "settings": []
+        },
+        "view": {
+          "severity": "warn",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "warn",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "warn",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/gating",
+      "description": "Validates configuration of [gating mode](https://react.dev/reference/react-compiler/gating)",
+      "source": "https://react.dev/reference/eslint-plugin-react-hooks/lints/gating",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/globals",
+      "description": "Validates against assignment/mutation of globals during render, part of ensuring that [side effects must render outside of render](https://react.dev/reference/rules/components-and-hooks-must-be-pure#side-effects-must-run-outside-of-render)",
+      "source": "https://react.dev/reference/eslint-plugin-react-hooks/lints/globals",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/immutability",
+      "description": "Validates against mutating props, state, and other values that [are immutable](https://react.dev/reference/rules/components-and-hooks-must-be-pure#props-and-state-are-immutable)",
+      "source": "https://react.dev/reference/eslint-plugin-react-hooks/lints/immutability",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/incompatible-library",
+      "description": "Validates against usage of libraries which are incompatible with memoization (manual or automatic)",
+      "source": "https://react.dev/reference/eslint-plugin-react-hooks/lints/incompatible-library",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "warn",
+          "settings": []
+        },
+        "view": {
+          "severity": "warn",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "warn",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "warn",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/preserve-manual-memoization",
+      "description": "Validates that existing manual memoized is preserved by the compiler. React Compiler will only compile components and hooks if its inference [matches or exceeds the existing manual memoization](https://react.dev/learn/react-compiler/introduction#what-should-i-do-about-usememo-usecallback-and-reactmemo)",
+      "source": "https://react.dev/reference/eslint-plugin-react-hooks/lints/preserve-manual-memoization",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/purity",
+      "description": "Validates that [components/hooks are pure](https://react.dev/reference/rules/components-and-hooks-must-be-pure) by checking that they do not call known-impure functions",
+      "source": "https://react.dev/reference/eslint-plugin-react-hooks/lints/purity",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/refs",
+      "description": "Validates correct usage of refs, not reading/writing during render. See the \"pitfalls\" section in [`useRef()` usage](https://react.dev/reference/react/useRef#usage)",
+      "source": "https://react.dev/reference/eslint-plugin-react-hooks/lints/refs",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/rules-of-hooks",
+      "description": "enforces the Rules of Hooks",
+      "source": "https://react.dev/reference/rules/rules-of-hooks",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/set-state-in-effect",
+      "description": "Validates against calling setState synchronously in an effect. This can indicate non-local derived data, a derived event pattern, or improper external data synchronization.",
+      "source": "https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/set-state-in-render",
+      "description": "Validates against setting state during render, which can trigger additional renders and potential infinite render loops",
+      "source": "https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-render",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/static-components",
+      "description": "Validates that components are static, not recreated every render. Components that are recreated dynamically can reset state and trigger excessive re-rendering",
+      "source": "https://react.dev/reference/eslint-plugin-react-hooks/lints/static-components",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/unsupported-syntax",
+      "description": "Validates against syntax that we do not plan to support in React Compiler",
+      "source": "https://react.dev/reference/eslint-plugin-react-hooks/lints/unsupported-syntax",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "warn",
+          "settings": []
+        },
+        "view": {
+          "severity": "warn",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "warn",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "warn",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/react-hooks/use-memo",
+      "description": "Validates usage of the useMemo() hook against common mistakes. See [`useMemo()` docs](https://react.dev/reference/react/useMemo) for more information.",
+      "source": "https://react.dev/reference/eslint-plugin-react-hooks/lints/use-memo",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/require-yield",
+      "description": "Require generator functions to contain `yield`",
+      "source": "https://eslint.org/docs/latest/rules/require-yield",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": []
+        },
+        "view": {
+          "severity": "error",
+          "settings": []
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": []
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": []
+        }
+      }
+    },
+    {
+      "id": "eslint/use-isnan",
+      "description": "Require calls to `isNaN()` when checking for `NaN`",
+      "source": "https://eslint.org/docs/latest/rules/use-isnan",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "enforceForIndexOf": false,
+              "enforceForSwitchCase": true
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "enforceForIndexOf": false,
+              "enforceForSwitchCase": true
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "enforceForIndexOf": false,
+              "enforceForSwitchCase": true
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "enforceForIndexOf": false,
+              "enforceForSwitchCase": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/valid-typeof",
+      "description": "Enforce comparing `typeof` expressions against valid strings",
+      "source": "https://eslint.org/docs/latest/rules/valid-typeof",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "requireStringLiterals": false
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "requireStringLiterals": false
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "requireStringLiterals": false
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "requireStringLiterals": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tsc/exactOptionalPropertyTypes",
+      "value": true,
+      "source": "https://www.typescriptlang.org/tsconfig/#exactOptionalPropertyTypes",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/isolatedModules",
+      "value": true,
+      "source": "https://www.typescriptlang.org/tsconfig/#isolatedModules",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/jsx",
+      "value": "react-jsx",
+      "source": "https://www.typescriptlang.org/tsconfig/#jsx",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/lib",
+      "value": [
+        "ES2023",
+        "DOM",
+        "DOM.Iterable"
+      ],
+      "source": "https://www.typescriptlang.org/tsconfig/#lib",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/module",
+      "value": "ESNext",
+      "source": "https://www.typescriptlang.org/tsconfig/#module",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/moduleResolution",
+      "value": "Bundler",
+      "source": "https://www.typescriptlang.org/tsconfig/#moduleResolution",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/noEmit",
+      "value": true,
+      "source": "https://www.typescriptlang.org/tsconfig/#noEmit",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/noFallthroughCasesInSwitch",
+      "value": true,
+      "source": "https://www.typescriptlang.org/tsconfig/#noFallthroughCasesInSwitch",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/noImplicitOverride",
+      "value": true,
+      "source": "https://www.typescriptlang.org/tsconfig/#noImplicitOverride",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/noImplicitReturns",
+      "value": true,
+      "source": "https://www.typescriptlang.org/tsconfig/#noImplicitReturns",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/noUncheckedIndexedAccess",
+      "value": true,
+      "source": "https://www.typescriptlang.org/tsconfig/#noUncheckedIndexedAccess",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/noUnusedLocals",
+      "value": true,
+      "source": "https://www.typescriptlang.org/tsconfig/#noUnusedLocals",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/noUnusedParameters",
+      "value": true,
+      "source": "https://www.typescriptlang.org/tsconfig/#noUnusedParameters",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/skipLibCheck",
+      "value": true,
+      "source": "https://www.typescriptlang.org/tsconfig/#skipLibCheck",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/strict",
+      "value": true,
+      "source": "https://www.typescriptlang.org/tsconfig/#strict",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/target",
+      "value": "ES2023",
+      "source": "https://www.typescriptlang.org/tsconfig/#target",
+      "origin": "original",
+      "enforcement": "tsc"
+    },
+    {
+      "id": "tsc/verbatimModuleSyntax",
+      "value": true,
+      "source": "https://www.typescriptlang.org/tsconfig/#verbatimModuleSyntax",
+      "origin": "original",
+      "enforcement": "tsc"
+    }
+  ]
+}

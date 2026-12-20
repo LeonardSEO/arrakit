@@ -1,0 +1,112 @@
+[
+  {
+    "id": "architecture/feature-contract",
+    "category": "architecture",
+    "description": "Use unique folder slugs, a title, one lazy view and an executable map.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#architecture"
+    },
+    "enforcement": "architecture",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Generate the feature with pnpm feature:create orders."
+    ],
+    "bad": "Two folders with the same ID",
+    "good": "orders/{entrypoint.ts,view.tsx,verification.json}",
+    "test": "tooling/tests/architecture.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "architecture/boundary",
+    "category": "architecture",
+    "description": "Reject private cross-feature paths, upward imports and indirect paths through local bridges.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#architecture"
+    },
+    "enforcement": "architecture",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Export a command from the public index or compose in app."
+    ],
+    "bad": "features/a → bridge → b/owner",
+    "good": "features/a → b/index.ts",
+    "test": "tooling/tests/architecture.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "architecture/single-writer",
+    "category": "architecture",
+    "description": "One feature owns each local storage key.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#architecture"
+    },
+    "enforcement": "architecture",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Delegate reads and writes to the feature owner."
+    ],
+    "bad": "view.tsx calls localStorage.setItem",
+    "good": "orders/owner.ts writes the literal orders key",
+    "test": "tooling/tests/architecture.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "architecture/cycle",
+    "category": "architecture",
+    "description": "Break runtime and type cycles.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#architecture"
+    },
+    "enforcement": "architecture",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Extract the minimum shared contract."
+    ],
+    "bad": "a → b → a",
+    "good": "a → contract ← b",
+    "test": "tooling/tests/architecture.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "architecture/domain",
+    "category": "architecture",
+    "description": "Keep framework dependencies outside the domain.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#architecture"
+    },
+    "enforcement": "architecture",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Translate UI events into domain input."
+    ],
+    "bad": "domain imports react",
+    "good": "domain returns immutable data",
+    "test": "tooling/tests/architecture.test.js",
+    "status": "implemented"
+  }
+]

@@ -1,0 +1,120 @@
+[
+  {
+    "id": "react/no-direct-use-effect",
+    "category": "react",
+    "description": "Keep direct React effects out of product code.",
+    "severity": "error",
+    "origin": "documented-dune",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=352s",
+      "timestamp": "05:52"
+    },
+    "enforcement": "eslint",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [
+      "Exact file and API pairs in arrakit.adapters.json with independent review"
+    ],
+    "alternatives": [
+      "Derive during render, handle an event or isolate synchronization in a reviewed adapter."
+    ],
+    "bad": "import { useEffect as sync } from \"react\"",
+    "good": "const total = items.length",
+    "test": "tooling/tests/lint.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "react/no-product-comments",
+    "category": "react",
+    "description": "Replace product comments with enforceable intent.",
+    "severity": "error",
+    "origin": "documented-dune",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=500s",
+      "timestamp": "08:20"
+    },
+    "enforcement": "eslint",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [
+      "Single SPDX-License-Identifier notice"
+    ],
+    "alternatives": [
+      "Encode the invariant in a type or test. Put background in an ADR."
+    ],
+    "bad": "// Do not save twice",
+    "good": "if (alreadySaved) return",
+    "test": "tooling/tests/lint.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "react/no-ui-io",
+    "category": "react",
+    "description": "Keep timers, DOM and network calls outside views.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#react"
+    },
+    "enforcement": "eslint",
+    "scope": [
+      "apps/web/src/features/*/view.tsx",
+      "apps/web/src/features/*/ui/**",
+      "apps/web/src/shared/ui/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Call an adapter from a feature operation."
+    ],
+    "bad": "window.fetch(\"/orders\")",
+    "good": "await orders.list()",
+    "test": "tooling/tests/lint.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "react/hooks",
+    "category": "react",
+    "description": "Use stable hook ordering and React Compiler diagnostics.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0001-foundation.md#react"
+    },
+    "enforcement": "eslint",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Place hooks at the top level and remove impure updates."
+    ],
+    "bad": "if (open) useState(0)",
+    "good": "const [value,setValue] = useState(0)",
+    "test": "tooling/tests/policy.test.js",
+    "status": "implemented"
+  },
+  {
+    "id": "react/compiler-coverage",
+    "category": "react",
+    "description": "Reject compiler errors and opt-outs. Require compilation evidence in the shell and each bundled feature view.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0002-controls.md#compiler"
+    },
+    "enforcement": "vite",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Remove the opt-out. Resolve the reported compiler error and rebuild."
+    ],
+    "bad": "function View(){ \"use no memo\"; return <h1>View</h1> }",
+    "good": "function View(){ return <h1>View</h1> }",
+    "test": "tooling/smoke.js",
+    "status": "implemented"
+  }
+]

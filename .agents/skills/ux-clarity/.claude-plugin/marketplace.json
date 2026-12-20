@@ -1,0 +1,14 @@
+{
+  "name": "leonardseo",
+  "description": "LeonardSEO skills for interface design and usability reviews.",
+  "owner": { "name": "LeonardSEO" },
+  "plugins": [
+    {
+      "name": "ux-clarity",
+      "description": "Review and improve interface structure, navigation and task flow.",
+      "source": "./",
+      "skills": ["."],
+      "strict": false
+    }
+  ]
+}

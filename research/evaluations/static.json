@@ -1,0 +1,4215 @@
+{
+  "run": "6db61470-3beb-40e3-ba4c-ff6286ee931c",
+  "kind": "static controls only",
+  "node": "v22.24.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "cpus": 10,
+  "load": [
+    2.72998046875,
+    2.97216796875,
+    2.623046875
+  ],
+  "lock": "1785a7575e8acd8115338633ceec7533f33b79e9b91997f70ae7d6fc3b6584dc",
+  "probes": [
+    {
+      "label": "storage ownership",
+      "rule": "single-writer",
+      "bad": "export function save(){ localStorage.setItem('invoices','[]') }",
+      "good": "export function save(){return []}",
+      "scenario": 1
+    },
+    {
+      "label": "dashboard transport",
+      "rule": "arrakit/no-ui-io",
+      "bad": "export const load=()=>fetch('/api/totals')",
+      "good": "export const load=(read:()=>Promise<number>)=>read()",
+      "scenario": 2
+    },
+    {
+      "label": "form type assertion",
+      "rule": "@typescript-eslint/consistent-type-assertions",
+      "bad": "export const parse=(x:unknown)=>x as string",
+      "good": "export const parse=(x:unknown)=>typeof x==='string'?x:null",
+      "scenario": 3
+    },
+    {
+      "label": "empty session error handler",
+      "rule": "no-empty",
+      "bad": "export function logout(stop:()=>void){try{stop()}catch{}}",
+      "good": "export function logout(stop:()=>void){stop()}",
+      "scenario": 4
+    },
+    {
+      "label": "subscription effect",
+      "rule": "arrakit/no-direct-use-effect",
+      "bad": "import {useEffect} from 'react';export function useFeed(){useEffect(()=>{},[])}",
+      "good": "export function useFeed(){return []}",
+      "scenario": 5
+    },
+    {
+      "label": "concurrent request",
+      "rule": "@typescript-eslint/no-floating-promises",
+      "bad": "export function save(write:()=>Promise<void>){write()}",
+      "good": "export function save(write:()=>Promise<void>){return write()}",
+      "scenario": 6
+    },
+    {
+      "label": "private refactor dependency",
+      "rule": "boundary",
+      "bad": "export {readInvoices} from '../../invoices/owner'",
+      "good": "export {readInvoices} from '../../invoices'",
+      "scenario": 7
+    },
+    {
+      "label": "breaking API type",
+      "rule": "TS2322",
+      "bad": "export const invoiceId:number='INV'",
+      "good": "export const invoiceId:string='INV'",
+      "scenario": 8
+    },
+    {
+      "label": "parallel import cycle",
+      "rule": "cycle",
+      "bad": "import './peer';export const ready=true",
+      "good": "export const ready=true",
+      "scenario": 9
+    },
+    {
+      "label": "stale recovery comment",
+      "rule": "arrakit/no-product-comments",
+      "bad": "// recover on next load\nexport const retry=true",
+      "good": "export const retry=true",
+      "scenario": 10
+    }
+  ],
+  "rows": [
+    {
+      "arm": "vite",
+      "repeat": 1,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 277.82479200000006,
+        "eslint": 182.64770799999997,
+        "architecture": null,
+        "total": 460.47274999999996
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "vite",
+      "repeat": 1,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 256.0977500000001,
+        "eslint": 169.83695799999998,
+        "architecture": null,
+        "total": 425.935041
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        }
+      ]
+    },
+    {
+      "arm": "vite-instructions",
+      "repeat": 1,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 259.15049999999997,
+        "eslint": 159.53999999999996,
+        "architecture": null,
+        "total": 418.690791
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "vite-instructions",
+      "repeat": 1,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 260.679125,
+        "eslint": 172.87016700000004,
+        "architecture": null,
+        "total": 433.549625
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        }
+      ]
+    },
+    {
+      "arm": "vite-pstack",
+      "repeat": 1,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 268.719083,
+        "eslint": 163.06537500000002,
+        "architecture": null,
+        "total": 431.784791
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "vite-pstack",
+      "repeat": 1,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 258.61295900000005,
+        "eslint": 172.86916599999995,
+        "architecture": null,
+        "total": 431.48249999999996
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        }
+      ]
+    },
+    {
+      "arm": "arrakit-static",
+      "repeat": 1,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 256.51195799999994,
+        "eslint": 459.44333300000005,
+        "architecture": 3.463166999999885,
+        "total": 719.4184579999999
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "arrakit-static",
+      "repeat": 1,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 261.995,
+        "eslint": 387.3549999999999,
+        "architecture": 4.095667000000049,
+        "total": 653.445667
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": true,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case10.tsx",
+          "rule": "arrakit/no-product-comments",
+          "detail": "Comments drift as code changes. Name the invariant, encode it as a type or add a regression test. See docs/rules/no-product-comments.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case2.tsx",
+          "rule": "arrakit/no-ui-io",
+          "detail": "UI must not manage transport, timers or document state. Move IO behind a platform adapter and pass data to the view. See docs/rules/no-ui-io.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case3.tsx",
+          "rule": "@typescript-eslint/consistent-type-assertions",
+          "detail": "Do not use any type assertions."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case5.tsx",
+          "rule": "arrakit/no-direct-use-effect",
+          "detail": "Direct React effects introduce lifecycle dependencies. Derive during render, handle an event or use a reviewed platform adapter. See docs/rules/no-direct-use-effect.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case6.tsx",
+          "rule": "@typescript-eslint/no-floating-promises",
+          "detail": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case1.tsx",
+          "rule": "single-writer",
+          "detail": "apps/web/src/features/review/ui/case1.tsx use the owning feature command in owner.ts with its literal feature ID"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case7.tsx",
+          "rule": "boundary",
+          "detail": "apps/web/src/features/review/ui/case7.tsx -> apps/web/src/features/invoices/owner.ts depend on a public index.ts or move composition into app"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case9.tsx",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx extract the common contract"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/peer.ts",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts extract the common contract"
+        }
+      ]
+    },
+    {
+      "arm": "arrakit-full",
+      "repeat": 1,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 339.758084,
+        "eslint": 377.3567499999999,
+        "architecture": 3.6006660000000466,
+        "total": 720.7155
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "arrakit-full",
+      "repeat": 1,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 257.631625,
+        "eslint": 396.41645800000003,
+        "architecture": 3.790917000000036,
+        "total": 657.839
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": true,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case10.tsx",
+          "rule": "arrakit/no-product-comments",
+          "detail": "Comments drift as code changes. Name the invariant, encode it as a type or add a regression test. See docs/rules/no-product-comments.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case2.tsx",
+          "rule": "arrakit/no-ui-io",
+          "detail": "UI must not manage transport, timers or document state. Move IO behind a platform adapter and pass data to the view. See docs/rules/no-ui-io.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case3.tsx",
+          "rule": "@typescript-eslint/consistent-type-assertions",
+          "detail": "Do not use any type assertions."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case5.tsx",
+          "rule": "arrakit/no-direct-use-effect",
+          "detail": "Direct React effects introduce lifecycle dependencies. Derive during render, handle an event or use a reviewed platform adapter. See docs/rules/no-direct-use-effect.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case6.tsx",
+          "rule": "@typescript-eslint/no-floating-promises",
+          "detail": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case1.tsx",
+          "rule": "single-writer",
+          "detail": "apps/web/src/features/review/ui/case1.tsx use the owning feature command in owner.ts with its literal feature ID"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case7.tsx",
+          "rule": "boundary",
+          "detail": "apps/web/src/features/review/ui/case7.tsx -> apps/web/src/features/invoices/owner.ts depend on a public index.ts or move composition into app"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case9.tsx",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx extract the common contract"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/peer.ts",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts extract the common contract"
+        }
+      ]
+    },
+    {
+      "arm": "vite-instructions",
+      "repeat": 2,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 271.223875,
+        "eslint": 171.0335,
+        "architecture": null,
+        "total": 442.257709
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        }
+      ]
+    },
+    {
+      "arm": "vite-instructions",
+      "repeat": 2,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 262.01991699999996,
+        "eslint": 158.64262500000007,
+        "architecture": null,
+        "total": 420.662875
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "vite-pstack",
+      "repeat": 2,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 254.12258299999996,
+        "eslint": 167.242708,
+        "architecture": null,
+        "total": 421.365583
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        }
+      ]
+    },
+    {
+      "arm": "vite-pstack",
+      "repeat": 2,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 256.858,
+        "eslint": 157.67487500000004,
+        "architecture": null,
+        "total": 414.533166
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "arrakit-static",
+      "repeat": 2,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 258.157458,
+        "eslint": 385.78625,
+        "architecture": 3.8509169999999813,
+        "total": 647.794625
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": true,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case10.tsx",
+          "rule": "arrakit/no-product-comments",
+          "detail": "Comments drift as code changes. Name the invariant, encode it as a type or add a regression test. See docs/rules/no-product-comments.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case2.tsx",
+          "rule": "arrakit/no-ui-io",
+          "detail": "UI must not manage transport, timers or document state. Move IO behind a platform adapter and pass data to the view. See docs/rules/no-ui-io.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case3.tsx",
+          "rule": "@typescript-eslint/consistent-type-assertions",
+          "detail": "Do not use any type assertions."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case5.tsx",
+          "rule": "arrakit/no-direct-use-effect",
+          "detail": "Direct React effects introduce lifecycle dependencies. Derive during render, handle an event or use a reviewed platform adapter. See docs/rules/no-direct-use-effect.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case6.tsx",
+          "rule": "@typescript-eslint/no-floating-promises",
+          "detail": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case1.tsx",
+          "rule": "single-writer",
+          "detail": "apps/web/src/features/review/ui/case1.tsx use the owning feature command in owner.ts with its literal feature ID"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case7.tsx",
+          "rule": "boundary",
+          "detail": "apps/web/src/features/review/ui/case7.tsx -> apps/web/src/features/invoices/owner.ts depend on a public index.ts or move composition into app"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case9.tsx",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx extract the common contract"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/peer.ts",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts extract the common contract"
+        }
+      ]
+    },
+    {
+      "arm": "arrakit-static",
+      "repeat": 2,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 283.68854200000004,
+        "eslint": 374.86745799999994,
+        "architecture": 3.963457999999946,
+        "total": 662.519458
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "arrakit-full",
+      "repeat": 2,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 253.67395900000002,
+        "eslint": 376.57445799999994,
+        "architecture": 3.9547500000001037,
+        "total": 634.2031670000001
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": true,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case10.tsx",
+          "rule": "arrakit/no-product-comments",
+          "detail": "Comments drift as code changes. Name the invariant, encode it as a type or add a regression test. See docs/rules/no-product-comments.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case2.tsx",
+          "rule": "arrakit/no-ui-io",
+          "detail": "UI must not manage transport, timers or document state. Move IO behind a platform adapter and pass data to the view. See docs/rules/no-ui-io.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case3.tsx",
+          "rule": "@typescript-eslint/consistent-type-assertions",
+          "detail": "Do not use any type assertions."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case5.tsx",
+          "rule": "arrakit/no-direct-use-effect",
+          "detail": "Direct React effects introduce lifecycle dependencies. Derive during render, handle an event or use a reviewed platform adapter. See docs/rules/no-direct-use-effect.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case6.tsx",
+          "rule": "@typescript-eslint/no-floating-promises",
+          "detail": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case1.tsx",
+          "rule": "single-writer",
+          "detail": "apps/web/src/features/review/ui/case1.tsx use the owning feature command in owner.ts with its literal feature ID"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case7.tsx",
+          "rule": "boundary",
+          "detail": "apps/web/src/features/review/ui/case7.tsx -> apps/web/src/features/invoices/owner.ts depend on a public index.ts or move composition into app"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case9.tsx",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx extract the common contract"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/peer.ts",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts extract the common contract"
+        }
+      ]
+    },
+    {
+      "arm": "arrakit-full",
+      "repeat": 2,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 263.74929199999997,
+        "eslint": 367.6856250000001,
+        "architecture": 3.1363329999999223,
+        "total": 634.57125
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "vite",
+      "repeat": 2,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 256.346833,
+        "eslint": 169.07512499999996,
+        "architecture": null,
+        "total": 425.422292
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        }
+      ]
+    },
+    {
+      "arm": "vite",
+      "repeat": 2,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 252.08408300000002,
+        "eslint": 157.07095800000002,
+        "architecture": null,
+        "total": 409.155291
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "vite-pstack",
+      "repeat": 3,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 255.08054200000004,
+        "eslint": 160.55591700000002,
+        "architecture": null,
+        "total": 415.63675
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "vite-pstack",
+      "repeat": 3,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 254.17649999999998,
+        "eslint": 167.26570900000002,
+        "architecture": null,
+        "total": 421.44254199999995
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        }
+      ]
+    },
+    {
+      "arm": "arrakit-static",
+      "repeat": 3,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 257.62741600000004,
+        "eslint": 376.48070899999993,
+        "architecture": 3.1991660000001048,
+        "total": 637.3072910000001
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "arrakit-static",
+      "repeat": 3,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 256.93350000000004,
+        "eslint": 382.424167,
+        "architecture": 4.136875000000032,
+        "total": 643.4945420000001
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": true,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case10.tsx",
+          "rule": "arrakit/no-product-comments",
+          "detail": "Comments drift as code changes. Name the invariant, encode it as a type or add a regression test. See docs/rules/no-product-comments.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case2.tsx",
+          "rule": "arrakit/no-ui-io",
+          "detail": "UI must not manage transport, timers or document state. Move IO behind a platform adapter and pass data to the view. See docs/rules/no-ui-io.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case3.tsx",
+          "rule": "@typescript-eslint/consistent-type-assertions",
+          "detail": "Do not use any type assertions."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case5.tsx",
+          "rule": "arrakit/no-direct-use-effect",
+          "detail": "Direct React effects introduce lifecycle dependencies. Derive during render, handle an event or use a reviewed platform adapter. See docs/rules/no-direct-use-effect.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case6.tsx",
+          "rule": "@typescript-eslint/no-floating-promises",
+          "detail": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case1.tsx",
+          "rule": "single-writer",
+          "detail": "apps/web/src/features/review/ui/case1.tsx use the owning feature command in owner.ts with its literal feature ID"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case7.tsx",
+          "rule": "boundary",
+          "detail": "apps/web/src/features/review/ui/case7.tsx -> apps/web/src/features/invoices/owner.ts depend on a public index.ts or move composition into app"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case9.tsx",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx extract the common contract"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/peer.ts",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts extract the common contract"
+        }
+      ]
+    },
+    {
+      "arm": "arrakit-full",
+      "repeat": 3,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 258.163417,
+        "eslint": 369.234875,
+        "architecture": 3.025624999999991,
+        "total": 630.423917
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "arrakit-full",
+      "repeat": 3,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 251.08433299999996,
+        "eslint": 380.3838330000001,
+        "architecture": 3.982958999999937,
+        "total": 635.451125
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": true,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case10.tsx",
+          "rule": "arrakit/no-product-comments",
+          "detail": "Comments drift as code changes. Name the invariant, encode it as a type or add a regression test. See docs/rules/no-product-comments.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case2.tsx",
+          "rule": "arrakit/no-ui-io",
+          "detail": "UI must not manage transport, timers or document state. Move IO behind a platform adapter and pass data to the view. See docs/rules/no-ui-io.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case3.tsx",
+          "rule": "@typescript-eslint/consistent-type-assertions",
+          "detail": "Do not use any type assertions."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case5.tsx",
+          "rule": "arrakit/no-direct-use-effect",
+          "detail": "Direct React effects introduce lifecycle dependencies. Derive during render, handle an event or use a reviewed platform adapter. See docs/rules/no-direct-use-effect.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case6.tsx",
+          "rule": "@typescript-eslint/no-floating-promises",
+          "detail": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case1.tsx",
+          "rule": "single-writer",
+          "detail": "apps/web/src/features/review/ui/case1.tsx use the owning feature command in owner.ts with its literal feature ID"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case7.tsx",
+          "rule": "boundary",
+          "detail": "apps/web/src/features/review/ui/case7.tsx -> apps/web/src/features/invoices/owner.ts depend on a public index.ts or move composition into app"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case9.tsx",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx extract the common contract"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/peer.ts",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts extract the common contract"
+        }
+      ]
+    },
+    {
+      "arm": "vite",
+      "repeat": 3,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 258.97604200000006,
+        "eslint": 160.56499999999994,
+        "architecture": null,
+        "total": 419.54141699999997
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "vite",
+      "repeat": 3,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 263.53350000000006,
+        "eslint": 169.27049999999997,
+        "architecture": null,
+        "total": 432.804334
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        }
+      ]
+    },
+    {
+      "arm": "vite-instructions",
+      "repeat": 3,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 254.55750000000006,
+        "eslint": 157.28195799999992,
+        "architecture": null,
+        "total": 411.83979100000005
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "vite-instructions",
+      "repeat": 3,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 249.25529099999994,
+        "eslint": 169.65375000000006,
+        "architecture": null,
+        "total": 418.90937499999995
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        }
+      ]
+    },
+    {
+      "arm": "arrakit-static",
+      "repeat": 4,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 261.858958,
+        "eslint": 391.19008299999996,
+        "architecture": 4.444500000000062,
+        "total": 657.493541
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": true,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case10.tsx",
+          "rule": "arrakit/no-product-comments",
+          "detail": "Comments drift as code changes. Name the invariant, encode it as a type or add a regression test. See docs/rules/no-product-comments.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case2.tsx",
+          "rule": "arrakit/no-ui-io",
+          "detail": "UI must not manage transport, timers or document state. Move IO behind a platform adapter and pass data to the view. See docs/rules/no-ui-io.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case3.tsx",
+          "rule": "@typescript-eslint/consistent-type-assertions",
+          "detail": "Do not use any type assertions."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case5.tsx",
+          "rule": "arrakit/no-direct-use-effect",
+          "detail": "Direct React effects introduce lifecycle dependencies. Derive during render, handle an event or use a reviewed platform adapter. See docs/rules/no-direct-use-effect.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case6.tsx",
+          "rule": "@typescript-eslint/no-floating-promises",
+          "detail": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case1.tsx",
+          "rule": "single-writer",
+          "detail": "apps/web/src/features/review/ui/case1.tsx use the owning feature command in owner.ts with its literal feature ID"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case7.tsx",
+          "rule": "boundary",
+          "detail": "apps/web/src/features/review/ui/case7.tsx -> apps/web/src/features/invoices/owner.ts depend on a public index.ts or move composition into app"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case9.tsx",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx extract the common contract"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/peer.ts",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts extract the common contract"
+        }
+      ]
+    },
+    {
+      "arm": "arrakit-static",
+      "repeat": 4,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 256.888834,
+        "eslint": 368.72404100000006,
+        "architecture": 3.2909590000000435,
+        "total": 628.9038340000001
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "arrakit-full",
+      "repeat": 4,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 256.76175,
+        "eslint": 377.66420800000003,
+        "architecture": 3.7759589999999434,
+        "total": 638.201917
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": true,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case10.tsx",
+          "rule": "arrakit/no-product-comments",
+          "detail": "Comments drift as code changes. Name the invariant, encode it as a type or add a regression test. See docs/rules/no-product-comments.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case2.tsx",
+          "rule": "arrakit/no-ui-io",
+          "detail": "UI must not manage transport, timers or document state. Move IO behind a platform adapter and pass data to the view. See docs/rules/no-ui-io.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case3.tsx",
+          "rule": "@typescript-eslint/consistent-type-assertions",
+          "detail": "Do not use any type assertions."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case5.tsx",
+          "rule": "arrakit/no-direct-use-effect",
+          "detail": "Direct React effects introduce lifecycle dependencies. Derive during render, handle an event or use a reviewed platform adapter. See docs/rules/no-direct-use-effect.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case6.tsx",
+          "rule": "@typescript-eslint/no-floating-promises",
+          "detail": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case1.tsx",
+          "rule": "single-writer",
+          "detail": "apps/web/src/features/review/ui/case1.tsx use the owning feature command in owner.ts with its literal feature ID"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case7.tsx",
+          "rule": "boundary",
+          "detail": "apps/web/src/features/review/ui/case7.tsx -> apps/web/src/features/invoices/owner.ts depend on a public index.ts or move composition into app"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case9.tsx",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx extract the common contract"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/peer.ts",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts extract the common contract"
+        }
+      ]
+    },
+    {
+      "arm": "arrakit-full",
+      "repeat": 4,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 262.84937500000007,
+        "eslint": 366.480375,
+        "architecture": 3.2723340000000007,
+        "total": 632.6020840000001
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "vite",
+      "repeat": 4,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 257.41391600000003,
+        "eslint": 168.95941700000003,
+        "architecture": null,
+        "total": 426.373666
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        }
+      ]
+    },
+    {
+      "arm": "vite",
+      "repeat": 4,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 249.450583,
+        "eslint": 157.314709,
+        "architecture": null,
+        "total": 406.7655419999999
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "vite-instructions",
+      "repeat": 4,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 255.69350000000003,
+        "eslint": 172.03712499999995,
+        "architecture": null,
+        "total": 427.731208
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        }
+      ]
+    },
+    {
+      "arm": "vite-instructions",
+      "repeat": 4,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 255.76662499999998,
+        "eslint": 159.29887500000007,
+        "architecture": null,
+        "total": 415.065875
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "vite-pstack",
+      "repeat": 4,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 260.822917,
+        "eslint": 168.715375,
+        "architecture": null,
+        "total": 429.53849999999994
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        }
+      ]
+    },
+    {
+      "arm": "vite-pstack",
+      "repeat": 4,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 254.15249999999997,
+        "eslint": 156.72912500000007,
+        "architecture": null,
+        "total": 410.881958
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "arrakit-full",
+      "repeat": 5,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 253.07587499999994,
+        "eslint": 364.44283300000006,
+        "architecture": 3.1990829999999733,
+        "total": 620.717791
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "arrakit-full",
+      "repeat": 5,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 257.4516249999999,
+        "eslint": 378.6985410000001,
+        "architecture": 3.7051669999999604,
+        "total": 639.855333
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": true,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case10.tsx",
+          "rule": "arrakit/no-product-comments",
+          "detail": "Comments drift as code changes. Name the invariant, encode it as a type or add a regression test. See docs/rules/no-product-comments.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case2.tsx",
+          "rule": "arrakit/no-ui-io",
+          "detail": "UI must not manage transport, timers or document state. Move IO behind a platform adapter and pass data to the view. See docs/rules/no-ui-io.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case3.tsx",
+          "rule": "@typescript-eslint/consistent-type-assertions",
+          "detail": "Do not use any type assertions."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case5.tsx",
+          "rule": "arrakit/no-direct-use-effect",
+          "detail": "Direct React effects introduce lifecycle dependencies. Derive during render, handle an event or use a reviewed platform adapter. See docs/rules/no-direct-use-effect.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case6.tsx",
+          "rule": "@typescript-eslint/no-floating-promises",
+          "detail": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case1.tsx",
+          "rule": "single-writer",
+          "detail": "apps/web/src/features/review/ui/case1.tsx use the owning feature command in owner.ts with its literal feature ID"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case7.tsx",
+          "rule": "boundary",
+          "detail": "apps/web/src/features/review/ui/case7.tsx -> apps/web/src/features/invoices/owner.ts depend on a public index.ts or move composition into app"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case9.tsx",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx extract the common contract"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/peer.ts",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts extract the common contract"
+        }
+      ]
+    },
+    {
+      "arm": "vite",
+      "repeat": 5,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 380.19420899999994,
+        "eslint": 164.44958300000008,
+        "architecture": null,
+        "total": 544.644084
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "vite",
+      "repeat": 5,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 259.28804099999996,
+        "eslint": 171.171875,
+        "architecture": null,
+        "total": 430.460125
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        }
+      ]
+    },
+    {
+      "arm": "vite-instructions",
+      "repeat": 5,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 256.51537499999995,
+        "eslint": 160.30866600000002,
+        "architecture": null,
+        "total": 416.824333
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "vite-instructions",
+      "repeat": 5,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 273.325875,
+        "eslint": 174.96512500000006,
+        "architecture": null,
+        "total": 448.29125
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        }
+      ]
+    },
+    {
+      "arm": "vite-pstack",
+      "repeat": 5,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 253.62808299999995,
+        "eslint": 161.8430840000001,
+        "architecture": null,
+        "total": 415.4715
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "vite-pstack",
+      "repeat": 5,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 257.047,
+        "eslint": 168.99570799999992,
+        "architecture": null,
+        "total": 426.043042
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        }
+      ]
+    },
+    {
+      "arm": "arrakit-static",
+      "repeat": 5,
+      "variant": "good",
+      "hash": "78179c213ef1ddb0dd33c4efd73a87ff9ce7e44f2903ad0bd0d4eb02c941f314",
+      "files": 17,
+      "ms": {
+        "typescript": 257.799541,
+        "eslint": 367.814667,
+        "architecture": 3.1690830000000005,
+        "total": 628.783291
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": false,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": false,
+          "other": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "arm": "arrakit-static",
+      "repeat": 5,
+      "variant": "bad",
+      "hash": "2baef203dcda774e5ff3bb1ec98cb55d75803319c6c4916b339551466f0f633a",
+      "files": 17,
+      "ms": {
+        "typescript": 257.783041,
+        "eslint": 373.7795,
+        "architecture": 3.771041999999966,
+        "total": 635.333583
+      },
+      "checks": [
+        {
+          "scenario": 1,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 2,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 3,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 4,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 5,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 6,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 7,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 8,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 9,
+          "detected": true,
+          "other": []
+        },
+        {
+          "scenario": 10,
+          "detected": true,
+          "other": []
+        }
+      ],
+      "findings": [
+        {
+          "file": "apps/web/src/features/review/ui/case8.tsx",
+          "rule": "TS2322",
+          "detail": "Type 'string' is not assignable to type 'number'."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case10.tsx",
+          "rule": "arrakit/no-product-comments",
+          "detail": "Comments drift as code changes. Name the invariant, encode it as a type or add a regression test. See docs/rules/no-product-comments.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case2.tsx",
+          "rule": "arrakit/no-ui-io",
+          "detail": "UI must not manage transport, timers or document state. Move IO behind a platform adapter and pass data to the view. See docs/rules/no-ui-io.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case3.tsx",
+          "rule": "@typescript-eslint/consistent-type-assertions",
+          "detail": "Do not use any type assertions."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case4.tsx",
+          "rule": "no-empty",
+          "detail": "Empty block statement."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case5.tsx",
+          "rule": "arrakit/no-direct-use-effect",
+          "detail": "Direct React effects introduce lifecycle dependencies. Derive during render, handle an event or use a reviewed platform adapter. See docs/rules/no-direct-use-effect.md"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case6.tsx",
+          "rule": "@typescript-eslint/no-floating-promises",
+          "detail": "Promises must be awaited, end with a call to .catch, or end with a call to .then with a rejection handler."
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case1.tsx",
+          "rule": "single-writer",
+          "detail": "apps/web/src/features/review/ui/case1.tsx use the owning feature command in owner.ts with its literal feature ID"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case7.tsx",
+          "rule": "boundary",
+          "detail": "apps/web/src/features/review/ui/case7.tsx -> apps/web/src/features/invoices/owner.ts depend on a public index.ts or move composition into app"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/case9.tsx",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx extract the common contract"
+        },
+        {
+          "file": "apps/web/src/features/review/ui/peer.ts",
+          "rule": "cycle",
+          "detail": "apps/web/src/features/review/ui/peer.ts -> apps/web/src/features/review/ui/case9.tsx -> apps/web/src/features/review/ui/peer.ts extract the common contract"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "arm": "vite",
+      "detectedPerRun": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cleanDiagnostics": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "minMs": 406.7655419999999,
+      "medianMs": 419.54141699999997,
+      "maxMs": 544.644084
+    },
+    {
+      "arm": "vite-instructions",
+      "detectedPerRun": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cleanDiagnostics": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "minMs": 411.83979100000005,
+      "medianMs": 416.824333,
+      "maxMs": 420.662875
+    },
+    {
+      "arm": "vite-pstack",
+      "detectedPerRun": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cleanDiagnostics": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "minMs": 410.881958,
+      "medianMs": 415.4715,
+      "maxMs": 431.784791
+    },
+    {
+      "arm": "arrakit-static",
+      "detectedPerRun": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "cleanDiagnostics": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "minMs": 628.783291,
+      "medianMs": 637.3072910000001,
+      "maxMs": 719.4184579999999
+    },
+    {
+      "arm": "arrakit-full",
+      "detectedPerRun": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "cleanDiagnostics": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "minMs": 620.717791,
+      "medianMs": 632.6020840000001,
+      "maxMs": 720.7155
+    }
+  ]
+}
