@@ -1,0 +1,24 @@
+{
+  "id": "settings",
+  "title": "Settings",
+  "path": "/settings",
+  "data": [],
+  "exceptions": [],
+  "steps": [
+    ["expect", "Settings"],
+    ["checked", "Use compact layout", false],
+    ["click", "Use compact layout"],
+    ["click", "Cancel"],
+    ["expect", "Changes discarded."],
+    ["checked", "Use compact layout", false],
+    ["click", "Use compact layout"],
+    ["failWrite"],
+    ["click", "Save"],
+    ["expect", "Could not save settings. Try again."],
+    ["click", "Save"],
+    ["expect", "Settings saved."],
+    ["reload"],
+    ["checked", "Use compact layout", true],
+    ["stored", "true"]
+  ]
+}

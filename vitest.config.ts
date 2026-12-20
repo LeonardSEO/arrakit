@@ -1,0 +1,2 @@
+import { defineConfig } from 'vitest/config'
+export default defineConfig({test:{include:['tooling/tests/**/*.spec.ts','apps/web/src/**/*.test.{ts,tsx}'],environment:'jsdom'}})

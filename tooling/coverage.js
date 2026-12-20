@@ -1,0 +1,121 @@
+import ts from "typescript";
+import { execFileSync } from "node:child_process";
+
+const testFile = /\.(test|spec)\.[cm]?[jt]sx?$/;
+const controls =
+  /^(?:\.github\/|packages\/(?:eslint-|architecture|verify|typescript-config)|tooling\/|research\/rules\/|(?:apps\/web\/)?(?:tsconfig|vite\.config|package)\.|arrakit\.adapters|eslint\.config|\.dependency-cruiser|vitest\.config|knip\.|lefthook\.|pnpm-|apps\/web\/src\/platform\/adapters\/)/;
+
+function signature(expression) {
+  if (ts.isIdentifier(expression)) return expression.text;
+  if (ts.isPropertyAccessExpression(expression))
+    return signature(expression.expression) + "." + expression.name.text;
+  if (
+    ts.isElementAccessExpression(expression) &&
+    ts.isStringLiteralLike(expression.argumentExpression)
+  )
+    return signature(expression.expression) + "." + expression.argumentExpression.text;
+  if (ts.isCallExpression(expression)) return signature(expression.expression);
+  return "";
+}
+export function cases(file, source) {
+  if (file.endsWith("/verification.json")) {
+    const { steps } = JSON.parse(source);
+    return steps
+      .filter(([op]) => ["expect", "checked", "stored", "count", "reload"].includes(op))
+      .map((step) => JSON.stringify(step));
+  }
+  const root = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
+  const names = new Set(["test", "it", "describe", "suite"]);
+  const results = [];
+  for (const node of root.statements) {
+    if (
+      ts.isImportDeclaration(node) &&
+      ["vitest", "node:test", "@playwright/test"].includes(node.moduleSpecifier.text)
+    ) {
+      const imports = node.importClause?.namedBindings;
+      if (imports && ts.isNamedImports(imports))
+        for (const element of imports.elements)
+          if (names.has(element.propertyName?.text ?? element.name.text))
+            names.add(element.name.text);
+    }
+  }
+  function visit(node) {
+    if (ts.isCallExpression(node)) {
+      const [name, ...parts] = signature(node.expression).split(".");
+      if (
+        ["xit", "xtest", "xdescribe", "fit", "fdescribe"].includes(name) ||
+        (names.has(name) &&
+          parts.some((p) => ["skip", "only", "todo", "skipIf", "runIf", "fixme"].includes(p)))
+      )
+        throw Error(
+          file +
+            " restore disabled or focused test at line " +
+            (1 + root.getLineAndCharacterOfPosition(node.getStart()).line),
+        );
+      if (
+        names.has(name) &&
+        (!parts.includes("each") || ts.isCallExpression(node.expression)) &&
+        node.arguments.length
+      ) {
+        const title = node.arguments[0];
+        const options = node.arguments[1];
+        if (
+          options &&
+          ts.isObjectLiteralExpression(options) &&
+          options.properties.some(
+            (p) =>
+              ["skip", "only", "todo"].includes(p.name?.text) &&
+              p.initializer?.kind !== ts.SyntaxKind.FalseKeyword,
+          )
+        )
+          throw Error(file + " remove skip, todo or only from test options");
+        if (!["suite", "describe"].includes(name))
+          results.push(ts.isStringLiteralLike(title) ? title.text : title.getText());
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(root);
+  return results;
+}
+export function removedCases(file, before, after) {
+  const available = cases(file, after);
+  return cases(file, before).filter((title) => {
+    const index = available.indexOf(title);
+    if (index < 0) return true;
+    available.splice(index, 1);
+    return false;
+  });
+}
+export function reviewDiff(base, root = process.cwd()) {
+  if (!/^[a-f0-9]{40}$/.test(base)) throw Error("BASE_SHA must be a full Git commit ID");
+  const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" });
+  const ancestor = git("merge-base", base, "HEAD").trim();
+  const paths = git("diff", "--no-renames", "--name-only", "-z", ancestor, "HEAD")
+    .split("\0")
+    .filter(Boolean);
+  const lost = [];
+  for (const file of paths) {
+    if (!testFile.test(file) && !file.endsWith("/verification.json")) continue;
+    const previous = git("ls-tree", "-z", ancestor, "--", file);
+    if (!previous) continue;
+    if (!git("ls-tree", "-z", "HEAD", "--", file)) {
+      lost.push(file);
+      continue;
+    }
+    for (const name of removedCases(
+      file,
+      git("show", ancestor + ":" + file),
+      git("show", "HEAD:" + file),
+    ))
+      lost.push(file + " → " + name);
+  }
+  if (lost.length)
+    throw Error(
+      "Restore removed tests or postconditions. Review intentional contract changes separately.\n" +
+        lost.join("\n"),
+    );
+  return paths.filter(
+    (path) => controls.test(path) || testFile.test(path) || path.endsWith("/verification.json"),
+  );
+}

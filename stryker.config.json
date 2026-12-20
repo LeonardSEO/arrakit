@@ -1,0 +1,28 @@
+{
+  "mutate": [
+    "packages/core/index.js"
+  ],
+  "testRunner": "vitest",
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "concurrency": 2,
+  "coverageAnalysis": "perTest",
+  "vitest": {
+    "configFile": "vitest.config.ts"
+  },
+  "plugins": [
+    "@stryker-mutator/vitest-runner"
+  ],
+  "ignorePatterns": [
+    ".agents/**",
+    "artifacts/**",
+    "research/**",
+    ".claude",
+    ".opencode",
+    ".claude/**",
+    ".opencode/**",
+    ".arrakit-tmp/**"
+  ]
+}

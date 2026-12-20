@@ -1,0 +1,8 @@
+pre-commit:
+  commands:
+    quick:
+      run: pnpm integrity && pnpm lint && pnpm architecture
+pre-push:
+  commands:
+    quality:
+      run: pnpm check

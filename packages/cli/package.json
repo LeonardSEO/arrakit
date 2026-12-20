@@ -1,0 +1,25 @@
+{
+  "name": "@arrakit/cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeonardSEO/arrakit.git",
+    "directory": "packages/cli"
+  },
+  "version": "0.1.0",
+  "private": false,
+  "license": "MIT",
+  "bin": {
+    "arrakit": "./index.js"
+  },
+  "type": "module",
+  "exports": "./index.js",
+  "dependencies": {
+    "@arrakit/architecture": "workspace:*",
+    "@arrakit/core": "workspace:*"
+  },
+  "homepage": "https://github.com/LeonardSEO/arrakit#readme",
+  "bugs": {
+    "url": "https://github.com/LeonardSEO/arrakit/issues"
+  },
+  "description": "Generate React features and audit architecture in an existing project."
+}

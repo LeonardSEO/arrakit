@@ -1,0 +1,21 @@
+{
+  "name": "create-arrakit",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeonardSEO/arrakit.git",
+    "directory": "packages/create-arrakit"
+  },
+  "version": "0.1.0",
+  "private": false,
+  "license": "MIT",
+  "bin": {
+    "create-arrakit": "./index.js"
+  },
+  "type": "module",
+  "exports": "./index.js",
+  "homepage": "https://github.com/LeonardSEO/arrakit#readme",
+  "bugs": {
+    "url": "https://github.com/LeonardSEO/arrakit/issues"
+  },
+  "description": "Create an Arrakit React and TypeScript project."
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@arrakit/eslint-plugin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeonardSEO/arrakit.git",
+    "directory": "packages/eslint-plugin"
+  },
+  "version": "0.1.0",
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.js",
+  "dependencies": {},
+  "peerDependencies": {
+    "eslint": "^10.0.0",
+    "typescript": "^5.9.3"
+  },
+  "homepage": "https://github.com/LeonardSEO/arrakit#readme",
+  "bugs": {
+    "url": "https://github.com/LeonardSEO/arrakit/issues"
+  },
+  "description": "ESLint rules for effects, UI access and product comments."
+}

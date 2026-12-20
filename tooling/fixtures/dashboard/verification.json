@@ -1,0 +1,53 @@
+{
+  "id": "dashboard",
+  "path": "/dashboard",
+  "title": "Dashboard",
+  "data": ["Malformed total", "Empty response", "Older result arrives last"],
+  "exceptions": [],
+  "responses": [
+    {
+      "path": "/api/totals",
+      "body": {
+        "totals": ["wrong"]
+      }
+    },
+    {
+      "path": "/api/totals",
+      "body": {
+        "totals": []
+      }
+    },
+    {
+      "path": "/api/totals",
+      "body": {
+        "totals": [10]
+      }
+    },
+    {
+      "path": "/api/totals",
+      "body": {
+        "totals": [20, 22]
+      }
+    }
+  ],
+  "steps": [
+    ["expect", "Dashboard"],
+    ["click", "Refresh"],
+    ["expect", "Loading totals"],
+    ["respond", 1],
+    ["expect", "Could not load totals"],
+    ["click", "Retry"],
+    ["respond", 2],
+    ["expect", "No totals yet"],
+    ["click", "Refresh"],
+    ["expect", "1 pending"],
+    ["click", "Refresh"],
+    ["expect", "2 pending"],
+    ["respond", 4],
+    ["expect", "Total 42"],
+    ["expect", "1 pending"],
+    ["respond", 3],
+    ["expect", "No requests pending"],
+    ["expect", "Total 42"]
+  ]
+}

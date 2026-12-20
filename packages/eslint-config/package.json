@@ -1,0 +1,28 @@
+{
+  "name": "@arrakit/eslint-config",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeonardSEO/arrakit.git",
+    "directory": "packages/eslint-config"
+  },
+  "version": "0.1.0",
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.js",
+  "dependencies": {
+    "@eslint/js": "^10.0.1",
+    "@arrakit/eslint-plugin": "workspace:*",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "typescript-eslint": "8.76.0"
+  },
+  "peerDependencies": {
+    "eslint": "^10.0.0",
+    "typescript": "^5.9.3"
+  },
+  "homepage": "https://github.com/LeonardSEO/arrakit#readme",
+  "bugs": {
+    "url": "https://github.com/LeonardSEO/arrakit/issues"
+  },
+  "description": "Type-aware ESLint configuration for Arrakit React projects."
+}

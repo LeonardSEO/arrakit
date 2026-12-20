@@ -1,0 +1,29 @@
+{
+  "workspaces": {
+    ".": {
+      "entry": [
+        "tooling/tests/*.{test.js,spec.ts}",
+        "tooling/fixtures/*/{entrypoint.ts,view.tsx}",
+        "tooling/evals/gate.js"
+      ],
+      "project": [
+        "tooling/**/*.{ts,tsx,js}",
+        "*.{js,cjs,ts}"
+      ]
+    },
+    "apps/web": {
+      "entry": [
+        "src/{app/main.tsx,features/*/entrypoint.ts,features/*/view.tsx}"
+      ],
+      "project": [
+        "src/**/*.{ts,tsx}"
+      ]
+    },
+    "packages/*": {},
+    "packages/verify": {
+      "ignoreBinaries": [
+        "ffmpeg"
+      ]
+    }
+  }
+}

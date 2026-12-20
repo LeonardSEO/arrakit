@@ -1,0 +1,22 @@
+{
+  "name": "@arrakit/skills",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeonardSEO/arrakit.git",
+    "directory": "packages/skills"
+  },
+  "version": "0.1.0",
+  "private": false,
+  "license": "MIT",
+  "bin": {
+    "arrakit-skills": "./index.js"
+  },
+  "type": "module",
+  "exports": "./index.js",
+  "dependencies": {},
+  "homepage": "https://github.com/LeonardSEO/arrakit#readme",
+  "bugs": {
+    "url": "https://github.com/LeonardSEO/arrakit/issues"
+  },
+  "description": "Install the reviewed Arrakit coding skill collection into a project."
+}
