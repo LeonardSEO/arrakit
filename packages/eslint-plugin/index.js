@@ -145,4 +145,4 @@ const rules = {
     }),
   ),
 };
-export default { meta: { name: "@arrakit/eslint-plugin", version: "0.1.0" }, rules };
+export default { meta: { name: "@arrakit/eslint-plugin", version: "0.1.1" }, rules };

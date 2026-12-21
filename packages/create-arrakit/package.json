@@ -5,7 +5,7 @@
     "url": "git+https://github.com/LeonardSEO/arrakit.git",
     "directory": "packages/create-arrakit"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "license": "MIT",
   "bin": {
