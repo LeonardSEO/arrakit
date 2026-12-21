@@ -5,11 +5,14 @@ import assert from "node:assert/strict";
 
 import { create } from "../packages/create-arrakit/index.js";
 
-function install(project, version, offline) {
+function install(project, version, smokeTest) {
   const cmd = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
   const run = (...args) =>
     execFileSync(cmd, args, {
       cwd: project,
+      env: smokeTest
+        ? { ...process.env, npm_config_cache_dir: join(project, ".arrakit-tmp", "pnpm-cache") }
+        : process.env,
       shell: process.platform === "win32",
       stdio: "inherit",
     });
@@ -34,7 +37,13 @@ function install(project, version, offline) {
     join(project, "pnpm-workspace.yaml"),
     "\noverrides:\n" + overrides.join("\n") + "\n",
   );
-  run("install", ...(offline ? ["--offline"] : []), "--no-frozen-lockfile");
+  if (smokeTest) {
+    run("install", "--lockfile-only", "--no-frozen-lockfile");
+    run("fetch", "--frozen-lockfile");
+    run("install", "--offline", "--frozen-lockfile");
+  } else {
+    run("install", "--no-frozen-lockfile");
+  }
   for (const name of ["architecture", "cli"])
     assert.deepEqual(
       readFileSync(join(project, "node_modules/@arrakit", name, "index.js")),
