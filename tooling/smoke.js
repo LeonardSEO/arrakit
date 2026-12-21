@@ -1,3 +1,4 @@
+import { fetchStarter } from "./starter-lock.js";
 import { candidate } from "./candidate.js";
 import { execFileSync } from "node:child_process";
 import {
@@ -91,7 +92,7 @@ try {
     JSON.parse(readFileSync(join(project, ".github/control-reviewers.json"), "utf8")),
     [],
   );
-  pnpm("fetch", "--frozen-lockfile");
+  await fetchStarter(project, pnpm);
   pnpm("install", "--offline", "--frozen-lockfile");
   pnpm("check");
   pnpm("build");

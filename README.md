@@ -32,33 +32,24 @@ npx create-arrakit@latest my-app && cd my-app && pnpm dev
 
 Use a shell with `&&` (including PowerShell 7). If the directory exists, pick an unused name and run the entire chain again. This avoids starting a different app after a failed scaffold. Open the URL Vite prints. The home page is deliberately empty. You choose the first feature.
 
-### Try the lean starter from main
+Arrakit creates one private React application with its own lockfile, architecture checks and 83 agent skills. Package sources, the invoice planner, benchmarks and release tooling stay in this repository.
 
-The npm release above still uses the 0.2.0 workspace layout. For the new application-only layout, clone this repository and run the generator from its root.
+### Try a feature with storage
 
-```sh
-node packages/create-arrakit/index.js ../my-app
-```
-
-This creates one private application with its own lockfile and the published Arrakit packages. It includes the quality checks, agent skills and a short project guide. The planner, package sources, release tooling and benchmark data stay in this repository.
-
-### Preview the new architecture and data generator
-
-The source checkout includes stricter module placement and an optional data feature. The regular starter still pins the published 0.2.0 packages. To test the candidate locally, run these commands from a checkout with dependencies installed.
+From your new app, run the following commands. Install Chromium once for browser verification.
 
 ```sh
-pnpm starter:local ../preview-app
-cd ../preview-app
 pnpm feature:create orders --data
 pnpm check
+pnpm browser:install
 pnpm verify:feature orders
 ```
 
-This preview uses relative links to the local package archives. Keep the checkout and archives in place. Use a fresh preview after repacking. For an ordinary page, omit `--data`. See [storage and import rules](docs/architecture/README.md#allowed-imports).
+Open `/orders` to try the reference list. The generated test checks failed writes, retry, persistence after reload and duplicate prevention. Omit `--data` for an ordinary page. See [storage and import rules](https://github.com/LeonardSEO/arrakit/blob/v0.3.0/docs/architecture/README.md#allowed-imports).
 
 ## Try the independent check
 
-In a checkout of the [v0.2.0 source](https://github.com/LeonardSEO/arrakit/tree/v0.2.0), run the browser-only [invoice planner](https://github.com/LeonardSEO/arrakit/tree/main/examples/planner) against a [reviewed acceptance contract](https://github.com/LeonardSEO/arrakit/blob/main/docs/decisions/0003-trust.md). Install workspace dependencies and Chromium first.
+In a checkout of the [v0.3.0 source](https://github.com/LeonardSEO/arrakit/tree/v0.3.0), run the browser-only [invoice planner](https://github.com/LeonardSEO/arrakit/tree/main/examples/planner) against a [reviewed acceptance contract](https://github.com/LeonardSEO/arrakit/blob/main/docs/decisions/0003-trust.md). Install workspace dependencies and Chromium first.
 
 ```sh
 node examples/planner/check.js --evidence

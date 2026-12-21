@@ -10,6 +10,8 @@ pnpm dev
 
 Run `pnpm feature:create orders`. Open `/orders`, edit the feature under `apps/web/src/features/orders/` and describe its real behavior in `verification.json`. [Architecture](docs/architecture/README.md) explains the boundaries.
 
+For a reference list with localStorage, a memory adapter, contract tests and a browser scenario, use `pnpm feature:create invoices --data`. Only `owner.ts` writes to the feature key. This example assumes a single browser tab.
+
 | Command | Purpose |
 | --- | --- |
 | `pnpm fast` | Check types and architecture |

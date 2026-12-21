@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@arrakit/core':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.3.0
+        version: 0.3.0
       '@tanstack/react-router':
         specifier: 1.171.0
         version: 1.171.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -22,20 +22,20 @@ importers:
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@arrakit/architecture':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.3.0
+        version: 0.3.0
       '@arrakit/cli':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.3.0
+        version: 0.3.0
       '@arrakit/eslint-config':
-        specifier: 0.2.0
-        version: 0.2.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+        specifier: 0.3.0
+        version: 0.3.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
       '@arrakit/typescript-config':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.3.0
+        version: 0.3.0
       '@arrakit/verify':
-        specifier: 0.2.0
-        version: 0.2.0(playwright-core@1.66.1)(vite@8.4.4(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 0.3.0
+        version: 0.3.0(playwright-core@1.66.1)(vite@8.4.4(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
       '@babel/core':
         specifier: ^7.29.21
         version: 7.29.21
@@ -108,40 +108,40 @@ importers:
 
 packages:
 
-  '@arrakit/architecture@0.2.0':
-    resolution: {integrity: sha512-NUcokGBFAGEe1R5DAM+g0pzLbBLjQ4ETYuKjHTMLxNvEtnRn4wgY72o9wQaVKPgkt7LrCnMeQ7/IAYpC+xQkZA==}
+  '@arrakit/architecture@0.3.0':
+    resolution: {integrity: sha512-xUx60vMjGo1WIeiTdPxScSBSw0yaNynyS7DxZtDf4naqLr62SRKe5kk5k0kIEQ09RTjApjB5aWv42itq+V5sJA==}
     engines: {node: '>=22.22.0'}
     hasBin: true
 
-  '@arrakit/cli@0.2.0':
-    resolution: {integrity: sha512-hZ9THUtklecBah6gc5PUGL8NF3SGnXcj8Na+6ZqjxSOBxQUHd6j5PjMhKzAJjHh9kSJUVRzHo/DV4zqAaU+X5A==}
+  '@arrakit/cli@0.3.0':
+    resolution: {integrity: sha512-GzXYUkMB4+N1tO3oGOiLm+pAkSaq3OpDLW+ehXl6MIafzixX6KMXaMqvMbF7zCqPVC2y+b9Imy27Mun8r5ph4A==}
     engines: {node: '>=22.22.0'}
     hasBin: true
 
-  '@arrakit/core@0.2.0':
-    resolution: {integrity: sha512-AB2xizuj8I2S5r8R4Bx24cnRxdYhT2sf3ShKpErjyhR3G1GKePVnYAZLKnFPni7w/WvEYJMoU/RhkQzXZ7hf1g==}
+  '@arrakit/core@0.3.0':
+    resolution: {integrity: sha512-k+PXdQepolddNsK2mcoJp48g8uuyRCha6KC2g4L+5TJsKOyQgbAsPLnQ5BHBizIk+GK0ph8AUP1juJufAbvcLg==}
     engines: {node: '>=22.22.0'}
 
-  '@arrakit/eslint-config@0.2.0':
-    resolution: {integrity: sha512-wMIXu/R9uIlwwujnX7xXMk9hW6uE/70LELOiiBKSaKbyb94nJ0qUrfp38QPGzSrRJYnfKbPC4OEXTtvrM3+kbA==}
+  '@arrakit/eslint-config@0.3.0':
+    resolution: {integrity: sha512-+St2EqgyTv/tSOrrq63JRpeM/pJvh4g/dv/7dvm/tgRUBgLAHpgKieUD2LctBbk7Y6qphLq4Ub1ZSzcfSiTQAg==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       eslint: ^10.0.0
       typescript: ^5.9.3
 
-  '@arrakit/eslint-plugin@0.2.0':
-    resolution: {integrity: sha512-Ad8+Y+568GmJK0CHYw8mKCS9LlWFiOvgve5+2L8CIo4i2SH1t5MFlRrjm87gJEVMhy858+TYeBwTUX6ZxWzShQ==}
+  '@arrakit/eslint-plugin@0.3.0':
+    resolution: {integrity: sha512-vOR47U5jxrHBMx5gfyaGz+jdYIH11Pm1v/JygIR+5P7sznAET8RpI0Ja8VmnaB6cF9jBBxsAj9hM0LNSnFhnuA==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       eslint: ^10.0.0
       typescript: ^5.9.3
 
-  '@arrakit/typescript-config@0.2.0':
-    resolution: {integrity: sha512-7326hywkB4zUUfgkuuHonW8Ulw64tYPWu5hzHDF9pQE+64vdyjsBE8/A06yQ9bSst7QaiBEtIJ3Rq6fbnwXyYQ==}
+  '@arrakit/typescript-config@0.3.0':
+    resolution: {integrity: sha512-XqqmoD/U/dvMO5cCfO9Ju9K3Izf3O9PWtF8fBK3ZVIAiJQQj9BlhjpQqi9Gr3AJm0XmkLJB2X9RTbgrOBFjiFg==}
     engines: {node: '>=22.22.0'}
 
-  '@arrakit/verify@0.2.0':
-    resolution: {integrity: sha512-vvktBnL51IwwU6yKT3pC87UdKWeF6bUzhW6/N1nfWYwLfJMLKovTXkcEIy8to6ZXz7SFLbAVpj7TLA+wJM3nyg==}
+  '@arrakit/verify@0.3.0':
+    resolution: {integrity: sha512-+bIq/dHKQ2t5oe6vexfO0v2lnHkN1O4Qgaqs0dECsOsU4h08TvLDetevvOgW2Jpk00ueQ0x0C1laETweP2KHlg==}
     engines: {node: '>=22.22.0'}
     hasBin: true
     peerDependencies:
@@ -2842,21 +2842,21 @@ packages:
 
 snapshots:
 
-  '@arrakit/architecture@0.2.0':
+  '@arrakit/architecture@0.3.0':
     dependencies:
-      '@arrakit/core': 0.2.0
+      '@arrakit/core': 0.3.0
       typescript: 5.9.3
 
-  '@arrakit/cli@0.2.0':
+  '@arrakit/cli@0.3.0':
     dependencies:
-      '@arrakit/architecture': 0.2.0
-      '@arrakit/core': 0.2.0
+      '@arrakit/architecture': 0.3.0
+      '@arrakit/core': 0.3.0
 
-  '@arrakit/core@0.2.0': {}
+  '@arrakit/core@0.3.0': {}
 
-  '@arrakit/eslint-config@0.2.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+  '@arrakit/eslint-config@0.3.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
     dependencies:
-      '@arrakit/eslint-plugin': 0.2.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@arrakit/eslint-plugin': 0.3.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
       '@eslint/js': 10.0.1(eslint@10.17.0(jiti@2.7.0))
       eslint: 10.17.0(jiti@2.7.0)
       eslint-plugin-react-hooks: 7.1.1(eslint@10.17.0(jiti@2.7.0))
@@ -2867,16 +2867,16 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@arrakit/eslint-plugin@0.2.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+  '@arrakit/eslint-plugin@0.3.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)
       typescript: 5.9.3
 
-  '@arrakit/typescript-config@0.2.0': {}
+  '@arrakit/typescript-config@0.3.0': {}
 
-  '@arrakit/verify@0.2.0(playwright-core@1.66.1)(vite@8.4.4(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))':
+  '@arrakit/verify@0.3.0(playwright-core@1.66.1)(vite@8.4.4(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@arrakit/architecture': 0.2.0
+      '@arrakit/architecture': 0.3.0
       '@axe-core/playwright': 4.14.1(playwright-core@1.66.1)
       playwright: 1.66.1
       vite: 8.4.4(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)

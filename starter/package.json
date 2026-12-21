@@ -31,7 +31,7 @@
     "mutate": "stryker run"
   },
   "dependencies": {
-    "@arrakit/core": "0.2.0",
+    "@arrakit/core": "0.3.0",
     "@tanstack/react-router": "1.171.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -60,10 +60,10 @@
     "typescript": "5.9.3",
     "vite": "^8.4.4",
     "vitest": "5.1.2",
-    "@arrakit/eslint-config": "0.2.0",
-    "@arrakit/architecture": "0.2.0",
-    "@arrakit/verify": "0.2.0",
-    "@arrakit/cli": "0.2.0",
-    "@arrakit/typescript-config": "0.2.0"
+    "@arrakit/eslint-config": "0.3.0",
+    "@arrakit/architecture": "0.3.0",
+    "@arrakit/verify": "0.3.0",
+    "@arrakit/cli": "0.3.0",
+    "@arrakit/typescript-config": "0.3.0"
   }
 }

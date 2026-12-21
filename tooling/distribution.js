@@ -32,7 +32,7 @@ export function assertDistributable(name) {
       (part) =>
         !part || part === "." || part === ".." || excluded.has(part) || part.startsWith(".env"),
     ) ||
-    /^(?:package\/)?(?:docs\/RELEASE\.md|tooling\/(?:pack|smoke|candidate|registry|maintainer|extract|pstack-review|agent-audit)\.js|\.github\/workflows\/(?:publish|acceptance)\.yml)$/i.test(
+    /^(?:package\/)?(?:docs\/RELEASE\.md|tooling\/(?:pack|smoke|starter-lock|candidate|registry|maintainer|extract|pstack-review|agent-audit)\.js|\.github\/workflows\/(?:publish|acceptance)\.yml)$/i.test(
       name,
     ) ||
     /(^|\/)skills\/(new-feature|evidence-driven-testing)(\/|$)/i.test(name) ||
