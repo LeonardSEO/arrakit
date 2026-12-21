@@ -19,10 +19,11 @@ const project = join(root, "new-app");
 const run = (bin, args, cwd) =>
   execFileSync(bin, args, { cwd, stdio: "inherit", shell: shell && bin !== node });
 const pnpm = (...args) => run(shell ? "pnpm.cmd" : "pnpm", args, project);
+const version = JSON.parse(readFileSync("package.json", "utf8")).version;
 function unpack(name) {
   const target = join(root, name);
   mkdirSync(target);
-  const archive = resolve("artifacts/packages", name + "-0.1.0.tgz");
+  const archive = resolve("artifacts/packages", name + "-" + version + ".tgz");
   run("tar", ["xzf", archive], target);
   return join(target, "package/index.js");
 }
