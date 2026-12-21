@@ -1,0 +1,49 @@
+{
+  "id": "planner/invoice-commit",
+  "revision": 1,
+  "author": "independent-acceptance-agent",
+  "path": "/invoices",
+  "preconditions": [
+    "Fresh browser context with a shared origin across tabs",
+    "Invoice list is ready when New invoice is enabled. The newest invoice appears on page one.",
+    "All required inputs except reference, quantity and unit price have valid defaults for a single line. No tax or discount applies.",
+    "A successful save closes the editor. Editing clears prior success."
+  ],
+  "storage": {
+    "database": "arrakit-planner",
+    "store": "invoices",
+    "fields": ["reference", "totalCents", "version"]
+  },
+  "controls": {
+    "create": "New invoice",
+    "edit": "Edit INV-4821",
+    "reference": "Invoice reference",
+    "quantity": "Quantity",
+    "price": "Unit price",
+    "save": "Save invoice"
+  },
+  "messages": {
+    "success": "Invoice saved.",
+    "conflict": "Invoice changed in another tab.",
+    "failed": "Could not save invoice. Try again."
+  },
+  "reference": "INV-4821",
+  "quantity": 3,
+  "scenarios": [
+    {
+      "id": "duplicate-save",
+      "action": "Double-click Save invoice for one line at 12.34. Reload and reopen.",
+      "expected": "Exactly one new record, version 1, total 3702 cents. Price and quantity survive reload. Existing invoices stay intact."
+    },
+    {
+      "id": "stale-edit",
+      "action": "Open revision 1 in two tabs. Save 25.20 in A then 99.99 in B.",
+      "expected": "Only A commits, version 2, total 7560 cents. B displays a conflict, preserves its draft and shows no success."
+    },
+    {
+      "id": "abort-retry",
+      "action": "Edit revision 2 to 7.15. Abort its write transaction once, then retry with the keyboard.",
+      "expected": "First attempt shows failure without success, retains the draft and keeps all records unchanged. Retry commits exactly once, version 3, total 2145 cents after reload."
+    }
+  ]
+}

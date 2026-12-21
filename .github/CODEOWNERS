@@ -18,3 +18,7 @@
 /.dependency-cruiser.cjs @LeonardSEO
 **/*.spec.* @LeonardSEO
 /apps/web/package.json @LeonardSEO
+/acceptance/ @LeonardSEO
+/.arrakit.json @LeonardSEO
+**/baselines/ @LeonardSEO
+/examples/planner/check.js @LeonardSEO

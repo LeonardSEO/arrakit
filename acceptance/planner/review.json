@@ -1,0 +1,9 @@
+{
+  "id": "planner/invoice-commit",
+  "revision": 1,
+  "author": "independent-acceptance-agent",
+  "reviewer": "review_contract",
+  "decision": "approved",
+  "contract": "9ee5263f893d40dd8e97dd19f7e3d36fd60b823310a0993ca9108fd8aaf4fec2",
+  "probe": "98bf976d35859c085fcc7ccba793be6bf99d5ca53c2d1707b262fe6e106b80f4"
+}
