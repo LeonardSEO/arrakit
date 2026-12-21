@@ -17,6 +17,10 @@ function signature(expression) {
   return "";
 }
 export function cases(file, source) {
+  if (file === "research/rules/verification.json")
+    return JSON.parse(source)
+      .map((rule) => rule.id)
+      .sort();
   if (file.endsWith("/verification.json")) {
     const map = JSON.parse(source);
     return [map, ...(map.scenarios ?? [])].flatMap((scenario) =>

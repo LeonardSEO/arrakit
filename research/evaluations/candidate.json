@@ -9,7 +9,7 @@
   ],
   "cpu": "Apple M4",
   "logicalCpus": 10,
-  "startedAt": "2026-12-21T17:26:11.057Z",
+  "startedAt": "2026-12-21T17:31:57.731Z",
   "projects": [
     {
       "count": 10,
@@ -22,98 +22,98 @@
           "results": [
             {
               "gate": "install",
-              "ms": 1951,
-              "peakRssBytes": 339886080,
+              "ms": 1711,
+              "peakRssBytes": 322781184,
               "code": 0
             },
             {
               "gate": "generate",
-              "ms": 245,
-              "peakRssBytes": 105938944,
+              "ms": 232,
+              "peakRssBytes": 106889216,
               "code": 0
             },
             {
               "gate": "integrity",
-              "ms": 1769,
-              "peakRssBytes": 199983104,
+              "ms": 1746,
+              "peakRssBytes": 200441856,
               "code": 0
             },
             {
               "gate": "typecheck",
-              "ms": 1117,
-              "peakRssBytes": 225607680,
+              "ms": 1163,
+              "peakRssBytes": 225443840,
               "code": 0
             },
             {
               "gate": "lint",
-              "ms": 2054,
-              "peakRssBytes": 360529920,
+              "ms": 1821,
+              "peakRssBytes": 360333312,
               "code": 0
             },
             {
               "gate": "architecture",
-              "ms": 562,
-              "peakRssBytes": 129368064,
+              "ms": 493,
+              "peakRssBytes": 129499136,
               "code": 0
             },
             {
               "gate": "cruise",
-              "ms": 817,
-              "peakRssBytes": 165462016,
+              "ms": 842,
+              "peakRssBytes": 168476672,
               "code": 0
             },
             {
               "gate": "test",
-              "ms": 13895,
-              "peakRssBytes": 458620928,
+              "ms": 13567,
+              "peakRssBytes": 459636736,
               "code": 0
             },
             {
               "gate": "deadcode",
-              "ms": 1279,
-              "peakRssBytes": 204357632,
+              "ms": 1350,
+              "peakRssBytes": 202014720,
               "code": 0
             },
             {
               "gate": "build",
-              "ms": 2122,
-              "peakRssBytes": 283017216,
+              "ms": 2352,
+              "peakRssBytes": 282443776,
               "code": 0
             },
             {
               "gate": "verifyOne",
-              "ms": 5203,
-              "peakRssBytes": 327729152,
+              "ms": 5301,
+              "peakRssBytes": 323796992,
               "code": 0
             },
             {
               "gate": "tsIncremental",
-              "ms": 875,
-              "peakRssBytes": 222969856,
+              "ms": 949,
+              "peakRssBytes": 224821248,
               "code": 0
             },
             {
               "gate": "lintCached",
-              "ms": 1479,
-              "peakRssBytes": 357826560,
+              "ms": 1795,
+              "peakRssBytes": 359546880,
               "code": 0
             },
             {
               "gate": "lintOne",
-              "ms": 1058,
-              "peakRssBytes": 305577984,
+              "ms": 1199,
+              "peakRssBytes": 310149120,
               "code": 0
             },
             {
               "gate": "architectureConcurrent",
-              "ms": 524,
-              "peakRssBytes": 130187264,
+              "ms": 593,
+              "peakRssBytes": 129482752,
               "code": 0
             },
             {
               "gate": "typecheckConcurrent",
-              "ms": 784,
-              "peakRssBytes": 222035968,
+              "ms": 958,
+              "peakRssBytes": 223870976,
               "code": 0
             }
           ],
@@ -123,99 +123,99 @@
             "gzipBytes": 97503,
             "sha256": "58618a7ab0a959be93bccb84f00630c0aa094b6f53935fa869a656fc0e94ff18"
           },
-          "concurrentWallMs": 784
+          "concurrentWallMs": 958
         },
         {
           "state": "warm",
           "results": [
             {
               "gate": "install",
-              "ms": 399,
-              "peakRssBytes": 178028544,
+              "ms": 455,
+              "peakRssBytes": 178536448,
               "code": 0
             },
             {
               "gate": "integrity",
-              "ms": 1704,
-              "peakRssBytes": 199983104,
+              "ms": 1807,
+              "peakRssBytes": 198836224,
               "code": 0
             },
             {
               "gate": "typecheck",
-              "ms": 784,
-              "peakRssBytes": 223461376,
+              "ms": 955,
+              "peakRssBytes": 223363072,
               "code": 0
             },
             {
               "gate": "lint",
-              "ms": 1370,
-              "peakRssBytes": 356302848,
+              "ms": 1603,
+              "peakRssBytes": 356515840,
               "code": 0
             },
             {
               "gate": "architecture",
-              "ms": 551,
-              "peakRssBytes": 129564672,
+              "ms": 472,
+              "peakRssBytes": 129744896,
               "code": 0
             },
             {
               "gate": "cruise",
-              "ms": 779,
-              "peakRssBytes": 166412288,
+              "ms": 679,
+              "peakRssBytes": 164741120,
               "code": 0
             },
             {
               "gate": "test",
-              "ms": 13564,
-              "peakRssBytes": 458833920,
+              "ms": 12890,
+              "peakRssBytes": 462831616,
               "code": 0
             },
             {
               "gate": "deadcode",
-              "ms": 1174,
-              "peakRssBytes": 170426368,
+              "ms": 967,
+              "peakRssBytes": 168919040,
               "code": 0
             },
             {
               "gate": "build",
-              "ms": 2030,
-              "peakRssBytes": 283688960,
+              "ms": 1583,
+              "peakRssBytes": 280133632,
               "code": 0
             },
             {
               "gate": "verifyOne",
-              "ms": 5322,
-              "peakRssBytes": 339968000,
+              "ms": 5020,
+              "peakRssBytes": 340672512,
               "code": 0
             },
             {
               "gate": "tsIncremental",
-              "ms": 1025,
-              "peakRssBytes": 189251584,
+              "ms": 597,
+              "peakRssBytes": 185712640,
               "code": 0
             },
             {
               "gate": "lintCached",
-              "ms": 3366,
-              "peakRssBytes": 339001344,
+              "ms": 1395,
+              "peakRssBytes": 358744064,
               "code": 0
             },
             {
               "gate": "lintOne",
-              "ms": 1601,
-              "peakRssBytes": 289079296,
+              "ms": 1036,
+              "peakRssBytes": 308264960,
               "code": 0
             },
             {
               "gate": "architectureConcurrent",
-              "ms": 784,
-              "peakRssBytes": 131334144,
+              "ms": 585,
+              "peakRssBytes": 130187264,
               "code": 0
             },
             {
               "gate": "typecheckConcurrent",
-              "ms": 1405,
-              "peakRssBytes": 225132544,
+              "ms": 916,
+              "peakRssBytes": 224526336,
               "code": 0
             }
           ],
@@ -225,7 +225,7 @@
             "gzipBytes": 97503,
             "sha256": "58618a7ab0a959be93bccb84f00630c0aa094b6f53935fa869a656fc0e94ff18"
           },
-          "concurrentWallMs": 1406
+          "concurrentWallMs": 917
         }
       ]
     },
@@ -240,98 +240,98 @@
           "results": [
             {
               "gate": "install",
-              "ms": 2054,
-              "peakRssBytes": 342474752,
+              "ms": 1764,
+              "peakRssBytes": 320929792,
               "code": 0
             },
             {
               "gate": "generate",
-              "ms": 299,
-              "peakRssBytes": 110444544,
+              "ms": 287,
+              "peakRssBytes": 110526464,
               "code": 0
             },
             {
               "gate": "integrity",
-              "ms": 2013,
-              "peakRssBytes": 199081984,
+              "ms": 1578,
+              "peakRssBytes": 198623232,
               "code": 0
             },
             {
               "gate": "typecheck",
-              "ms": 1111,
-              "peakRssBytes": 231161856,
+              "ms": 1032,
+              "peakRssBytes": 234487808,
               "code": 0
             },
             {
               "gate": "lint",
-              "ms": 2254,
-              "peakRssBytes": 410533888,
+              "ms": 1925,
+              "peakRssBytes": 397639680,
               "code": 0
             },
             {
               "gate": "architecture",
-              "ms": 566,
-              "peakRssBytes": 129581056,
+              "ms": 476,
+              "peakRssBytes": 129597440,
               "code": 0
             },
             {
               "gate": "cruise",
-              "ms": 813,
-              "peakRssBytes": 169181184,
+              "ms": 833,
+              "peakRssBytes": 168329216,
               "code": 0
             },
             {
               "gate": "test",
-              "ms": 14836,
-              "peakRssBytes": 454082560,
+              "ms": 12796,
+              "peakRssBytes": 456540160,
               "code": 0
             },
             {
               "gate": "deadcode",
-              "ms": 1309,
-              "peakRssBytes": 202571776,
+              "ms": 1191,
+              "peakRssBytes": 201736192,
               "code": 0
             },
             {
               "gate": "build",
-              "ms": 2458,
-              "peakRssBytes": 286883840,
+              "ms": 2064,
+              "peakRssBytes": 295419904,
               "code": 0
             },
             {
               "gate": "verifyOne",
-              "ms": 6354,
-              "peakRssBytes": 334561280,
+              "ms": 5214,
+              "peakRssBytes": 354320384,
               "code": 0
             },
             {
               "gate": "tsIncremental",
-              "ms": 1408,
-              "peakRssBytes": 228098048,
+              "ms": 887,
+              "peakRssBytes": 225869824,
               "code": 0
             },
             {
               "gate": "lintCached",
-              "ms": 2542,
-              "peakRssBytes": 370507776,
+              "ms": 1548,
+              "peakRssBytes": 406126592,
               "code": 0
             },
             {
               "gate": "lintOne",
-              "ms": 1492,
-              "peakRssBytes": 316309504,
+              "ms": 1052,
+              "peakRssBytes": 307888128,
               "code": 0
             },
             {
               "gate": "architectureConcurrent",
-              "ms": 906,
-              "peakRssBytes": 130105344,
+              "ms": 537,
+              "peakRssBytes": 129695744,
               "code": 0
             },
             {
               "gate": "typecheckConcurrent",
-              "ms": 1631,
-              "peakRssBytes": 208027648,
+              "ms": 969,
+              "peakRssBytes": 226295808,
               "code": 0
             }
           ],
@@ -341,99 +341,99 @@
             "gzipBytes": 106473,
             "sha256": "3eb1c05410d44fd25e6ffefa9edd4c0cd285e4500a769487e08331468dad684c"
           },
-          "concurrentWallMs": 1631
+          "concurrentWallMs": 969
         },
         {
           "state": "warm",
           "results": [
             {
               "gate": "install",
-              "ms": 654,
-              "peakRssBytes": 179290112,
+              "ms": 451,
+              "peakRssBytes": 178257920,
               "code": 0
             },
             {
               "gate": "integrity",
-              "ms": 2410,
-              "peakRssBytes": 200523776,
+              "ms": 1425,
+              "peakRssBytes": 199081984,
               "code": 0
             },
             {
               "gate": "typecheck",
-              "ms": 1415,
-              "peakRssBytes": 231522304,
+              "ms": 863,
+              "peakRssBytes": 224018432,
               "code": 0
             },
             {
               "gate": "lint",
-              "ms": 1947,
-              "peakRssBytes": 407535616,
+              "ms": 1523,
+              "peakRssBytes": 401670144,
               "code": 0
             },
             {
               "gate": "architecture",
-              "ms": 579,
-              "peakRssBytes": 129941504,
+              "ms": 423,
+              "peakRssBytes": 129417216,
               "code": 0
             },
             {
               "gate": "cruise",
-              "ms": 854,
-              "peakRssBytes": 169017344,
+              "ms": 605,
+              "peakRssBytes": 167526400,
               "code": 0
             },
             {
               "gate": "test",
-              "ms": 15100,
-              "peakRssBytes": 463798272,
+              "ms": 11804,
+              "peakRssBytes": 456310784,
               "code": 0
             },
             {
               "gate": "deadcode",
-              "ms": 1394,
-              "peakRssBytes": 167870464,
+              "ms": 1041,
+              "peakRssBytes": 171294720,
               "code": 0
             },
             {
               "gate": "build",
-              "ms": 2476,
-              "peakRssBytes": 296583168,
+              "ms": 1742,
+              "peakRssBytes": 293388288,
               "code": 0
             },
             {
               "gate": "verifyOne",
-              "ms": 5691,
-              "peakRssBytes": 355418112,
+              "ms": 5146,
+              "peakRssBytes": 353075200,
               "code": 0
             },
             {
               "gate": "tsIncremental",
-              "ms": 648,
-              "peakRssBytes": 191561728,
+              "ms": 505,
+              "peakRssBytes": 190939136,
               "code": 0
             },
             {
               "gate": "lintCached",
-              "ms": 2015,
-              "peakRssBytes": 407437312,
+              "ms": 1591,
+              "peakRssBytes": 405258240,
               "code": 0
             },
             {
               "gate": "lintOne",
-              "ms": 1263,
-              "peakRssBytes": 306118656,
+              "ms": 1025,
+              "peakRssBytes": 305528832,
               "code": 0
             },
             {
               "gate": "architectureConcurrent",
-              "ms": 724,
-              "peakRssBytes": 129728512,
+              "ms": 567,
+              "peakRssBytes": 129564672,
               "code": 0
             },
             {
               "gate": "typecheckConcurrent",
-              "ms": 1227,
-              "peakRssBytes": 228196352,
+              "ms": 939,
+              "peakRssBytes": 225787904,
               "code": 0
             }
           ],
@@ -443,7 +443,7 @@
             "gzipBytes": 106473,
             "sha256": "3eb1c05410d44fd25e6ffefa9edd4c0cd285e4500a769487e08331468dad684c"
           },
-          "concurrentWallMs": 1227
+          "concurrentWallMs": 939
         }
       ]
     },
@@ -458,98 +458,98 @@
           "results": [
             {
               "gate": "install",
-              "ms": 2156,
-              "peakRssBytes": 334741504,
+              "ms": 1770,
+              "peakRssBytes": 340508672,
               "code": 0
             },
             {
               "gate": "generate",
-              "ms": 353,
-              "peakRssBytes": 110706688,
+              "ms": 300,
+              "peakRssBytes": 111460352,
               "code": 0
             },
             {
               "gate": "integrity",
-              "ms": 1824,
-              "peakRssBytes": 198639616,
+              "ms": 1631,
+              "peakRssBytes": 198901760,
               "code": 0
             },
             {
               "gate": "typecheck",
-              "ms": 1243,
-              "peakRssBytes": 233357312,
+              "ms": 1077,
+              "peakRssBytes": 233160704,
               "code": 0
             },
             {
               "gate": "lint",
-              "ms": 2752,
-              "peakRssBytes": 472121344,
+              "ms": 2292,
+              "peakRssBytes": 482263040,
               "code": 0
             },
             {
               "gate": "architecture",
-              "ms": 596,
-              "peakRssBytes": 129744896,
+              "ms": 486,
+              "peakRssBytes": 129466368,
               "code": 0
             },
             {
               "gate": "cruise",
-              "ms": 982,
-              "peakRssBytes": 169000960,
+              "ms": 855,
+              "peakRssBytes": 167968768,
               "code": 0
             },
             {
               "gate": "test",
-              "ms": 15189,
-              "peakRssBytes": 460046336,
+              "ms": 11582,
+              "peakRssBytes": 457621504,
               "code": 0
             },
             {
               "gate": "deadcode",
-              "ms": 1435,
-              "peakRssBytes": 206946304,
+              "ms": 1067,
+              "peakRssBytes": 204406784,
               "code": 0
             },
             {
               "gate": "build",
-              "ms": 2975,
-              "peakRssBytes": 309313536,
+              "ms": 1945,
+              "peakRssBytes": 308232192,
               "code": 0
             },
             {
               "gate": "verifyOne",
-              "ms": 6107,
-              "peakRssBytes": 372867072,
+              "ms": 5220,
+              "peakRssBytes": 377798656,
               "code": 0
             },
             {
               "gate": "tsIncremental",
-              "ms": 1019,
-              "peakRssBytes": 230227968,
+              "ms": 754,
+              "peakRssBytes": 228982784,
               "code": 0
             },
             {
               "gate": "lintCached",
-              "ms": 2292,
-              "peakRssBytes": 481165312,
+              "ms": 1568,
+              "peakRssBytes": 481509376,
               "code": 0
             },
             {
               "gate": "lintOne",
-              "ms": 1317,
-              "peakRssBytes": 310935552,
+              "ms": 871,
+              "peakRssBytes": 310853632,
               "code": 0
             },
             {
               "gate": "architectureConcurrent",
-              "ms": 690,
-              "peakRssBytes": 129335296,
+              "ms": 465,
+              "peakRssBytes": 129351680,
               "code": 0
             },
             {
               "gate": "typecheckConcurrent",
-              "ms": 1223,
-              "peakRssBytes": 229064704,
+              "ms": 769,
+              "peakRssBytes": 229244928,
               "code": 0
             }
           ],
@@ -559,99 +559,99 @@
             "gzipBytes": 117616,
             "sha256": "31e5db8ce3ffe0d0caeaee0b79bd0252af57b725d13a42fba9c687134be146b9"
           },
-          "concurrentWallMs": 1223
+          "concurrentWallMs": 770
         },
         {
           "state": "warm",
           "results": [
             {
               "gate": "install",
-              "ms": 651,
-              "peakRssBytes": 178192384,
+              "ms": 347,
+              "peakRssBytes": 175276032,
               "code": 0
             },
             {
               "gate": "integrity",
-              "ms": 2052,
-              "peakRssBytes": 201555968,
+              "ms": 1268,
+              "peakRssBytes": 198459392,
               "code": 0
             },
             {
               "gate": "typecheck",
-              "ms": 1085,
-              "peakRssBytes": 227688448,
+              "ms": 781,
+              "peakRssBytes": 226328576,
               "code": 0
             },
             {
               "gate": "lint",
-              "ms": 2242,
-              "peakRssBytes": 490930176,
+              "ms": 1501,
+              "peakRssBytes": 478789632,
               "code": 0
             },
             {
               "gate": "architecture",
-              "ms": 585,
-              "peakRssBytes": 130236416,
+              "ms": 425,
+              "peakRssBytes": 129122304,
               "code": 0
             },
             {
               "gate": "cruise",
-              "ms": 863,
-              "peakRssBytes": 168624128,
+              "ms": 652,
+              "peakRssBytes": 168329216,
               "code": 0
             },
             {
               "gate": "test",
-              "ms": 14548,
-              "peakRssBytes": 457867264,
+              "ms": 10616,
+              "peakRssBytes": 456179712,
               "code": 0
             },
             {
               "gate": "deadcode",
-              "ms": 1217,
-              "peakRssBytes": 175374336,
+              "ms": 863,
+              "peakRssBytes": 174735360,
               "code": 0
             },
             {
               "gate": "build",
-              "ms": 2295,
-              "peakRssBytes": 308723712,
+              "ms": 1629,
+              "peakRssBytes": 308854784,
               "code": 0
             },
             {
               "gate": "verifyOne",
-              "ms": 5818,
-              "peakRssBytes": 380731392,
+              "ms": 5176,
+              "peakRssBytes": 374292480,
               "code": 0
             },
             {
               "gate": "tsIncremental",
-              "ms": 511,
-              "peakRssBytes": 191676416,
+              "ms": 510,
+              "peakRssBytes": 191315968,
               "code": 0
             },
             {
               "gate": "lintCached",
-              "ms": 1638,
-              "peakRssBytes": 480919552,
+              "ms": 1581,
+              "peakRssBytes": 482607104,
               "code": 0
             },
             {
               "gate": "lintOne",
-              "ms": 879,
-              "peakRssBytes": 307576832,
+              "ms": 874,
+              "peakRssBytes": 313589760,
               "code": 0
             },
             {
               "gate": "architectureConcurrent",
-              "ms": 470,
-              "peakRssBytes": 129515520,
+              "ms": 450,
+              "peakRssBytes": 129449984,
               "code": 0
             },
             {
               "gate": "typecheckConcurrent",
-              "ms": 791,
-              "peakRssBytes": 227622912,
+              "ms": 761,
+              "peakRssBytes": 225968128,
               "code": 0
             }
           ],
@@ -661,7 +661,7 @@
             "gzipBytes": 117616,
             "sha256": "31e5db8ce3ffe0d0caeaee0b79bd0252af57b725d13a42fba9c687134be146b9"
           },
-          "concurrentWallMs": 791
+          "concurrentWallMs": 761
         }
       ]
     },
@@ -676,98 +676,98 @@
           "results": [
             {
               "gate": "install",
-              "ms": 1538,
-              "peakRssBytes": 339640320,
+              "ms": 1435,
+              "peakRssBytes": 340115456,
               "code": 0
             },
             {
               "gate": "generate",
-              "ms": 422,
-              "peakRssBytes": 116654080,
+              "ms": 427,
+              "peakRssBytes": 116768768,
               "code": 0
             },
             {
               "gate": "integrity",
-              "ms": 1477,
-              "peakRssBytes": 202604544,
+              "ms": 1488,
+              "peakRssBytes": 202653696,
               "code": 0
             },
             {
               "gate": "typecheck",
-              "ms": 1261,
-              "peakRssBytes": 246628352,
+              "ms": 1228,
+              "peakRssBytes": 250445824,
               "code": 0
             },
             {
               "gate": "lint",
-              "ms": 3300,
-              "peakRssBytes": 1089044480,
+              "ms": 3266,
+              "peakRssBytes": 947372032,
               "code": 0
             },
             {
               "gate": "architecture",
-              "ms": 516,
-              "peakRssBytes": 129679360,
+              "ms": 517,
+              "peakRssBytes": 129695744,
               "code": 0
             },
             {
               "gate": "cruise",
-              "ms": 820,
-              "peakRssBytes": 170180608,
+              "ms": 833,
+              "peakRssBytes": 170016768,
               "code": 0
             },
             {
               "gate": "test",
-              "ms": 11421,
-              "peakRssBytes": 501596160,
+              "ms": 11633,
+              "peakRssBytes": 457588736,
               "code": 0
             },
             {
               "gate": "deadcode",
-              "ms": 1145,
-              "peakRssBytes": 208650240,
+              "ms": 1116,
+              "peakRssBytes": 207912960,
               "code": 0
             },
             {
               "gate": "build",
-              "ms": 2864,
-              "peakRssBytes": 431603712,
+              "ms": 2856,
+              "peakRssBytes": 427573248,
               "code": 0
             },
             {
               "gate": "verifyOne",
-              "ms": 6011,
-              "peakRssBytes": 505348096,
+              "ms": 6137,
+              "peakRssBytes": 497123328,
               "code": 0
             },
             {
               "gate": "tsIncremental",
-              "ms": 1049,
-              "peakRssBytes": 241762304,
+              "ms": 1033,
+              "peakRssBytes": 239763456,
               "code": 0
             },
             {
               "gate": "lintCached",
-              "ms": 2899,
-              "peakRssBytes": 1088438272,
+              "ms": 3078,
+              "peakRssBytes": 1083817984,
               "code": 0
             },
             {
               "gate": "lintOne",
-              "ms": 935,
-              "peakRssBytes": 315064320,
+              "ms": 942,
+              "peakRssBytes": 324173824,
               "code": 0
             },
             {
               "gate": "architectureConcurrent",
-              "ms": 548,
-              "peakRssBytes": 129417216,
+              "ms": 541,
+              "peakRssBytes": 129597440,
               "code": 0
             },
             {
               "gate": "typecheckConcurrent",
-              "ms": 1042,
-              "peakRssBytes": 237420544,
+              "ms": 1044,
+              "peakRssBytes": 238501888,
               "code": 0
             }
           ],
@@ -777,99 +777,99 @@
             "gzipBytes": 207687,
             "sha256": "63dbe7cf4e219007b5a87683c339d6fc4612c0f6d1c9aa862279742e35226923"
           },
-          "concurrentWallMs": 1042
+          "concurrentWallMs": 1045
         },
         {
           "state": "warm",
           "results": [
             {
               "gate": "install",
-              "ms": 358,
-              "peakRssBytes": 178126848,
+              "ms": 351,
+              "peakRssBytes": 178012160,
               "code": 0
             },
             {
               "gate": "integrity",
-              "ms": 1579,
-              "peakRssBytes": 203145216,
+              "ms": 1534,
+              "peakRssBytes": 203014144,
               "code": 0
             },
             {
               "gate": "typecheck",
-              "ms": 1055,
-              "peakRssBytes": 237764608,
+              "ms": 1117,
+              "peakRssBytes": 239665152,
               "code": 0
             },
             {
               "gate": "lint",
-              "ms": 2807,
-              "peakRssBytes": 1081458688,
+              "ms": 2815,
+              "peakRssBytes": 1085472768,
               "code": 0
             },
             {
               "gate": "architecture",
-              "ms": 520,
-              "peakRssBytes": 129548288,
+              "ms": 507,
+              "peakRssBytes": 129597440,
               "code": 0
             },
             {
               "gate": "cruise",
-              "ms": 700,
-              "peakRssBytes": 170065920,
+              "ms": 702,
+              "peakRssBytes": 169689088,
               "code": 0
             },
             {
               "gate": "test",
-              "ms": 10967,
-              "peakRssBytes": 456278016,
+              "ms": 11040,
+              "peakRssBytes": 456310784,
               "code": 0
             },
             {
               "gate": "deadcode",
-              "ms": 930,
-              "peakRssBytes": 187940864,
+              "ms": 933,
+              "peakRssBytes": 188121088,
               "code": 0
             },
             {
               "gate": "build",
-              "ms": 2578,
-              "peakRssBytes": 424837120,
+              "ms": 2593,
+              "peakRssBytes": 427261952,
               "code": 0
             },
             {
               "gate": "verifyOne",
-              "ms": 6005,
-              "peakRssBytes": 501792768,
+              "ms": 6046,
+              "peakRssBytes": 498171904,
               "code": 0
             },
             {
               "gate": "tsIncremental",
-              "ms": 587,
-              "peakRssBytes": 199049216,
+              "ms": 584,
+              "peakRssBytes": 198787072,
               "code": 0
             },
             {
               "gate": "lintCached",
-              "ms": 3010,
-              "peakRssBytes": 1078149120,
+              "ms": 3153,
+              "peakRssBytes": 1055588352,
               "code": 0
             },
             {
               "gate": "lintOne",
-              "ms": 932,
-              "peakRssBytes": 315310080,
+              "ms": 942,
+              "peakRssBytes": 321830912,
               "code": 0
             },
             {
               "gate": "architectureConcurrent",
-              "ms": 540,
-              "peakRssBytes": 129204224,
+              "ms": 548,
+              "peakRssBytes": 129531904,
               "code": 0
             },
             {
               "gate": "typecheckConcurrent",
-              "ms": 1042,
-              "peakRssBytes": 240369664,
+              "ms": 1025,
+              "peakRssBytes": 240713728,
               "code": 0
             }
           ],
@@ -879,11 +879,11 @@
             "gzipBytes": 207687,
             "sha256": "63dbe7cf4e219007b5a87683c339d6fc4612c0f6d1c9aa862279742e35226923"
           },
-          "concurrentWallMs": 1042
+          "concurrentWallMs": 1026
         }
       ]
     }
   ],
-  "templateDigest": "fe9591428f622c479b92ed1873d256bfaea9c193a92c1b664cff18dcb329d682",
-  "endedAt": "2026-12-21T17:31:17.876Z"
+  "templateDigest": "dc0f2dfe40ed63a313c9b99e96ac53742ca7746e3175021d3e30ccd212489283",
+  "endedAt": "2026-12-21T17:36:25.242Z"
 }

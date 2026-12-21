@@ -29,6 +29,17 @@ test("real modifiers, aliases and options fail while example strings pass", () =
     "works",
   ]);
 });
+test("the verification registry tracks rule IDs while feature maps require steps", () => {
+  const file = "research/rules/verification.json";
+  const rules = JSON.stringify([{ id: "verification/b" }, { id: "verification/a" }]);
+  const edited = JSON.stringify([
+    { id: "verification/a", title: "Updated" },
+    { id: "verification/b" },
+  ]);
+  assert.deepEqual(removedCases(file, rules, edited), []);
+  assert.deepEqual(removedCases(file, rules, "[]"), ["verification/a", "verification/b"]);
+  assert.throws(() => cases("orders/verification.json", rules));
+});
 test("a remaining heading does not compensate for deleted persistence checks", () => {
   const map = (steps) => JSON.stringify({ steps: [["expect", "Orders"], ...steps] });
   assert.deepEqual(

@@ -15,7 +15,7 @@ The original principle is to put as much responsibility as possible in the codeb
 | Local check | Observed outcome |
 |---|---|
 | pnpm install --frozen-lockfile | Passed using the existing lock |
-| pnpm check | 60 Node tests, 11 Vitest cases, integrity, types, lint, both graphs and Knip passed |
+| pnpm check | 61 Node tests, 11 Vitest cases, integrity, types, lint, both graphs and Knip passed |
 | pnpm fast | Both read-only gates passed |
 | pnpm build | Production build and compiler checks passed |
 | pnpm verify and pnpm verify:evidence | Empty starter, desktop and mobile passed |
@@ -33,7 +33,7 @@ Build SHA-256 values for this run
 | Scope | Digest |
 |---|---|
 | Empty starter and packed consumer | `bd013c633874f1209409d250c5858dfe7de7bf4cb858a7af9c586c88b5b3d2b7` |
-| Demo | `64f5b5c0e1159ac9ee8b04a9d27ce7627cbfc8d50186a8d6a3b12cf4b09075f2` |
+| Demo | `beb2f035786a3c7795c7ed038f18dcb79f316b5f3a65e22ab6ecf23d24f031f5` |
 | Planner | `808f2e68d26276ee12a87295a1fbbdced51e52ab5f12678eadb04759e213fa30` |
 
 ## Counterexamples and costs

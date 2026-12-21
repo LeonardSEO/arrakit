@@ -51,15 +51,15 @@ At the pinned revision, the always-on instructions occupy 1016 bytes and the 83 
 
 ## Generated candidate
 
-The [0.2.0 run](../../research/evaluations/candidate.json) uses the same runner, generated slugs, warm package store and 31 measurements per size. Reproduce with `node tooling/evals/scale.js --candidate` from a checkout of v0.2.0. The command materializes the same reviewed file payload as the generator and writes artifacts/evals/candidate.json. The two smoke-tested starter archives and this trial shared SHA-256 `fe9591428f622c479b92ed1873d256bfaea9c193a92c1b664cff18dcb329d682` over the decompressed files.gz payload.
+The [0.2.0 run](../../research/evaluations/candidate.json) uses the same runner, generated slugs, warm package store and 31 measurements per size. Reproduce with `node tooling/evals/scale.js --candidate` from a checkout of v0.2.0. The command materializes the same reviewed file payload as the generator and writes artifacts/evals/candidate.json. The two smoke-tested starter archives and this trial shared SHA-256 `dc0f2dfe40ed63a313c9b99e96ac53742ca7746e3175021d3e30ccd212489283` over the decompressed files.gz payload.
 
 The original run used an archived development checkout. The new one used a generated project, with expanded tests and without repository-only experiments, the reference app or developer features. Wall times are single cold / warm observations in milliseconds, not causally isolated speed comparisons. Release checks ran concurrently on the same machine. Both passes check every static module but launch one generated route.
 
 | Features | Earlier seven checks | Candidate seven checks | Candidate tests | Candidate build | Candidate verify one | Peak MiB | Bundle bytes |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 11289 / 9628 | 21493 / 19926 | 13895 / 13564 | 2122 / 2030 | 5203 / 5322 | 438 | 301673 |
-| 50 | 12448 / 10916 | 22902 / 23699 | 14836 / 15100 | 2458 / 2476 | 6354 / 5691 | 442 | 315769 |
-| 100 | 12646 / 12298 | 24021 / 22592 | 15189 / 14548 | 2975 / 2295 | 6107 / 5818 | 468 | 333359 |
-| 500 | 18922 / 15055 | 19940 / 18558 | 11421 / 10967 | 2864 / 2578 | 6011 / 6005 | 1039 | 475714 |
+| 10 | 11289 / 9628 | 20982 / 19373 | 13567 / 12890 | 2352 / 1583 | 5301 / 5020 | 441 | 301673 |
+| 50 | 12448 / 10916 | 19831 / 17684 | 12796 / 11804 | 2064 / 1742 | 5214 / 5146 | 435 | 315769 |
+| 100 | 12646 / 12298 | 18990 / 16106 | 11582 / 10616 | 1945 / 1629 | 5220 / 5176 | 460 | 333359 |
+| 500 | 18922 / 15055 | 20081 / 18648 | 11633 / 11040 | 2856 / 2593 | 6137 / 6046 | 1035 | 475714 |
 
 The candidate took longer to run its expanded test suite in this sample. Keep the two independent checks in `pnpm fast` for local edits and retain all checks for acceptance. The clean and warm builds of each candidate matched. Candidate scaling covers generated heading-only routes, not an invoice planner duplicated hundreds of times.
