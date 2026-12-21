@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/LeonardSEO/arrakit/actions/workflows/quality.yml"><img src="https://github.com/LeonardSEO/arrakit/actions/workflows/quality.yml/badge.svg?branch=main" alt="Quality workflow on main"></a>
   <a href="https://github.com/LeonardSEO/arrakit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-12665e" alt="MIT license"></a>
-  <a href="https://github.com/LeonardSEO/arrakit/releases"><img src="https://img.shields.io/badge/npm-not%20published-525d67" alt="npm publication pending"></a>
+  <a href="https://www.npmjs.com/package/create-arrakit"><img src="https://img.shields.io/npm/v/create-arrakit?label=npm" alt="create-arrakit on npm"></a>
 </p>
 
 <p align="center">
@@ -24,11 +24,11 @@ Give two agents separate features. Each can add a route, UI and browser scenario
 
 ## Quickstart
 
-Use Git, Node.js 22.24.0 and pnpm 10.34.6. The first release is available through GitHub. Start with a clean checkout.
+Use Node.js 22.24.0 and pnpm 10.34.6. Pick a new directory name. The generator installs the locked dependencies.
 
 ```sh
-git clone https://github.com/LeonardSEO/arrakit.git
-cd arrakit && pnpm install --frozen-lockfile
+npx create-arrakit@latest my-app
+cd my-app
 pnpm dev
 ```
 
@@ -146,7 +146,11 @@ node "$arrakit_root/packages/cli/index.js" audit
 
 Review `.arrakit.json` before tracking it. The audit supports `src` and `apps/web/src`. It keeps existing ESLint and package configuration intact. Review resolved fingerprints before removing them from the baseline.
 
-### Can I generate a separate project?
+### What is the difference between arrakit and create-arrakit?
+
+`npx arrakit@latest my-app` and `npx create-arrakit@latest my-app` use the same generator. The separate [@arrakit/cli](https://www.npmjs.com/package/@arrakit/cli) package manages features and audits existing projects.
+
+### Can I generate a project from a Git checkout?
 
 Run `node packages/create-arrakit/index.js ../my-app` in this checkout. Use a new directory. Pass `--no-install` to defer installation. The generator copies the distribution list and locked skills, so it leaves your own features behind.
 

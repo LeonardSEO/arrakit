@@ -29,7 +29,24 @@ function unpack(name) {
 try {
   const create = unpack("create-arrakit");
   const skills = unpack("arrakit-skills");
+  const starter = unpack("arrakit");
+  run(node, [starter, "starter-app", "--no-install"], root);
+  const manifest = JSON.parse(readFileSync(join(root, "arrakit/package/package.json"), "utf8"));
+  assert.equal(manifest.name, "arrakit");
+  assert.equal(manifest.bin.arrakit, "./index.js");
+  assert.equal(manifest.private, false);
   run(node, [create, "new-app", "--no-install"], root);
+  for (const file of [
+    "package.json",
+    "pnpm-lock.yaml",
+    "apps/web/src/app/main.tsx",
+    "skills-lock.json",
+  ]) {
+    assert.deepEqual(
+      readFileSync(join(root, "starter-app", file)),
+      readFileSync(join(project, file)),
+    );
+  }
   assert.deepEqual(readdirSync(join(project, "apps/web/src/features")), [".gitkeep"]);
   assert.ok(!existsSync(join(project, ".git")));
   pnpm("install", "--offline", "--frozen-lockfile");

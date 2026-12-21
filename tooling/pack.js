@@ -19,13 +19,26 @@ mkdirSync(reports, { recursive: true });
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 const mainReadme = readFileSync("README.md", "utf8");
 
-for (const dir of readdirSync("packages")) {
-  const src = "packages/" + dir;
+const workspace = JSON.parse(readFileSync("package.json", "utf8"));
+const packages = readdirSync("packages", { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name);
+for (const dir of ["arrakit", ...packages]) {
+  const source = dir === "arrakit" ? "create-arrakit" : dir;
+  const src = "packages/" + source;
   const stage = mkdtempSync(join(out, ".pack-"));
   try {
     const pkg = JSON.parse(
-      readFileSync(src + "/package.json", "utf8").replaceAll("workspace:*", "0.1.0"),
+      readFileSync(src + "/package.json", "utf8").replaceAll("workspace:*", workspace.version),
     );
+    assert.equal(pkg.version, workspace.version);
+    assert.equal(pkg.private, false);
+    if (dir === "arrakit") {
+      pkg.name = workspace.name;
+      pkg.bin = { arrakit: "./index.js" };
+      pkg.description = workspace.description;
+    }
+    pkg.engines = workspace.engines;
     for (const name of readdirSync(src))
       if (/\.(?:js|json|d\.ts)$/.test(name) && name !== "package.json")
         cpSync(src + "/" + name, join(stage, name));
@@ -34,7 +47,7 @@ for (const dir of readdirSync("packages")) {
     const intro = "# " + pkg.name + "\n\n" + pkg.description + "\n\n";
     writeFileSync(join(stage, "README.md"), intro + mainReadme);
     cpSync("docs/media", join(stage, "docs/media"), { recursive: true });
-    if (["create-arrakit", "skills"].includes(dir)) {
+    if (["create-arrakit", "skills"].includes(source)) {
       cpSync("docs/licenses", join(stage, "docs/licenses"), { recursive: true });
       cpSync("THIRD_PARTY_NOTICES.md", join(stage, "THIRD_PARTY_NOTICES.md"));
       writeFileSync(join(stage, "files.gz"), gzipSync(JSON.stringify(collect(dir === "skills"))));
