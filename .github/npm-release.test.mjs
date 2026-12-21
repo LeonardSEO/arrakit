@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { pending, validateManifest, validateRelease } from "./npm-release.mjs";
 
-const version = "0.3.0";
+const version = "0.4.0";
 const env = {
   GITHUB_REPOSITORY: "LeonardSEO/arrakit",
   GITHUB_EVENT_NAME: "release",
@@ -22,7 +22,7 @@ test("only the exact stable tag in the source repository may request publication
     { NODE_AUTH_TOKEN: true },
   ])
     assert.throws(() => validateRelease(version, { ...env, ...change }, true));
-  assert.throws(() => validateRelease("0.3.0-rc.1", {}, false));
+  assert.throws(() => validateRelease("0.4.0-rc.1", {}, false));
 });
 
 test("reject unexpected packages and dependencies before publishing", () => {

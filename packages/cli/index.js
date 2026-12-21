@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import {
+  readFileSync,
   mkdirSync,
   existsSync,
   writeFileSync,
@@ -9,6 +10,7 @@ import {
   lstatSync,
   realpathSync,
 } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { dataFiles } from "./data.js";
 import { featureId } from "@arrakit/core";
@@ -27,7 +29,24 @@ function directory(root, rel) {
 export function generate(root, id, source, { data = false } = {}) {
   if (typeof id !== "string" || !featureId.test(id))
     throw Error("Expected a lowercase slug such as order-lines");
-  const base = directory(root, generationSource(root, source) + "/features"),
+  const folder = generationSource(root, source);
+  if (
+    data &&
+    (existsSync(join(root, "package.json")) || existsSync(join(root, folder, "../package.json")))
+  ) {
+    const advice =
+      "Install @arrakit/core@^0.4.0 in the target application before generating --data";
+    let entry;
+    try {
+      entry = createRequire(join(root, folder, "index.js")).resolve("@arrakit/core");
+    } catch (error) {
+      throw Error(advice, { cause: error });
+    }
+    const manifest = JSON.parse(readFileSync(join(dirname(entry), "package.json"), "utf8"));
+    if (manifest.name !== "@arrakit/core" || !/^0\.4\.\d+$/.test(manifest.version))
+      throw Error(advice);
+  }
+  const base = directory(root, folder + "/features"),
     dest = join(base, id);
   if (existsSync(dest)) throw Error("Feature already exists: " + id);
   const title = id

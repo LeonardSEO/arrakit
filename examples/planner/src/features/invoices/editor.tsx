@@ -31,12 +31,6 @@ export function Editor({
   const [confirming, confirm] = useState(false);
   type Action = "save" | "pay" | "delete";
   const [pending, setPending] = useState<Action | null>(null);
-  function patch(index: number, value: Partial<Line>) {
-    setDraft({
-      ...draft,
-      lines: draft.lines.map((item, i) => (index === i ? { ...item, ...value } : item)),
-    });
-  }
   function submit(action: Action) {
     const remove = action === "delete";
     if (pending) return;
@@ -85,99 +79,8 @@ export function Editor({
           </button>
         </div>
         <div className="paper">
-          <div className="details">
-            <label>
-              Invoice reference
-              <input
-                autoFocus
-                required
-                maxLength={32}
-                placeholder="INV-5000"
-                value={draft.reference}
-                onChange={(event) =>
-                  setDraft({ ...draft, reference: event.target.value.toUpperCase() })
-                }
-              />
-            </label>
-            <label>
-              Customer
-              <select
-                value={draft.customer}
-                onChange={(event) => setDraft({ ...draft, customer: event.target.value })}
-              >
-                {customers.map((name) => (
-                  <option key={name}>{name}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Status
-              <select
-                value={pending === "pay" ? "Paid" : draft.status}
-                onChange={(event) => setDraft({ ...draft, status: event.target.value })}
-              >
-                {statuses.map((name) => (
-                  <option key={name}>{name}</option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <h2>Items</h2>
-          {draft.lines.map((item, i) => (
-            <div className="item" key={i}>
-              <label>
-                Product
-                <select
-                  value={item.product}
-                  onChange={(event) =>
-                    patch(i, { ...line(event.target.value), quantity: item.quantity })
-                  }
-                >
-                  {Object.keys(products).map((name) => (
-                    <option key={name}>{name}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Quantity
-                <input
-                  required
-                  inputMode="numeric"
-                  maxLength={4}
-                  value={item.quantity}
-                  onChange={(event) => patch(i, { quantity: event.target.value })}
-                />
-              </label>
-              <label>
-                Unit price
-                <input
-                  required
-                  inputMode="decimal"
-                  maxLength={9}
-                  value={item.price}
-                  onChange={(event) => patch(i, { price: event.target.value.replace(",", ".") })}
-                />
-              </label>
-              <strong>{money(subtotal(item))}</strong>
-              {draft.lines.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setDraft({ ...draft, lines: draft.lines.filter((_, index) => index !== i) })
-                  }
-                >
-                  Remove
-                </button>
-              )}
-            </div>
-          ))}
-          <button
-            type="button"
-            disabled={draft.lines.length === 20}
-            onClick={() => setDraft({ ...draft, lines: [...draft.lines, line()] })}
-          >
-            Add item
-          </button>
+          <Details draft={draft} setDraft={setDraft} paying={pending === "pay"} />
+          <Items draft={draft} setDraft={setDraft} />
           <div className="balance">
             Total <strong>{money(total(draft.lines))}</strong>
           </div>
@@ -210,5 +113,115 @@ export function Editor({
         </div>
       </fieldset>
     </form>
+  );
+}
+
+type Fields = { draft: Draft; setDraft: (value: Draft) => void };
+function Details({ draft, setDraft, paying }: Fields & { paying: boolean }) {
+  return (
+    <div className="details">
+      <label>
+        Invoice reference
+        <input
+          autoFocus
+          required
+          maxLength={32}
+          placeholder="INV-5000"
+          value={draft.reference}
+          onChange={(event) => setDraft({ ...draft, reference: event.target.value.toUpperCase() })}
+        />
+      </label>
+      <label>
+        Customer
+        <select
+          value={draft.customer}
+          onChange={(event) => setDraft({ ...draft, customer: event.target.value })}
+        >
+          {customers.map((name) => (
+            <option key={name}>{name}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Status
+        <select
+          value={paying ? "Paid" : draft.status}
+          onChange={(event) => setDraft({ ...draft, status: event.target.value })}
+        >
+          {statuses.map((name) => (
+            <option key={name}>{name}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+  );
+}
+function Items({ draft, setDraft }: Fields) {
+  function patch(index: number, value: Partial<Line>) {
+    setDraft({
+      ...draft,
+      lines: draft.lines.map((item, i) => (index === i ? { ...item, ...value } : item)),
+    });
+  }
+  return (
+    <>
+      {" "}
+      <h2>Items</h2>
+      {draft.lines.map((item, i) => (
+        <div className="item" key={i}>
+          <label>
+            Product
+            <select
+              value={item.product}
+              onChange={(event) =>
+                patch(i, { ...line(event.target.value), quantity: item.quantity })
+              }
+            >
+              {Object.keys(products).map((name) => (
+                <option key={name}>{name}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Quantity
+            <input
+              required
+              inputMode="numeric"
+              maxLength={4}
+              value={item.quantity}
+              onChange={(event) => patch(i, { quantity: event.target.value })}
+            />
+          </label>
+          <label>
+            Unit price
+            <input
+              required
+              inputMode="decimal"
+              maxLength={9}
+              value={item.price}
+              onChange={(event) => patch(i, { price: event.target.value.replace(",", ".") })}
+            />
+          </label>
+          <strong>{money(subtotal(item))}</strong>
+          {draft.lines.length > 1 && (
+            <button
+              type="button"
+              onClick={() =>
+                setDraft({ ...draft, lines: draft.lines.filter((_, index) => index !== i) })
+              }
+            >
+              Remove
+            </button>
+          )}
+        </div>
+      ))}
+      <button
+        type="button"
+        disabled={draft.lines.length === 20}
+        onClick={() => setDraft({ ...draft, lines: [...draft.lines, line()] })}
+      >
+        Add item
+      </button>
+    </>
   );
 }

@@ -189,7 +189,34 @@ const rules = {
           value?.type === "Identifier" && ["window", "globalThis", "self"].includes(value.name)
         );
       };
+      function transport(node) {
+        if (
+          node.source?.value !== "@arrakit/core" ||
+          node.importKind === "type" ||
+          node.exportKind === "type"
+        )
+          return;
+        if (
+          !node.specifiers ||
+          node.specifiers.some(
+            (specifier) =>
+              specifier.type === "ImportNamespaceSpecifier" ||
+              specifier.type === "ExportNamespaceSpecifier" ||
+              [
+                specifier.imported?.name,
+                specifier.imported?.value,
+                specifier.local?.name,
+                specifier.local?.value,
+              ].includes("readJson"),
+          )
+        )
+          report(node);
+      }
       return {
+        ImportDeclaration: transport,
+        ExportNamedDeclaration: transport,
+        ExportAllDeclaration: transport,
+        ImportExpression: transport,
         Identifier(node) {
           if (
             banned.has(node.name) &&
@@ -221,4 +248,4 @@ const rules = {
     }),
   ),
 };
-export default { meta: { name: "@arrakit/eslint-plugin", version: "0.3.0" }, rules };
+export default { meta: { name: "@arrakit/eslint-plugin", version: "0.4.0" }, rules };

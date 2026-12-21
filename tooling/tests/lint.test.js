@@ -26,8 +26,21 @@ for (const [id, bad, good] of [
   ],
   [
     "no-ui-io",
-    ["fetch('/')", "window.setInterval(fn,100)", "document.body.remove()"],
-    ["function fetch(){}; fetch()", "other.fetch()"],
+    [
+      "import {readJson as get} from '@arrakit/core'",
+      "import * as kit from '@arrakit/core'",
+      "export * from '@arrakit/core'",
+      "import('@arrakit/core')",
+      "fetch('/')",
+      "window.setInterval(fn,100)",
+      "document.body.remove()",
+    ],
+    [
+      "import {resource} from '@arrakit/core'",
+      "import {readJson} from './test-double'",
+      "function fetch(){}; fetch()",
+      "other.fetch()",
+    ],
   ],
   [
     "no-product-comments",

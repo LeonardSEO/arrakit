@@ -1,0 +1,11 @@
+{
+  "principle": "Use the existing explicit decision for this principle line and its implementation evidence.",
+  "fixture": "Example verifier output describes a model or diagnostic. Do not turn a corpus observation into product policy.",
+  "automation": "Keep automation dormant. The issue intake, identity, destinations and execution limits belong to the adopter.",
+  "reference": "This is an illustrative app flow. Reuse its testing technique without hardcoding the sample user journey.",
+  "guide": "Preserve setup, examples and workflow guidance as documentation. Enforce only separately registered product requirements.",
+  "formal": "Keep solver and model-specific instructions opt-in. The starter does not require a proof toolchain.",
+  "host": "Keep scheduling, tool permissions, machine cleanup and publishing under the operator's control.",
+  "review": "Retain judgment-based critique in review instructions. Require a regression and a registered check before promotion.",
+  "procedure": "Retain as a skill procedure. Document links identify related decisions, not evidence that every sentence is enforced."
+}

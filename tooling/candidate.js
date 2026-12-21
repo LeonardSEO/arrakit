@@ -1,5 +1,12 @@
 import { execFileSync } from "node:child_process";
-import { appendFileSync, realpathSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import {
+  readdirSync,
+  appendFileSync,
+  realpathSync,
+  mkdirSync,
+  writeFileSync,
+  readFileSync,
+} from "node:fs";
 import { join, relative, resolve } from "node:path";
 import assert from "node:assert/strict";
 
@@ -66,6 +73,14 @@ export function candidate(project, version) {
   const run = install(project, version, true);
   run("feature:create", "about");
   run("feature:create", "orders", "--data");
+  const base = join(project, "apps/web/src/features");
+  assert.deepEqual(readdirSync(join(base, "about")).sort(), [
+    "entrypoint.ts",
+    "verification.json",
+    "view.tsx",
+  ]);
+  const guide = readFileSync(join(base, "orders/FLOW.md"), "utf8");
+  assert.match(guide, /pnpm verify:feature orders/);
   run("check");
   run("build");
   run("verify");

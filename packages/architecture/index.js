@@ -502,6 +502,20 @@ export function audit(
           issue("domain", route.join(" -> ") + " extract a pure domain contract");
         if (!target) continue;
         const to = modules.get(target);
+        if (
+          to.layer === "platform" &&
+          to.id === "generated" &&
+          !(
+            modules.get(file).layer === "platform" &&
+            ["generated", "adapters"].includes(modules.get(file).id)
+          )
+        ) {
+          issue(
+            "import-matrix",
+            route.join(" -> ") +
+              " access platform/generated through a typed platform/adapters module",
+          );
+        }
         const cross =
           to.originalLayer === "features" &&
           (from.originalLayer !== "features" || from.id !== to.id);

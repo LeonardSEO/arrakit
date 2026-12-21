@@ -1,6 +1,6 @@
 # Arrakit benchmarks
 
-These measurements cover local tooling and the behavior of the evaluator. **Zero of 300 planned agent tasks have run.** There is no measured estimate of developer productivity, token savings or model performance.
+The historical 0.2.0 measurements cover tooling and the evaluator. The separate [0.4.0 subscription pilot](results/v0.4.0/README.md) records single-response submissions. Neither measures autonomous developer productivity.
 
 ## Recorded runs
 

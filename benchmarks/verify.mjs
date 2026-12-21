@@ -34,7 +34,7 @@ for (const row of cal.results) {
   );
 }
 assert.equal(expected.size, 0);
-console.log("Matched 50 starts and 60 calibration observations. All 300 agent jobs remain unrun.");
+console.log("Matched 50 starts and 60 calibration observations. The 0.2.0 calibration contains no model runs.");
 const after = input("candidate");
 
 for (const r of [input("scale").scale, after]) {
@@ -65,3 +65,5 @@ assert.equal(input("pilot").trials.filter((r) => r.passed).length, 3);
 console.log(
   "Static comparison inputs agree across all batches. Three generator repetitions passed.",
 );
+
+await import("./pilot.mjs");

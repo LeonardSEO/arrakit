@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const controls =
-  /^(?:\.arrakit\.json|\.github\/|\.agents\/|packages\/|acceptance\/|tooling\/|starter\/|benchmarks\/|(?:apps\/web\/)?(?:tsconfig|vite\.config|package)\.|arrakit\.adapters|eslint\.config|\.dependency-cruiser|vitest\.config|knip\.|lefthook\.|pnpm-|stryker\.|apps\/web\/src\/(?:platform\/|app\/main\.)|examples\/planner\/(?:check|recovery|contracts|contract-probe|eslint\.config|tsconfig|vite\.config)\.|skills-lock\.|AGENTS\.md)/;
+  /^(?:\.arrakit\.json|\.github\/|\.agents\/|packages\/|acceptance\/|tooling\/|starter\/|benchmarks\/|(?:apps\/web\/)?(?:tsconfig|vite\.config|package)\.|arrakit\.adapters|eslint\.config|\.dependency-cruiser|vitest\.config|knip\.|lefthook\.|pnpm-|stryker\.|apps\/web\/src\/(?:platform\/|app\/main\.)|examples\/ledger\/|examples\/planner\/(?:check|recovery|contracts|contract-probe|eslint\.config|tsconfig|vite\.config)\.|skills-lock\.|AGENTS\.md)/;
 export function protectedPath(path) {
   return (
     controls.test(path) ||
@@ -14,17 +14,26 @@ export function protectedPath(path) {
   );
 }
 
-export function requireApproval({ head, author, reviewers, reviews }) {
+export function requireApproval({ head, author, reviewers, reviews, isAdmin = () => false }) {
+  if (!head || !author || !Array.isArray(reviewers))
+    throw Error("Missing trusted revision, author or reviewer list");
+  const trusted = new Set(reviewers.map((login) => login.toLowerCase()));
   const decisions = new Map();
   for (const { user, state, commit_id } of reviews) {
-    if (!user || user.type !== "User" || user.login === author || !reviewers.includes(user.login))
+    if (
+      !user ||
+      user.type !== "User" ||
+      !user.login ||
+      user.login.toLowerCase() === author.toLowerCase() ||
+      !(trusted.size ? trusted.has(user.login.toLowerCase()) : isAdmin(user.login))
+    )
       continue;
     if (["APPROVED", "CHANGES_REQUESTED", "DISMISSED"].includes(state))
-      decisions.set(user.login, state === "APPROVED" && commit_id === head);
+      decisions.set(user.login.toLowerCase(), state === "APPROVED" && commit_id === head);
   }
   if (![...decisions.values()].includes(true))
     throw Error(
-      "A different listed reviewer must approve this exact revision. Re-run the review job after approval.",
+      "A different trusted reviewer must approve this exact revision. Re-run the review job after approval.",
     );
 }
 
@@ -55,6 +64,22 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         { encoding: "utf8" },
       ),
     ).flat();
-    requireApproval({ head, author: pr.user.login, reviewers, reviews });
+    const admins = new Map();
+    function isAdmin(login) {
+      if (!admins.has(login)) {
+        const path =
+          "repos/" +
+          process.env.GITHUB_REPOSITORY +
+          "/collaborators/" +
+          encodeURIComponent(login) +
+          "/permission";
+        const permission = execFileSync("gh", ["api", path, "--jq", ".permission"], {
+          encoding: "utf8",
+        }).trim();
+        admins.set(login, permission === "admin");
+      }
+      return admins.get(login);
+    }
+    requireApproval({ head, author: pr.user.login, reviewers, reviews, isAdmin });
   }
 }

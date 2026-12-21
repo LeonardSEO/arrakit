@@ -24,8 +24,18 @@ test("the base reviewer list, author's identity, latest verdict and head all mat
   const review = { user: { login: "owner", type: "User" }, state: "APPROVED", commit_id: "a" };
   const request = { head: "a", author: "dev", reviewers: ["owner"], reviews: [review] };
   requireApproval(request);
+  requireApproval({ ...request, reviewers: [], isAdmin: (login) => login === "owner" });
+  assert.throws(
+    () => requireApproval({ ...request, reviewers: [], author: "Owner", isAdmin: () => true }),
+    /approve/,
+  );
+  assert.throws(
+    () => requireApproval({ ...request, reviewers: ["other"], isAdmin: () => true }),
+    /approve/,
+  );
   for (const override of [
     { author: "owner" },
+    { author: "OWNER" },
     { reviewers: [] },
     { head: "b" },
     { reviews: [] },

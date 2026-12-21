@@ -61,3 +61,13 @@ Run `pnpm exec arrakit rollback` to print the generated profile and its SHA-256.
 ## Evidence and limits
 
 [Adoption tests](../tooling/tests/adopt.test.js) exercise temporary Vite and Next workspace layouts, TypeScript aliases, an existing ESLint flat configuration, stale and new debt, rollback and unsafe paths. These are structural fixtures. They do not execute the Next runtime, validate framework versions or cover every monorepo convention. The browser verifier for static builds cannot establish server rendering or backend behavior.
+
+## 0.4 data features
+
+Use matching 0.4.x CLI and core packages. In an adopted app install a direct dependency with `pnpm add @arrakit/core@^0.4.0` first. Existing features are unchanged. Run `pnpm feature:create orders --data` for the optional service, hook, repository, mapper, composition root and FLOW.md. No service is required for ordinary pages. The new generated-client import restriction is advisory during adoption until strict mode is enabled.
+
+## Generated clients and code size
+
+Keep SDK output in platform/generated. Only platform/adapters and generated siblings import it. An adapter maps the external input into a typed contract. Feature code owns the decision to retry. For GET requests, readJson accepts an AbortSignal, a decoder and a limit of one to three attempts on HTTP 502, 503 or 504. Mutations never retry implicitly. Resource subscribers share an active read. Explicit replacement supersedes a stale request and the last unsubscribe aborts outstanding work.
+
+The production lint preset limits handwritten functions to 100 and files to 350 nonblank, non-comment lines in app, features, shared and platform/adapters. Split large forms by field group. Test and generated files have separate concerns and are outside these budgets.

@@ -53,3 +53,9 @@ Run `node tooling/agent-audit.js` to check the [audit](../tooling/policy/agent-a
 With Chromium and FFmpeg installed, run `ARRAKIT_BROWSER_TESTS=1 node --test tooling/tests/agents.test.js` in a POSIX shell. A temporary application with no agent files generates Orders, catches a storage write in the view, replaces the broken implementation and verifies **Submit order** at two widths. Inspect the HTML, screenshots, traces and videos under `artifacts/agent-evidence/`.
 
 The scripted repair exercises the developer tools. No fresh model session was run. Agent comprehension, autonomous diagnosis and human interventions remain unmeasured. Use the [agent study](../tooling/evals/README.md) to record those observations separately.
+
+## Candidate-level coverage
+
+Run `node tooling/line-audit.mjs > artifacts/line-review.jsonl` after creating the artifacts directory. Optionally pass the original instructions.jsonl path as the first argument to check its SHA-256 against the pinned index. The report binds each candidate to a file, line, text hash, rationale, decision IDs and evidence targets. It contains references rather than original text.
+
+The 106 explicit principle decisions are line reviews. The other 3,201 lines receive a policy by source group. A linked runtime check does not imply that every sentence in the same source is enforced. Keep examples, report fixtures, optional solver setup and dormant automations distinct from active rules. An independent semantic review of these grouped lines remains open.

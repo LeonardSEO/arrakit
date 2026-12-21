@@ -52,6 +52,19 @@ export default function preset(root = "apps/web/src", adapters = []) {
       ],
       rules: { "arrakit/no-ui-io": "error" },
     },
+    {
+      files: [
+        root + "/features/**/*.{ts,tsx}",
+        root + "/app/**/*.{ts,tsx}",
+        root + "/shared/**/*.{ts,tsx}",
+        root + "/platform/adapters/**/*.{ts,tsx}",
+      ],
+      ignores: [root + "/**/tests/**", root + "/**/*.{test,spec}.{ts,tsx}"],
+      rules: {
+        "max-lines": ["error", { max: 350, skipBlankLines: true, skipComments: true }],
+        "max-lines-per-function": ["error", { max: 100, skipBlankLines: true, skipComments: true }],
+      },
+    },
     ...approved,
   ];
 }

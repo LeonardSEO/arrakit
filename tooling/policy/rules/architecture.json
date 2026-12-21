@@ -298,5 +298,131 @@
     "symbol": "import-matrix",
     "testAnchor": "every source needs a layer",
     "confidence": "local-decision"
+  },
+  {
+    "id": "architecture/generated-client",
+    "category": "architecture",
+    "description": "Keep generated SDK imports in platform adapters and generated clients.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/migration.md#generated-clients-and-code-size"
+    },
+    "enforcement": "architecture",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Decode transport records inside an adapter."
+    ],
+    "bad": "features/a/view.tsx → platform/generated/api.ts",
+    "good": "platform/adapters/list.ts → platform/generated/api.ts",
+    "test": "tooling/tests/architecture.test.js",
+    "status": "implemented",
+    "title": "Generated client isolation",
+    "failureMode": "Views depend directly on generated transport types.",
+    "rationale": "Shield consumers from SDK changes.",
+    "limitations": "The adoption CLI warns until --strict is selected. Runtime reflection is outside the graph.",
+    "implementation": "packages/architecture/index.js",
+    "symbol": "access platform/generated",
+    "testAnchor": "generated clients require",
+    "confidence": "local-decision"
+  },
+  {
+    "id": "architecture/max-lines",
+    "category": "architecture",
+    "description": "Bound handwritten production files to 350 code lines.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/migration.md#generated-clients-and-code-size"
+    },
+    "enforcement": "eslint",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [
+      "tests",
+      "platform/generated"
+    ],
+    "alternatives": [
+      "Split cohesive field groups and pure operations."
+    ],
+    "bad": "351 code lines",
+    "good": "350 code lines",
+    "test": "tooling/tests/resources.test.js",
+    "status": "implemented",
+    "title": "max-lines",
+    "failureMode": "Large units obscure independent responsibilities.",
+    "rationale": "Keep review scope small.",
+    "limitations": "Counts lines rather than semantic complexity. Thresholds are project defaults.",
+    "implementation": "packages/eslint-config/index.js",
+    "symbol": "max-lines",
+    "testAnchor": "product functions",
+    "confidence": "local-decision",
+    "controls": {
+      "eslint/max-lines": [
+        {
+          "max": 350,
+          "skipBlankLines": true,
+          "skipComments": true
+        }
+      ]
+    },
+    "profiles": [
+      "product",
+      "view",
+      "adapter",
+      "sharedUI"
+    ]
+  },
+  {
+    "id": "architecture/max-lines-per-function",
+    "category": "architecture",
+    "description": "Bound handwritten production functions to 100 code lines.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/migration.md#generated-clients-and-code-size"
+    },
+    "enforcement": "eslint",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [
+      "tests",
+      "platform/generated"
+    ],
+    "alternatives": [
+      "Split cohesive field groups and pure operations."
+    ],
+    "bad": "101 code lines",
+    "good": "100 code lines",
+    "test": "tooling/tests/resources.test.js",
+    "status": "implemented",
+    "title": "max-lines-per-function",
+    "failureMode": "Large units obscure independent responsibilities.",
+    "rationale": "Keep review scope small.",
+    "limitations": "Counts lines rather than semantic complexity. Thresholds are project defaults.",
+    "implementation": "packages/eslint-config/index.js",
+    "symbol": "max-lines-per-function",
+    "testAnchor": "product functions",
+    "confidence": "local-decision",
+    "controls": {
+      "eslint/max-lines-per-function": [
+        {
+          "max": 100,
+          "skipBlankLines": true,
+          "skipComments": true
+        }
+      ]
+    },
+    "profiles": [
+      "product",
+      "view",
+      "adapter",
+      "sharedUI"
+    ]
   }
 ]

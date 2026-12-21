@@ -86,7 +86,9 @@ try {
   }
   assert.deepEqual(readdirSync(join(project, "apps/web/src/features")), [".gitkeep"]);
   assert.ok(!existsSync(join(project, ".git")));
-  assert.ok(!existsSync(join(project, "examples/planner")));
+  assert.ok(!existsSync(join(project, "examples")));
+  assert.ok(!existsSync(join(project, "tooling/evals")));
+  assert.deepEqual(readdirSync(join(project, "apps/web/src/platform")), [".gitkeep"]);
   assert.ok(!existsSync(join(project, "acceptance/planner")));
   assert.deepEqual(
     JSON.parse(readFileSync(join(project, ".github/control-reviewers.json"), "utf8")),

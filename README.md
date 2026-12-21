@@ -45,11 +45,13 @@ pnpm browser:install
 pnpm verify:feature orders
 ```
 
-Open `/orders` to try the reference list. The generated test checks failed writes, retry, persistence after reload and duplicate prevention. Omit `--data` for an ordinary page. See [storage and import rules](https://github.com/LeonardSEO/arrakit/blob/v0.3.0/docs/architecture/README.md#allowed-imports).
+The 0.4.0 development version adds a feature-local composition root, an injected repository, request deduplication, retry and a flow guide to `--data`. The [optional server reference](https://github.com/LeonardSEO/arrakit/tree/main/examples/ledger) stays outside the starter.
+
+Open `/orders` to try the reference list. The generated test checks failed writes, retry, persistence after reload and duplicate prevention. Omit `--data` for an ordinary page. See [storage and import rules](https://github.com/LeonardSEO/arrakit/blob/main/docs/architecture/README.md#allowed-imports).
 
 ## Try the independent check
 
-In a checkout of the [v0.3.0 source](https://github.com/LeonardSEO/arrakit/tree/v0.3.0), run the browser-only [invoice planner](https://github.com/LeonardSEO/arrakit/tree/main/examples/planner) against a [reviewed acceptance contract](https://github.com/LeonardSEO/arrakit/blob/main/docs/decisions/0003-trust.md). Install workspace dependencies and Chromium first.
+In a checkout of the [source repository](https://github.com/LeonardSEO/arrakit), run the browser-only [invoice planner](https://github.com/LeonardSEO/arrakit/tree/main/examples/planner) against a [reviewed acceptance contract](https://github.com/LeonardSEO/arrakit/blob/main/docs/decisions/0003-trust.md). Install workspace dependencies and Chromium first.
 
 ```sh
 node examples/planner/check.js --evidence

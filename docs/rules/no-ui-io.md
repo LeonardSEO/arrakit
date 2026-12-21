@@ -6,6 +6,8 @@ Keep timers, DOM and network calls outside views. Call an adapter from a feature
 |---|---|
 | `window.fetch("/orders")` | `await orders.list()` |
 
+Use named imports from `@arrakit/core` in the UI. Keep `readJson` and namespace imports in adapters to keep transport code out of views.
+
 No exemptions within the configured UI paths. No automatic fix. Moving effects, IO or explanatory text requires a semantic decision.
 
 [Evidence](../decisions/0001-foundation.md#react) · [fixtures](../../tooling/tests/lint.test.js). The exact ESLint scope and exceptions are Arrakit decisions.

@@ -203,3 +203,35 @@ test("data generators race without leaving half a feature", async (t) => {
   for (const id of ["orders", "stock"])
     assert.ok(existsSync(join(root, src, "features", id, "tests/repository.test.ts")));
 });
+
+test("generated clients require a platform adapter even through a barrel", (t) => {
+  const { root, put, src } = project(t);
+  generate(root, "orders");
+  put(src + "platform/generated/sdk.ts", "export const rows = []");
+  put(
+    src + "platform/adapters/list.ts",
+    "import { rows } from '../generated/sdk';export const list=()=>rows.slice()",
+  );
+  put(src + "features/orders/service.ts", "import { list } from '../../platform/adapters/list'");
+  assert.deepEqual(audit(root), []);
+  put(src + "platform/leak.ts", "export * from './generated/sdk'");
+  put(src + "features/orders/service.ts", "import { rows } from '../../platform/leak'");
+  assert.ok(
+    audit(root).some(
+      (x) =>
+        x.rule === "import-matrix" &&
+        x.detail.includes("platform/leak.ts -> apps/web/src/platform/generated/sdk.ts"),
+    ),
+  );
+});
+
+test("data adoption checks core before writing a partial feature", (t) => {
+  const { root, put, src } = project(t);
+  put("package.json", "{}");
+  assert.throws(
+    () => generate(root, "orders", undefined, { data: true }),
+    /Install @arrakit\/core/,
+  );
+  assert.equal(existsSync(join(root, src, "features/orders")), false);
+  generate(root, "about");
+});

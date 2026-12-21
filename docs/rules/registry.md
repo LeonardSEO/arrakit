@@ -168,6 +168,50 @@ Allow only declared layer relationships and isolate test helpers. Shared code ac
 - **Limits** The adoption CLI warns until --strict is selected. Runtime reflection is outside the graph.
 - [original · local-decision](../../docs/architecture/README.md#allowed-imports) · [Implementation](../../packages/architecture/index.js) · [Test](../../tooling/tests/architecture.test.js)
 
+## Generated client isolation
+
+`architecture/generated-client` · implemented · architecture · error
+
+Keep generated SDK imports in platform adapters and generated clients. Views depend directly on generated transport types. Shield consumers from SDK changes.
+
+- **Scope** `apps/web/src/**`
+- **Exceptions** None
+- **Avoid** `features/a/view.tsx → platform/generated/api.ts`
+- **Prefer** `platform/adapters/list.ts → platform/generated/api.ts`
+- **Repair** Decode transport records inside an adapter.
+- **Limits** The adoption CLI warns until --strict is selected. Runtime reflection is outside the graph.
+- [original · local-decision](../../docs/migration.md#generated-clients-and-code-size) · [Implementation](../../packages/architecture/index.js) · [Test](../../tooling/tests/architecture.test.js)
+
+## max-lines
+
+`architecture/max-lines` · implemented · eslint · error
+
+Bound handwritten production files to 350 code lines. Large units obscure independent responsibilities. Keep review scope small.
+
+- **Scope** `apps/web/src/**`
+- **Exceptions** tests. platform/generated
+- **Avoid** `351 code lines`
+- **Prefer** `350 code lines`
+- **Repair** Split cohesive field groups and pure operations.
+- **Limits** Counts lines rather than semantic complexity. Thresholds are project defaults.
+- [original · local-decision](../../docs/migration.md#generated-clients-and-code-size) · [Implementation](../../packages/eslint-config/index.js) · [Test](../../tooling/tests/resources.test.js)
+- **Controls** `eslint/max-lines`
+
+## max-lines-per-function
+
+`architecture/max-lines-per-function` · implemented · eslint · error
+
+Bound handwritten production functions to 100 code lines. Large units obscure independent responsibilities. Keep review scope small.
+
+- **Scope** `apps/web/src/**`
+- **Exceptions** tests. platform/generated
+- **Avoid** `101 code lines`
+- **Prefer** `100 code lines`
+- **Repair** Split cohesive field groups and pure operations.
+- **Limits** Counts lines rather than semantic complexity. Thresholds are project defaults.
+- [original · local-decision](../../docs/migration.md#generated-clients-and-code-size) · [Implementation](../../packages/eslint-config/index.js) · [Test](../../tooling/tests/resources.test.js)
+- **Controls** `eslint/max-lines-per-function`
+
 ## Reviewed synchronization
 
 `react/no-direct-use-effect` · implemented · eslint · error

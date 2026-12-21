@@ -1322,6 +1322,104 @@
       }
     },
     {
+      "id": "eslint/max-lines",
+      "description": "Enforce a maximum number of lines per file",
+      "source": "https://eslint.org/docs/latest/rules/max-lines",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "max": 350,
+              "skipBlankLines": true,
+              "skipComments": true
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "max": 350,
+              "skipBlankLines": true,
+              "skipComments": true
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "max": 350,
+              "skipBlankLines": true,
+              "skipComments": true
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "max": 350,
+              "skipBlankLines": true,
+              "skipComments": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eslint/max-lines-per-function",
+      "description": "Enforce a maximum number of lines of code in a function",
+      "source": "https://eslint.org/docs/latest/rules/max-lines-per-function",
+      "origin": "community",
+      "enforcement": "eslint",
+      "profiles": {
+        "product": {
+          "severity": "error",
+          "settings": [
+            {
+              "max": 100,
+              "skipBlankLines": true,
+              "skipComments": true
+            }
+          ]
+        },
+        "view": {
+          "severity": "error",
+          "settings": [
+            {
+              "max": 100,
+              "skipBlankLines": true,
+              "skipComments": true
+            }
+          ]
+        },
+        "adapter": {
+          "severity": "error",
+          "settings": [
+            {
+              "max": 100,
+              "skipBlankLines": true,
+              "skipComments": true
+            }
+          ]
+        },
+        "sharedUI": {
+          "severity": "error",
+          "settings": [
+            {
+              "max": 100,
+              "skipBlankLines": true,
+              "skipComments": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "eslint/no-async-promise-executor",
       "description": "Disallow using an async function as a Promise executor",
       "source": "https://eslint.org/docs/latest/rules/no-async-promise-executor",

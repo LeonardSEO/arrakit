@@ -1,0 +1,74 @@
+--- a/packages/cli/data.js
++++ b/packages/cli/data.js
+@@ -105,7 +105,7 @@
+   });
+   return {
+     ...list,
+-    add: (value: string) => {
++    add(value: string) {
+       const result = store.add(value);
+       if (result === "saved" || result === "duplicate") list.refresh(true).catch(reportError);
+       return result;
+@@ -121,15 +121,9 @@
+     "useReferences.ts": `import { useSyncExternalStore } from "react";
+ import { references } from "./composition";
+
+-const subscribe = (notify: () => void) => references.subscribe(notify);
+-const snapshot = () => references.snapshot();
+-function retry() {
+-  references.refresh().catch(reportError);
+-}
+-
+ export function useReferences() {
+-  const state = useSyncExternalStore(subscribe, snapshot);
+-  return { state, add: references.add, retry };
++  const state = useSyncExternalStore(references.subscribe, references.snapshot);
++  return { state, add: references.add, retry: () => references.refresh().catch(reportError) };
+ }
+ `,
+     "tests/repository.test.ts": tests,
+@@ -162,6 +156,7 @@
+         const result = add(value);
+         show(messages[result]);
+         if (result === "saved") edit("");
++
+       }}>
+         <label>Reference<input value={value} onChange={(event) => edit(event.target.value)} /></label>
+         <button type="submit" disabled={state.status !== "ready"}>Save reference</button>
+--- a/packages/eslint-plugin/index.js
++++ b/packages/eslint-plugin/index.js
+@@ -189,34 +189,7 @@
+           value?.type === "Identifier" && ["window", "globalThis", "self"].includes(value.name)
+         );
+       };
+-      function transport(node) {
+-        if (
+-          node.source?.value !== "@arrakit/core" ||
+-          node.importKind === "type" ||
+-          node.exportKind === "type"
+-        )
+-          return;
+-        if (
+-          !node.specifiers ||
+-          node.specifiers.some(
+-            (specifier) =>
+-              specifier.type === "ImportNamespaceSpecifier" ||
+-              specifier.type === "ExportNamespaceSpecifier" ||
+-              [
+-                specifier.imported?.name,
+-                specifier.imported?.value,
+-                specifier.local?.name,
+-                specifier.local?.value,
+-              ].includes("readJson"),
+-          )
+-        )
+-          report(node);
+-      }
+       return {
+-        ImportDeclaration: transport,
+-        ExportNamedDeclaration: transport,
+-        ExportAllDeclaration: transport,
+-        ImportExpression: transport,
+         Identifier(node) {
+           if (
+             banned.has(node.name) &&

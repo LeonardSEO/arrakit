@@ -37,3 +37,4 @@ export function requestOwner() {
     },
   };
 }
+export { resource, readJson } from "./resource.js";
