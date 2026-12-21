@@ -5,7 +5,7 @@
     "url": "git+https://github.com/LeonardSEO/arrakit.git",
     "directory": "packages/verify"
   },
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": false,
   "license": "MIT",
   "bin": {

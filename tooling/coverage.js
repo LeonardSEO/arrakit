@@ -2,8 +2,7 @@ import ts from "typescript";
 import { execFileSync } from "node:child_process";
 
 const testFile = /\.(test|spec)\.[cm]?[jt]sx?$/;
-const controls =
-  /^(?:\.github\/|packages\/(?:eslint-|architecture|verify|typescript-config)|tooling\/|research\/rules\/|(?:apps\/web\/)?(?:tsconfig|vite\.config|package)\.|arrakit\.adapters|eslint\.config|\.dependency-cruiser|vitest\.config|knip\.|lefthook\.|pnpm-|apps\/web\/src\/platform\/adapters\/)/;
+import { protectedPath } from "./review.js";
 
 function signature(expression) {
   if (ts.isIdentifier(expression)) return expression.text;
@@ -19,10 +18,12 @@ function signature(expression) {
 }
 export function cases(file, source) {
   if (file.endsWith("/verification.json")) {
-    const { steps } = JSON.parse(source);
-    return steps
-      .filter(([op]) => ["expect", "checked", "stored", "count", "reload"].includes(op))
-      .map((step) => JSON.stringify(step));
+    const map = JSON.parse(source);
+    return [map, ...(map.scenarios ?? [])].flatMap((scenario) =>
+      scenario.steps.map((step) =>
+        JSON.stringify(scenario === map ? step : [scenario.id, ...step]),
+      ),
+    );
   }
   const root = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
   const names = new Set(["test", "it", "describe", "suite"]);
@@ -83,7 +84,8 @@ export function removedCases(file, before, after) {
   return cases(file, before).filter((title) => {
     const index = available.indexOf(title);
     if (index < 0) return true;
-    available.splice(index, 1);
+    if (file.endsWith("/verification.json")) available.splice(0, index + 1);
+    else available.splice(index, 1);
     return false;
   });
 }
@@ -115,7 +117,5 @@ export function reviewDiff(base, root = process.cwd()) {
       "Restore removed tests or postconditions. Review intentional contract changes separately.\n" +
         lost.join("\n"),
     );
-  return paths.filter(
-    (path) => controls.test(path) || testFile.test(path) || path.endsWith("/verification.json"),
-  );
+  return paths.filter(protectedPath);
 }

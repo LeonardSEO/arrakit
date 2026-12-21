@@ -3,19 +3,18 @@ import {
   mkdirSync,
   existsSync,
   writeFileSync,
-  readFileSync,
   mkdtempSync,
   renameSync,
   rmSync,
   lstatSync,
   realpathSync,
 } from "node:fs";
-import { resolve, dirname, join } from "node:path";
+import { dirname, join } from "node:path";
 import { featureId } from "@arrakit/core";
-import { audit } from "@arrakit/architecture";
+import { adoption, auditReport, generationSource, preview, rollback } from "./adoption.js";
+export { adoption, delta } from "./adoption.js";
 
 const json = (value) => JSON.stringify(value, null, 2) + "\n";
-const read = (file) => JSON.parse(readFileSync(file, "utf8"));
 function directory(root, rel) {
   for (const part of rel.split("/")) {
     root = join(root, part);
@@ -24,10 +23,10 @@ function directory(root, rel) {
   }
   return root;
 }
-export function generate(root, id) {
+export function generate(root, id, source) {
   if (typeof id !== "string" || !featureId.test(id))
     throw Error("Expected a lowercase slug such as order-lines");
-  const base = directory(root, "apps/web/src/features"),
+  const base = directory(root, generationSource(root, source) + "/features"),
     dest = join(base, id);
   if (existsSync(dest)) throw Error("Feature already exists: " + id);
   const title = id
@@ -57,35 +56,40 @@ export function generate(root, id) {
   }
   return dest;
 }
-export function adoption(root, apply = false) {
-  const file = resolve(root, ".arrakit.json");
-  if (existsSync(file)) {
-    if (!lstatSync(file).isFile() || read(file).format !== "arrakit/1")
-      throw Error("Preserve the existing .arrakit.json and resolve its format first");
-    return read(file);
+
+function main([action, ...args]) {
+  const root = realpathSync(".");
+  let source;
+  if (["feature", "init"].includes(action) && args.at(-2) === "--source")
+    source = args.splice(-2)[1];
+  const [arg] = args;
+  if (action === "feature" && args.length === 1) return console.log(generate(root, arg, source));
+  if (
+    action === "init" &&
+    (args.length === 0 || (args.length === 1 && ["--apply", "--dry-run"].includes(arg)))
+  )
+    return console.log(
+      json(arg === "--dry-run" ? preview(root, source) : adoption(root, arg === "--apply", source)),
+    );
+  if (action === "audit" && (args.length === 0 || (args.length === 1 && arg === "--json"))) {
+    const report = auditReport(root);
+    console.log(json(arg ? report : report.new));
+    if (report.new.length || (arg && report.stale.length)) process.exitCode = 1;
+    return;
   }
-  const source = ["apps/web/src", "src"].find((path) => existsSync(resolve(root, path)));
-  if (!source) throw Error("No supported source directory. Use src or apps/web/src.");
-  const issues = audit(root, { source, features: false });
-  const proposal = { format: "arrakit/1", source, baseline: issues.map((e) => e.id) };
-  if (apply) writeFileSync(file, json(proposal), { flag: "wx" });
-  return proposal;
+  if (action === "rollback" && (args.length === 0 || (args.length === 2 && arg === "--apply")))
+    return console.log(json(rollback(root, args[1])));
+  throw Error(
+    "Use feature <slug> [--source src], init [--dry-run|--apply] [--source src], audit [--json] or rollback [--apply <sha256>]",
+  );
 }
-export function delta(root) {
-  const { source, baseline, format } = read(resolve(root, ".arrakit.json"));
-  if (format !== "arrakit/1" || !["apps/web/src", "src"].includes(source))
-    throw Error("Invalid audit profile");
-  return audit(root, { source, features: false }).filter((e) => !baseline.includes(e.id));
-}
+
 if (import.meta.main) {
-  const [action, arg] = process.argv.slice(2),
-    root = realpathSync(".");
-  if (action === "feature") console.log(generate(root, arg));
-  else if (action === "init" && (!arg || arg === "--apply"))
-    console.log(json(adoption(root, arg === "--apply")));
-  else if (action === "audit") {
-    const errors = delta(root);
-    console.log(json(errors));
-    if (errors.length) process.exitCode = 1;
-  } else throw Error("Use feature <slug>, init [--apply] or audit");
+  try {
+    main(process.argv.slice(2));
+  } catch (error) {
+    console.log(json({ error: error.message }));
+    console.error("Arrakit: " + error.message);
+    process.exitCode = 2;
+  }
 }

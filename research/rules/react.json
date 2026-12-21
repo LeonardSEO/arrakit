@@ -14,7 +14,7 @@
       "apps/web/src/**"
     ],
     "exceptions": [
-      "Exact file and API pairs in arrakit.adapters.json with independent review"
+      "A reviewed path and API in arrakit.adapters.json with reason, owner, review reference and an actual adapter call"
     ],
     "alternatives": [
       "Derive during render, handle an event or isolate synchronization in a reviewed adapter."
@@ -22,7 +22,24 @@
     "bad": "import { useEffect as sync } from \"react\"",
     "good": "const total = items.length",
     "test": "tooling/tests/lint.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Reviewed synchronization",
+    "failureMode": "An effect writes derived state after render and creates a stale frame.",
+    "rationale": "A pure derivation or an event avoids a second synchronization path.",
+    "limitations": "Layout effects and the adapter format are local extensions. Dynamic reflection needs review.",
+    "implementation": "packages/eslint-plugin/index.js",
+    "symbol": "no-direct-use-effect",
+    "testAnchor": "approved adapter only",
+    "confidence": "primary",
+    "profiles": [
+      "product",
+      "view",
+      "adapter",
+      "sharedUI"
+    ],
+    "controls": {
+      "eslint/arrakit/no-direct-use-effect": []
+    }
   },
   {
     "id": "react/no-product-comments",
@@ -39,7 +56,7 @@
       "apps/web/src/**"
     ],
     "exceptions": [
-      "Single SPDX-License-Identifier notice"
+      "An SPDX-License-Identifier notice matching the configured pattern"
     ],
     "alternatives": [
       "Encode the invariant in a type or test. Put background in an ADR."
@@ -47,12 +64,29 @@
     "bad": "// Do not save twice",
     "good": "if (alreadySaved) return",
     "test": "tooling/tests/lint.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Executable intent",
+    "failureMode": "An obsolete comment instructs the next agent to preserve a workaround.",
+    "rationale": "A check or example can fail when an invariant breaks.",
+    "limitations": "The SPDX pattern is local. Legal review is still required for other notices.",
+    "implementation": "packages/eslint-plugin/index.js",
+    "symbol": "no-product-comments",
+    "testAnchor": "no-product-comments",
+    "confidence": "primary",
+    "profiles": [
+      "product",
+      "view",
+      "adapter",
+      "sharedUI"
+    ],
+    "controls": {
+      "eslint/arrakit/no-product-comments": []
+    }
   },
   {
     "id": "react/no-ui-io",
     "category": "react",
-    "description": "Keep timers, DOM and network calls outside views.",
+    "description": "Keep browser IO, timers and document access outside views.",
     "severity": "error",
     "origin": "original",
     "source": {
@@ -71,12 +105,27 @@
     "bad": "window.fetch(\"/orders\")",
     "good": "await orders.list()",
     "test": "tooling/tests/lint.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Transport outside views",
+    "failureMode": "A view schedules work that outlives the screen.",
+    "rationale": "An operation can own cancellation and cleanup across repeated user actions.",
+    "limitations": "Syntactic checks cover selected browser APIs and can miss dynamic indirection.",
+    "implementation": "packages/eslint-plugin/index.js",
+    "symbol": "no-ui-io",
+    "testAnchor": "no-ui-io",
+    "confidence": "local-decision",
+    "profiles": [
+      "view",
+      "sharedUI"
+    ],
+    "controls": {
+      "eslint/arrakit/no-ui-io": []
+    }
   },
   {
     "id": "react/hooks",
     "category": "react",
-    "description": "Use stable hook ordering and React Compiler diagnostics.",
+    "description": "Keep hooks in a stable order and run the recommended React Hooks rules.",
     "severity": "error",
     "origin": "original",
     "source": {
@@ -93,7 +142,24 @@
     "bad": "if (open) useState(0)",
     "good": "const [value,setValue] = useState(0)",
     "test": "tooling/tests/policy.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Stable hook ordering",
+    "failureMode": "A conditional hook changes state slot ordering on the next render.",
+    "rationale": "React tracks Hook state by call order.",
+    "limitations": "The recommended preset includes additional diagnostics at different severities.",
+    "implementation": "packages/eslint-config/index.js",
+    "symbol": "hooks.configs.flat.recommended",
+    "testAnchor": "rules-of-hooks",
+    "confidence": "local-decision",
+    "profiles": [
+      "product",
+      "view",
+      "adapter",
+      "sharedUI"
+    ],
+    "controls": {
+      "eslint/react-hooks/rules-of-hooks": []
+    }
   },
   {
     "id": "react/compiler-coverage",
@@ -115,6 +181,14 @@
     "bad": "function View(){ \"use no memo\"; return <h1>View</h1> }",
     "good": "function View(){ return <h1>View</h1> }",
     "test": "tooling/smoke.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Production compilation",
+    "failureMode": "A view silently opts out of compiler optimization.",
+    "rationale": "A build event records which authored code the compiler processed.",
+    "limitations": "A compile event cannot establish a speedup or behavioral correctness.",
+    "implementation": "apps/web/vite.config.ts",
+    "symbol": "CompileSuccess",
+    "testAnchor": "arrakit/compiler-coverage",
+    "confidence": "local-decision"
   }
 ]

@@ -4,7 +4,10 @@
       "entry": [
         "tooling/tests/*.{test.js,spec.ts}",
         "tooling/fixtures/*/{entrypoint.ts,view.tsx}",
-        "tooling/evals/gate.js"
+        "tooling/evals/gate.js",
+        "tooling/evals/scale.js",
+        "tooling/evals/trials/index.js",
+        "tooling/agent-audit.js"
       ],
       "project": [
         "tooling/**/*.{ts,tsx,js}",

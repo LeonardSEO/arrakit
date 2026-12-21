@@ -1,22 +1,23 @@
-import { useRef, useState } from "react";
+import { requestOwner } from "@arrakit/core";
+import { useState } from "react";
 import { totals } from "./api";
 type State = { kind: "idle" } | { kind: "loading" } | Awaited<ReturnType<typeof totals>>;
 
 export default function Dashboard() {
   const [result, setResult] = useState<State>({ kind: "idle" });
   const [pending, setPending] = useState(0);
-  const current = useRef(0);
+  const [requests] = useState(requestOwner);
   function refresh() {
-    const request = ++current.current;
+    const request = requests.begin();
     setResult({ kind: "loading" });
     setPending((n) => n + 1);
-    totals()
+    totals(request)
       .then((value) => {
-        if (current.current === request) setResult(value);
+        if (requests.finish(request)) setResult(value);
         setPending((n) => n - 1);
       })
       .catch(() => {
-        if (current.current === request) setResult({ kind: "failed" });
+        if (requests.finish(request)) setResult({ kind: "failed" });
         setPending((n) => n - 1);
       });
   }
@@ -24,6 +25,16 @@ export default function Dashboard() {
     <>
       <h1>Dashboard</h1>
       <button onClick={refresh}>{result.kind === "failed" ? "Retry" : "Refresh"}</button>
+      {pending > 0 && (
+        <button
+          onClick={() => {
+            requests.cancel();
+            setResult({ kind: "idle" });
+          }}
+        >
+          Cancel requests
+        </button>
+      )}
       <p role="status">{pending === 0 ? "No requests pending" : pending + " pending"}</p>
       {result.kind === "loading" && <p>Loading totals</p>}
       {result.kind === "failed" && <p role="alert">Could not load totals</p>}

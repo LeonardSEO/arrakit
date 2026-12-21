@@ -10,8 +10,7 @@
     },
     "enforcement": "vitest",
     "scope": [
-      "tooling/**",
-      "apps/web/**"
+      "tooling/fixtures/invoices/**"
     ],
     "exceptions": [],
     "alternatives": [
@@ -20,12 +19,20 @@
     "bad": "Two rows after replay",
     "good": "One saved, one duplicate",
     "test": "tooling/tests/core.spec.ts",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Duplicate invoice commands",
+    "failureMode": "Retrying a save creates a second invoice.",
+    "rationale": "Normalize references before comparing to collapse case and whitespace variants.",
+    "limitations": "This local fixture covers single-tab replay and cannot establish distributed idempotency.",
+    "implementation": "tooling/fixtures/invoices/owner.ts",
+    "symbol": "saveInvoice",
+    "testAnchor": "replaying a normalized invoice",
+    "confidence": "local-decision"
   },
   {
     "id": "testing/coverage",
     "category": "testing",
-    "description": "Reject focused or disabled tests, skipped and TODO runner results, lost case titles and removed map assertions at a PR merge base.",
+    "description": "Reject focused or disabled tests, skipped and TODO runner results and lost case titles at the merge base.",
     "severity": "error",
     "origin": "original",
     "source": {
@@ -43,7 +50,15 @@
     "bad": "it.skip",
     "good": "it",
     "test": "tooling/tests/coverage.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Preserved test coverage",
+    "failureMode": "A test is skipped or replaced while the suite stays green.",
+    "rationale": "Check executable cases and changes against a trusted base.",
+    "limitations": "Static test discovery cannot prove behavioral equivalence. Git comparison requires history.",
+    "implementation": "tooling/coverage.js",
+    "symbol": "removedCases",
+    "testAnchor": "deleting one test",
+    "confidence": "local-decision"
   },
   {
     "id": "testing/control-integrity",
@@ -56,8 +71,9 @@
     },
     "enforcement": "integrity",
     "scope": [
-      "tooling/**",
-      "apps/web/**"
+      ".agents/**",
+      "apps/web/src/**",
+      "packages/core/**"
     ],
     "exceptions": [],
     "alternatives": [
@@ -65,8 +81,16 @@
     ],
     "bad": "Unreviewed skill change",
     "good": "Pinned tree with notices",
-    "test": "tooling/integrity.js",
-    "status": "implemented"
+    "test": "tooling/tests/skills.test.js",
+    "status": "implemented",
+    "title": "Reviewed control inputs",
+    "failureMode": "A modified skill changes instructions without a corresponding review.",
+    "rationale": "A pinned inventory makes differences visible before use.",
+    "limitations": "Hashes establish file identity only. Reviewed changes still require a trusted reviewer.",
+    "implementation": "tooling/integrity.js",
+    "symbol": "Upstream drift",
+    "testAnchor": "skill IDs match folders",
+    "confidence": "local-decision"
   },
   {
     "id": "testing/dead-code",
@@ -88,7 +112,105 @@
     ],
     "bad": "An unused wrapper",
     "good": "Direct call",
-    "test": "knip.json",
-    "status": "implemented"
+    "test": "tooling/tests/registry.test.js",
+    "status": "implemented",
+    "title": "Reachable code",
+    "failureMode": "A stale module implies an API still has a consumer.",
+    "rationale": "Knip follows configured entries and flags unreachable files and unused dependencies.",
+    "limitations": "Dynamic entry points must be represented explicitly.",
+    "implementation": "knip.json",
+    "symbol": "entry",
+    "testAnchor": "unreachable module",
+    "confidence": "local-decision"
+  },
+  {
+    "id": "testing/control-review",
+    "category": "testing",
+    "title": "Independent review of control changes",
+    "description": "Require an eligible reviewer to approve the exact proposed revision.",
+    "failureMode": "An implementation agent changes the acceptance criteria and approves its own changes.",
+    "rationale": "An independent reviewer can reject a weakened scenario even when it still passes.",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0002-controls.md#scope"
+    },
+    "confidence": "local-decision",
+    "severity": "error",
+    "enforcement": "GitHub review job",
+    "scope": [
+      "Protected pull request paths in tooling/review.js"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Ask an eligible reviewer to assess the latest revision and rerun the review job."
+    ],
+    "bad": "A prior approval for a different revision",
+    "good": "A listed reviewer other than the author approves HEAD",
+    "implementation": "tooling/review.js",
+    "symbol": "requireApproval",
+    "test": "tooling/tests/trust.test.js",
+    "testAnchor": "base reviewer list",
+    "status": "implemented",
+    "limitations": "The base branch must have eligible reviewers. Require the status check in repository settings to prevent merges. A local fixture cannot prove remote protection."
+  },
+  {
+    "id": "testing/adapter-approval",
+    "category": "testing",
+    "title": "Narrow adapter grants",
+    "description": "Require one exact adapter path, declared APIs, a reason, an owner, a review reference and actual usage.",
+    "failureMode": "An unused or expired approval lets new effect calls escape review.",
+    "rationale": "Limiting each grant to its consumer narrows future changes.",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0002-controls.md#scope"
+    },
+    "confidence": "local-decision",
+    "severity": "error",
+    "enforcement": "integrity",
+    "scope": [
+      "arrakit.adapters.json"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Remove stale grants and review changes to necessary ones."
+    ],
+    "bad": "platform/adapters/*.ts",
+    "good": "platform/adapters/resize.ts calls its approved useEffect",
+    "implementation": "tooling/exceptions.js",
+    "symbol": "validateAdapters",
+    "test": "tooling/tests/trust.test.js",
+    "testAnchor": "exact exceptions",
+    "status": "implemented",
+    "limitations": "Local metadata checks cannot validate the independent reviewer’s decision."
+  },
+  {
+    "id": "testing/map-order",
+    "category": "testing",
+    "title": "Ordered verification steps",
+    "description": "Preserve existing steps in order when comparing maps to the merge base.",
+    "failureMode": "An agent moves a persistence check before the write to avoid a failing assertion.",
+    "rationale": "A stored value is evidence only when observed after the relevant action.",
+    "origin": "original",
+    "source": {
+      "url": "docs/decisions/0002-controls.md#regression-detection"
+    },
+    "confidence": "local-decision",
+    "severity": "error",
+    "enforcement": "integrity",
+    "scope": [
+      "**/verification.json"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Preserve the original step sequence and add explicit observations."
+    ],
+    "bad": "Check storage, then save",
+    "good": "Save, then check storage",
+    "implementation": "tooling/coverage.js",
+    "symbol": "removedCases",
+    "test": "tooling/tests/trust.test.js",
+    "testAnchor": "reordering a persistence",
+    "status": "implemented",
+    "limitations": "Checking step order cannot prove the resulting behavior. A trusted base and Git history are required."
   }
 ]

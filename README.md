@@ -27,12 +27,21 @@ Give two agents separate features. Each can add a route, UI and browser scenario
 Use Node.js 22.24.0 and pnpm 10.34.6. Pick a new directory name. The generator installs the locked dependencies.
 
 ```sh
-npx create-arrakit@latest my-app
-cd my-app
-pnpm dev
+npx create-arrakit@latest my-app && cd my-app && pnpm dev
 ```
 
-Open the URL Vite prints. The home page is deliberately empty. You choose the first feature.
+Use a shell with `&&` (including PowerShell 7). If the directory exists, pick an unused name and run the entire chain again. This avoids starting a different app after a failed scaffold. Open the URL Vite prints. The home page is deliberately empty. You choose the first feature.
+
+## Try the independent check
+
+In a checkout of the [v0.2.0 source](https://github.com/LeonardSEO/arrakit/tree/v0.2.0), run the browser-only [invoice planner](https://github.com/LeonardSEO/arrakit/tree/main/examples/planner) against a [reviewed acceptance contract](https://github.com/LeonardSEO/arrakit/blob/main/docs/decisions/0003-trust.md). Install workspace dependencies and Chromium first.
+
+```sh
+node examples/planner/check.js --evidence
+pnpm accept examples/planner/dist planner
+```
+
+The evaluator opens two tabs, attempts a stale edit and reads IndexedDB directly. A page that reports success without writing an invoice fails. The starter stays empty. The planner lives in the source repository and is excluded from generated projects.
 
 ## Watch a feature pass
 
@@ -66,7 +75,7 @@ Look in `artifacts/verification/` for the screenshots, video, trace, assertions 
 
 **Features have owners.** A feature exposes its public API through `index.ts`. Importing a private module through a re-export still fails the graph check. Only the feature's storage owner can write its local key.
 
-**The rules run even when an agent skips the instructions.** Strict TypeScript, typed ESLint and architecture checks run through `pnpm check`. A direct React effect in product code triggers [a diagnostic with alternatives](https://github.com/LeonardSEO/arrakit/blob/main/docs/rules/no-direct-use-effect.md). An adapter exception needs a specific file, API and reason.
+**The rules run even when an agent skips the instructions.** Strict TypeScript, typed ESLint and architecture checks run through `pnpm check`. A direct React effect in product code triggers [a diagnostic with alternatives](https://github.com/LeonardSEO/arrakit/blob/main/docs/rules/no-direct-use-effect.md). An adapter exception needs a specific file, API, owner, review and reason.
 
 **A clickable screen needs a behavioral check.** The generated page starts with a heading assertion. When you add a supported interactive control, add a user action and a specific result to the map. A heading alone will no longer pass.
 
@@ -105,6 +114,8 @@ Add domain logic, an API client or a storage owner when the feature needs one. S
 | --- | --- |
 | `pnpm dev` | Start Vite |
 | `pnpm feature:create <slug>` | Generate an isolated feature |
+| `pnpm fast` | Check types and architecture concurrently |
+| `pnpm accept <dist> <suite>` | Check a static build with a separately reviewed browser probe |
 | `pnpm check` | Check policy integrity, types, lint, dependency graphs, tests and dead code |
 | `pnpm build` | Build for production and report React Compiler coverage |
 | `pnpm browser:install` | Install the matching Chromium version |
@@ -122,7 +133,7 @@ Add domain logic, an API client or a storage owner when the feature needs one. S
 | `pnpm agents:link` | Link project skills for Claude Code and OpenCode |
 | `pnpm hooks` | Opt into Lefthook after reviewing the Git hooks path |
 | `pnpm format` | Format authored code with Oxfmt |
-| `pnpm mutate` | Run Stryker on the core package |
+| `pnpm mutate` | Run Stryker on core and the invoice fixture |
 | `pnpm pack:local` | Prepare local tarballs and inspect their contents |
 | `pnpm benchmark` | Exercise concurrent generators and prepare the agent study schedule |
 | `pnpm benchmark:compare` | Compare static controls on identical source batches |
@@ -132,6 +143,8 @@ Add domain logic, an API client or a storage owner when the feature needs one. S
 
 </details>
 
+See [rules and fixes](https://github.com/LeonardSEO/arrakit/blob/main/docs/rules/registry.md), [browser evidence](https://github.com/LeonardSEO/arrakit/blob/main/docs/verification.md), [agent compatibility](https://github.com/LeonardSEO/arrakit/blob/main/docs/agents.md) and [evaluation methods](https://github.com/LeonardSEO/arrakit/blob/main/tooling/evals/README.md).
+
 ## FAQ
 
 ### Can I use this in an existing project?
@@ -139,12 +152,12 @@ Add domain logic, an API client or a storage owner when the feature needs one. S
 Yes. Set `arrakit_root` to the absolute path of this checkout. From your project, preview the proposed audit baseline first.
 
 ```sh
-node "$arrakit_root/packages/cli/index.js" init
+node "$arrakit_root/packages/cli/index.js" init --dry-run
 node "$arrakit_root/packages/cli/index.js" init --apply
-node "$arrakit_root/packages/cli/index.js" audit
+node "$arrakit_root/packages/cli/index.js" audit --json
 ```
 
-Review `.arrakit.json` before tracking it. The audit supports `src` and `apps/web/src`. It keeps existing ESLint and package configuration intact. Review resolved fingerprints before removing them from the baseline.
+Review `.arrakit.json` before tracking it. See [migration and rollback](https://github.com/LeonardSEO/arrakit/blob/main/docs/migration.md) for additional layouts. It keeps existing ESLint and package configuration intact. Review resolved fingerprints before removing them from the baseline.
 
 ### What is the difference between arrakit and create-arrakit?
 

@@ -5,7 +5,7 @@
     "url": "git+https://github.com/LeonardSEO/arrakit.git"
   },
   "private": true,
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
   "license": "MIT",
   "packageManager": "pnpm@10.34.6",
@@ -21,7 +21,7 @@
     "check": "pnpm integrity && pnpm typecheck && pnpm lint && pnpm architecture && pnpm cruise && pnpm test && pnpm deadcode",
     "test": "node tooling/test.js",
     "deadcode": "knip --no-progress",
-    "integrity": "node tooling/integrity.js && node tooling/catalog.js && node tooling/extract.js --check",
+    "integrity": "node tooling/integrity.js && node tooling/catalog.js && node tooling/extract.js --check && node tooling/registry.js && node tooling/pstack-review.js",
     "verify": "node packages/verify/index.js",
     "verify:feature": "node packages/verify/index.js --feature",
     "verify:evidence": "node packages/verify/index.js --evidence",
@@ -38,8 +38,10 @@
     "research:extract": "node tooling/extract.js",
     "smoke": "pnpm pack:local && node tooling/smoke.js",
     "benchmark:compare": "node tooling/evals/compare.js",
-    "research:catalog": "node tooling/catalog.js --write",
-    "benchmark:report": "node tooling/evals/study.js"
+    "research:catalog": "node tooling/catalog.js --write && node tooling/registry.js --write",
+    "benchmark:report": "node tooling/evals/study.js",
+    "fast": "node tooling/fast.js",
+    "accept": "node acceptance/evaluate.js"
   },
   "devDependencies": {
     "@babel/core": "^7.29.21",

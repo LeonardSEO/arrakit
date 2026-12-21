@@ -1,0 +1,20 @@
+name: Review controls
+on: pull_request
+jobs:
+  review:
+    permissions:
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          git -c credential.helper='!gh auth git-credential' fetch --no-tags origin "refs/pull/$PR_NUMBER/head"
+          node tooling/review.js
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}

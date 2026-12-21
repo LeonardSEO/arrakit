@@ -16,3 +16,24 @@ export function discover(entries, views) {
   if (items.length !== Object.keys(views).length) throw Error("Every view needs an entrypoint.ts");
   return Object.freeze(items.sort((a, b) => a.id.localeCompare(b.id, "en")));
 }
+
+export function requestOwner() {
+  const active = new Map();
+  let current;
+  return {
+    begin() {
+      const controller = new AbortController();
+      current = controller.signal;
+      active.set(current, controller);
+      return current;
+    },
+    finish(signal) {
+      return active.delete(signal) && current === signal;
+    },
+    cancel() {
+      const pending = [...active.values()];
+      active.clear();
+      for (const controller of pending) controller.abort();
+    },
+  };
+}

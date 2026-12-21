@@ -1,0 +1,77 @@
+{
+  "id": "invoices",
+  "path": "/invoices",
+  "title": "Invoices",
+  "data": ["Fresh browser profile"],
+  "exceptions": [],
+  "steps": [
+    ["click", "New invoice"],
+    ["fill", "Invoice reference", "INV-9000"],
+    ["click", "Save invoice"],
+    ["expect", "Invoice saved."],
+    ["reload"],
+    ["expect", "INV-9000"]
+  ],
+  "scenarios": [
+    {
+      "id": "validation",
+      "steps": [
+        ["click", "New invoice"],
+        ["focused", "Invoice reference"],
+        ["click", "Save invoice"],
+        ["valid", "Invoice reference", false],
+        ["fill", "Invoice reference", "INV-4812"],
+        ["click", "Save invoice"],
+        ["expect", "That reference already exists."],
+        ["value", "Invoice reference", "INV-4812"]
+      ]
+    },
+    {
+      "id": "delete",
+      "steps": [
+        ["click", "INV-4812"],
+        ["click", "Delete invoice"],
+        ["click", "Confirm deletion"],
+        ["expect", "Invoice deleted."],
+        ["reload"],
+        ["fill", "Search", "INV-4812"],
+        ["expect", "No matching invoices."]
+      ]
+    },
+    {
+      "id": "multi-line",
+      "steps": [
+        ["click", "New invoice"],
+        ["fill", "Invoice reference", "INV-4900"],
+        ["fill", "Unit price", "50.00"],
+        ["click", "Add item"],
+        ["click", "Save invoice"],
+        ["expect", "Invoice saved."],
+        ["reload"],
+        ["fill", "Search", "INV-4900"],
+        ["expect", "€900.00"]
+      ]
+    },
+    {
+      "id": "page",
+      "steps": [
+        ["click", "Next"],
+        ["expect", "INV-4807"],
+        ["fill", "Search", "INV-4812"],
+        ["expect", "INV-4812"],
+        ["enabled", "Next", false]
+      ]
+    },
+    {
+      "id": "payment",
+      "steps": [
+        ["click", "INV-4812"],
+        ["click", "Mark as paid"],
+        ["expect", "Invoice saved."],
+        ["reload"],
+        ["click", "INV-4812"],
+        ["value", "StatusDraftSentPaid", "Paid"]
+      ]
+    }
+  ]
+}

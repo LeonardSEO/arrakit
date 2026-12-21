@@ -1,0 +1,11 @@
+{
+  "id": "customers",
+  "path": "/customers",
+  "title": "Customers",
+  "data": ["Fresh browser profile"],
+  "exceptions": [],
+  "steps": [
+    ["fill", "Find customer", "zzz"],
+    ["expect", "No matching customers."]
+  ]
+}

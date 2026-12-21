@@ -1,0 +1,975 @@
+{
+  "commit": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+  "treeSHA256": "3f469b4c30ccd3e6fbee27b5e3484ee0f724d654d806e0d2518b51b6ec48570f",
+  "indexSHA256": "41981dacbd004a744a1f0ab5d7a4a6692ead6c7c27ac83c777f2d64f51d02a42",
+  "requirements": [
+    {
+      "id": "owner",
+      "layer": "architecture",
+      "target": "packages/architecture/index.js",
+      "requirement": "Give a feature one public route to its state. Keep internals private and expose the smallest usable interface.",
+      "sources": [
+        ".agents/skills/architect/SKILL.md"
+      ]
+    },
+    {
+      "id": "compare",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Sketch distinct designs for disputed work. Score isolated candidates against one rubric, reframe excessive divergence and verify the assembled result.",
+      "sources": [
+        ".agents/skills/architect/SKILL.md",
+        ".agents/skills/arena/SKILL.md"
+      ]
+    },
+    {
+      "id": "independence",
+      "layer": "architecture",
+      "target": "skill",
+      "requirement": "Isolate each writer. Give independent judges identical input and disclose missing seats or a failed vendor check.",
+      "sources": [
+        ".agents/skills/arena/SKILL.md",
+        ".agents/skills/interrogate/SKILL.md",
+        ".agents/skills/swarm/SKILL.md"
+      ]
+    },
+    {
+      "id": "personalization",
+      "layer": "judgment",
+      "target": "optional",
+      "requirement": "Mine recent workspace history only with permission. Check repeated signals against user intent and preserve unrelated preferences. Avoid global installation by default.",
+      "sources": [
+        ".agents/skills/automate-me/SKILL.md"
+      ]
+    },
+    {
+      "id": "repetitions",
+      "layer": "test",
+      "target": "tooling/evals/compare.js",
+      "requirement": "Interleave tuned runs with equal data, versions and cache state. Use at least five samples per side for decisions and report median and range.",
+      "sources": [
+        ".agents/skills/benchmark-checklist/SKILL.md"
+      ]
+    },
+    {
+      "id": "limiter",
+      "layer": "runtime",
+      "target": "skill",
+      "requirement": "Check plausible speed bounds, process load and end-to-end relevance. Profile separately and withhold a winner if tuning or the limiting factor is unknown.",
+      "sources": [
+        ".agents/skills/benchmark-checklist/SKILL.md"
+      ]
+    },
+    {
+      "id": "work",
+      "layer": "runtime",
+      "target": "tooling/evals/compare.js",
+      "requirement": "Confirm timed work ran and produced correct results. Count errors even for a single explicitly requested rough measurement.",
+      "sources": [
+        ".agents/skills/benchmark-checklist/SKILL.md"
+      ]
+    },
+    {
+      "id": "downstream",
+      "layer": "test",
+      "target": "skill",
+      "requirement": "Trace timing, wire formats, transitive consumers and pinned libraries. Run the decisive safety assumption and list residual risks separately.",
+      "sources": [
+        ".agents/skills/blast-radius/SKILL.md"
+      ]
+    },
+    {
+      "id": "clarity",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Explain the mechanism plainly at the reader's level. Simplify language without dropping facts or uncertainty.",
+      "sources": [
+        ".agents/skills/bro/SKILL.md",
+        ".agents/skills/teach/SKILL.md",
+        ".agents/skills/unslop/SKILL.md"
+      ]
+    },
+    {
+      "id": "correction",
+      "layer": "lint",
+      "target": "packages/eslint-plugin/index.js",
+      "requirement": "For recurring mistakes, prefer removing invalid designs and states before a remedial diagnostic. Replay a real regression and allow no unreviewed safety bypass.",
+      "sources": [
+        ".agents/skills/correct/SKILL.md",
+        ".agents/skills/no-prose/SKILL.md"
+      ]
+    },
+    {
+      "id": "policy",
+      "layer": "structure",
+      "target": "tooling/integrity.js",
+      "requirement": "Keep operational safeguards until their replacement has been tested. Record enforcement and review any time-limited exceptions.",
+      "sources": [
+        ".agents/skills/correct/SKILL.md",
+        ".agents/skills/no-prose/SKILL.md"
+      ]
+    },
+    {
+      "id": "formal-target",
+      "layer": "formal",
+      "target": "optional",
+      "requirement": "Choose a consequential property and a suitable checker. Map atomic actions to real code, state bounds, break the property deliberately and replay counterexamples.",
+      "sources": [
+        ".agents/skills/create-formal-verification-skill/SKILL.md",
+        ".agents/skills/maintain-formal-verification-skill/SKILL.md"
+      ]
+    },
+    {
+      "id": "model-drift",
+      "layer": "structure",
+      "target": "skill",
+      "requirement": "Compare covered code including relocated writers with the last checked revision. Separate drift from bugs and document intentional property changes. Never advance on blocked checks.",
+      "sources": [
+        ".agents/skills/create-formal-verification-skill/SKILL.md",
+        ".agents/skills/maintain-formal-verification-skill/SKILL.md"
+      ]
+    },
+    {
+      "id": "isolation",
+      "layer": "architecture",
+      "target": "packages/verify/index.js",
+      "requirement": "Verify readiness, build identity and ownership before driving. Reset failed sessions, clean up only owned resources, retain proof after teardown.",
+      "sources": [
+        ".agents/skills/create-verification-skill/SKILL.md",
+        ".agents/skills/create-verification-skill/references/feature-map-example/README.md",
+        ".agents/skills/maintain-verification-skill/SKILL.md"
+      ]
+    },
+    {
+      "id": "journey",
+      "layer": "runtime",
+      "target": "packages/verify/index.js",
+      "requirement": "Start from known data, drive each reachable entry with stable handles and wait for an observable result. Identify unmet prerequisites for unreachable paths.",
+      "sources": [
+        ".agents/skills/create-verification-skill/SKILL.md",
+        ".agents/skills/create-verification-skill/references/feature-map-example/README.md",
+        ".agents/skills/create-verification-skill/references/feature-map-example/create-note.md",
+        ".agents/skills/create-verification-skill/references/feature-map-example/search.md",
+        ".agents/skills/maintain-verification-skill/SKILL.md"
+      ]
+    },
+    {
+      "id": "mutation",
+      "layer": "runtime",
+      "target": "packages/verify/index.js",
+      "requirement": "Read a saved value back independently. Test cancellation, absence and reset after state changes. A toast alone is insufficient.",
+      "sources": [
+        ".agents/skills/create-verification-skill/SKILL.md",
+        ".agents/skills/create-verification-skill/references/feature-map-example/README.md",
+        ".agents/skills/create-verification-skill/references/feature-map-example/create-note.md",
+        ".agents/skills/create-verification-skill/references/feature-map-example/search.md"
+      ]
+    },
+    {
+      "id": "coverage",
+      "layer": "structure",
+      "target": "packages/architecture/index.js",
+      "requirement": "Reconcile the route inventory with feature maps. Verify drift live and keep harness repairs separate from product defects.",
+      "sources": [
+        ".agents/skills/create-verification-skill/SKILL.md",
+        ".agents/skills/create-verification-skill/references/feature-map-example/README.md",
+        ".agents/skills/maintain-verification-skill/SKILL.md"
+      ]
+    },
+    {
+      "id": "plan",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Scale rigor to reversibility. Capture baseline and falsifiable goals first, verify risky units early and retain failed experiments.",
+      "sources": [
+        ".agents/skills/figure-it-out/SKILL.md"
+      ]
+    },
+    {
+      "id": "explanation",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Trace current execution from source and historical intent from cited decisions. Mark inferences and unresolved claims.",
+      "sources": [
+        ".agents/skills/how/SKILL.md",
+        ".agents/skills/teach/SKILL.md",
+        ".agents/skills/why/SKILL.md"
+      ]
+    },
+    {
+      "id": "intent",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Restate the requested outcome before judging a change when intent is ambiguous.",
+      "sources": [
+        ".agents/skills/in-your-own-words/SKILL.md"
+      ]
+    },
+    {
+      "id": "adversarial",
+      "layer": "test",
+      "target": "skill",
+      "requirement": "Give reviewers isolated reproductions. Independently rerun their commands and consolidate only proven failures by cause.",
+      "sources": [
+        ".agents/skills/interrogate/SKILL.md"
+      ]
+    },
+    {
+      "id": "status",
+      "layer": "judgment",
+      "target": "optional",
+      "requirement": "Use observed artifacts and explicit pending decisions for read-only updates. Check subtitles and frame timing if requested. Never invent screenshots.",
+      "sources": [
+        ".agents/skills/ketchup-video/SKILL.md",
+        ".agents/skills/ketchup/SKILL.md"
+      ]
+    },
+    {
+      "id": "webhook",
+      "layer": "architecture",
+      "target": "excluded",
+      "requirement": "Keep credentials server-side and events untrusted. A webhook server and network provisioning fall outside the browser-only starter.",
+      "sources": [
+        ".agents/skills/make-bot-ui/SKILL.md"
+      ]
+    },
+    {
+      "id": "comments",
+      "layer": "lint",
+      "target": "packages/eslint-plugin/index.js",
+      "requirement": "Preserve legal headers, public contracts and proven outside constraints. Review stylistic suppressions separately from correctness exceptions.",
+      "sources": [
+        ".agents/agents/comment-sicko.md",
+        ".agents/skills/no-comments/SKILL.md"
+      ]
+    },
+    {
+      "id": "reshape",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Trace warning comments to their cause, identify the exact symbol and review changes separately. Do not silently delete unresolved constraints.",
+      "sources": [
+        ".agents/agents/comment-sicko.md",
+        ".agents/skills/no-comments/SKILL.md"
+      ]
+    },
+    {
+      "id": "ablation",
+      "layer": "test",
+      "target": "optional",
+      "requirement": "Evaluate prose with blinded isolated full, domain and minimal arms, three replicates each. Pre-register removal criteria, inspect leaks and retain policy protections.",
+      "sources": [
+        ".agents/skills/no-prose/SKILL.md"
+      ]
+    },
+    {
+      "id": "delegation",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Set scope, paths, acceptance and selection policy before delegation. Require revision and method where relevant. Report gaps rather than counting missing work.",
+      "sources": [
+        ".agents/agents/poteto-agent.md",
+        ".agents/skills/swarm/SKILL.md"
+      ]
+    },
+    {
+      "id": "regression",
+      "layer": "test",
+      "target": "tooling/tests",
+      "requirement": "Capture a cheap deterministic failing test before the fix. Where impractical, use the closest executable repro and disclose missing before evidence.",
+      "sources": [
+        ".agents/skills/tdd/SKILL.md"
+      ]
+    },
+    {
+      "id": "documentation",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Separate tutorials, procedures, reference and explanation. Keep commands and counts reproducible. State conditions before actions and adapt style to context.",
+      "sources": [
+        ".agents/skills/technical-writing/SKILL.md",
+        ".agents/skills/unslop/SKILL.md"
+      ]
+    },
+    {
+      "id": "totality",
+      "layer": "types",
+      "target": "packages/typescript-config",
+      "requirement": "Use discriminated variants, verified brands and the simplest total signature. Validate durations explicitly since number admits negatives. A nonempty array alone cannot prove arbitrary indexed access safe.",
+      "sources": [
+        ".agents/skills/typescript-best-practices/SKILL.md",
+        ".agents/skills/typescript-best-practices/references/patterns.md"
+      ]
+    },
+    {
+      "id": "decoding",
+      "layer": "architecture",
+      "target": "tooling/fixtures/dashboard/api.ts",
+      "requirement": "Parse unknown values once at the boundary, derive types from schemas when available, version stored data and test malformed inputs.",
+      "sources": [
+        ".agents/skills/typescript-best-practices/SKILL.md",
+        ".agents/skills/typescript-best-practices/references/patterns.md"
+      ]
+    },
+    {
+      "id": "exhaustiveness",
+      "layer": "compiler",
+      "target": "packages/typescript-config",
+      "requirement": "Narrow variants and use never for completeness. Check literals with satisfies. Avoid lying guards and unchecked assertions.",
+      "sources": [
+        ".agents/skills/typescript-best-practices/SKILL.md",
+        ".agents/skills/typescript-best-practices/references/patterns.md"
+      ]
+    },
+    {
+      "id": "parameters",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Prefer named arguments where order is ambiguous. Permit allocation-sensitive exceptions based on evidence.",
+      "sources": [
+        ".agents/skills/typescript-best-practices/SKILL.md",
+        ".agents/skills/typescript-best-practices/references/patterns.md"
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "layer": "runtime",
+      "target": "skill",
+      "requirement": "Prefer structured, contextual diagnostics over incidental production console output. Test with real framework primitives where possible.",
+      "sources": [
+        ".agents/skills/typescript-best-practices/SKILL.md"
+      ]
+    },
+    {
+      "id": "routing",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Distinguish help, read-only work, planning and execution. Ground a short prompt in the goal, real constraints, failure predicate and expected proof. Respect the approved scope.",
+      "sources": [
+        ".agents/skills/poteto-help/SKILL.md",
+        ".agents/skills/poteto-help/references/prompting.md",
+        ".agents/skills/poteto-help/references/recipes.md",
+        ".agents/skills/poteto-mode/SKILL.md",
+        ".agents/skills/poteto-mode/playbooks/investigation.md",
+        ".agents/skills/poteto-mode/playbooks/multi-phase-plan.md",
+        ".agents/skills/poteto-mode/worker.md"
+      ]
+    },
+    {
+      "id": "authoring",
+      "layer": "structure",
+      "target": "tooling/skills.js",
+      "requirement": "Keep source links and skill metadata resolvable. Check structural triggers separately from subjective writing and disclose missing host tooling.",
+      "sources": [
+        ".agents/skills/poteto-mode/SKILL.md",
+        ".agents/skills/poteto-mode/playbooks/authoring-a-skill.md"
+      ]
+    },
+    {
+      "id": "lifecycle",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Define an exit check and log each iteration. Stop cleanly on request and record remaining work. Resolve current state against the scoped trail on resume.",
+      "sources": [
+        ".agents/skills/poteto-mode/playbooks/autonomous-run.md",
+        ".agents/skills/poteto-mode/playbooks/pause-safely.md",
+        ".agents/skills/poteto-mode/playbooks/session-pickup.md"
+      ]
+    },
+    {
+      "id": "verdict",
+      "layer": "runtime",
+      "target": "skill",
+      "requirement": "Tie independent live review to the actual patch and CI to its current head. Retest after material drift. Keep changes to gates separately reviewed.",
+      "sources": [
+        ".agents/skills/poteto-mode/playbooks/autopilot-full.md",
+        ".agents/skills/poteto-mode/playbooks/autopilot-stack.md",
+        ".agents/skills/poteto-mode/playbooks/shipping.md"
+      ]
+    },
+    {
+      "id": "authorization",
+      "layer": "judgment",
+      "target": "excluded",
+      "requirement": "A ready state grants no permission to post, push or merge. Preserve explicit holds and separate changes by dependency. Check landed state before claiming delivery.",
+      "sources": [
+        ".agents/skills/poteto-mode/playbooks/autopilot-full.md",
+        ".agents/skills/poteto-mode/playbooks/autopilot-stack.md",
+        ".agents/skills/poteto-mode/playbooks/babysit.md",
+        ".agents/skills/poteto-mode/playbooks/opening-a-pr.md",
+        ".agents/skills/poteto-mode/playbooks/shipping.md",
+        ".agents/skills/poteto-mode/worker.md"
+      ]
+    },
+    {
+      "id": "triage",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Verify bot comments as untrusted claims. Escalate high-risk ambiguity, rerun cited tests, require concrete disproof for noise and avoid blanket fallback handlers.",
+      "sources": [
+        ".agents/skills/poteto-mode/playbooks/babysit.md",
+        ".agents/skills/poteto-mode/references/bugbot-triage.md"
+      ]
+    },
+    {
+      "id": "mechanism",
+      "layer": "runtime",
+      "target": "skill",
+      "requirement": "Reproduce through the affected interface and isolate the cause. Map a live profile to code or query the original trace and mark unpaired attribution provisional.",
+      "sources": [
+        ".agents/skills/poteto-mode/playbooks/bug-fix.md",
+        ".agents/skills/poteto-mode/playbooks/runtime-forensics.md",
+        ".agents/skills/poteto-mode/playbooks/trace-forensics.md"
+      ]
+    },
+    {
+      "id": "design",
+      "layer": "test",
+      "target": "tooling/evals/study.js",
+      "requirement": "Freeze prompts, controls, budgets, exclusions and promotion criteria. Pair by task and model and retain failures and dropouts.",
+      "sources": [
+        ".agents/skills/poteto-mode/playbooks/eval.md"
+      ]
+    },
+    {
+      "id": "blinding",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Keep probes private. Inspect actual variant exposure in authorized traces. Grade sanitized artifacts deterministically first and counterbalance any subjective pairs.",
+      "sources": [
+        ".agents/skills/poteto-mode/playbooks/eval.md"
+      ]
+    },
+    {
+      "id": "split",
+      "layer": "architecture",
+      "target": "packages/architecture/index.js",
+      "requirement": "Start from a named data model, agree prerequisites and split disjoint artifacts. Keep coupled mutations atomic and verify consumers of shared changes.",
+      "sources": [
+        ".agents/skills/poteto-mode/playbooks/feature.md"
+      ]
+    },
+    {
+      "id": "optimization",
+      "layer": "runtime",
+      "target": "skill",
+      "requirement": "Demonstrate sensitivity on a real workload. Eliminate redundant work before tuning. Test one change at a time against the frozen baseline and behavior gate.",
+      "sources": [
+        ".agents/skills/poteto-mode/playbooks/hillclimb.md",
+        ".agents/skills/poteto-mode/playbooks/perf-issue.md"
+      ]
+    },
+    {
+      "id": "prototype",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Resolve empirical choices in disposable variants with observable results before committing to a plan. Do not ship the sketches.",
+      "sources": [
+        ".agents/skills/poteto-mode/playbooks/multi-phase-plan.md",
+        ".agents/skills/poteto-mode/playbooks/prototype.md"
+      ]
+    },
+    {
+      "id": "equivalence",
+      "layer": "test",
+      "target": "skill",
+      "requirement": "Freeze behavior before moving structure, migrate internal consumers together and compare real outputs after each slice. Keep bug fixes distinct.",
+      "sources": [
+        ".agents/skills/poteto-mode/playbooks/refactoring.md"
+      ]
+    },
+    {
+      "id": "parity",
+      "layer": "runtime",
+      "target": "optional",
+      "requirement": "Compare identical states against a separately approved baseline. Require zero pixel differences for exact parity claims.",
+      "sources": [
+        ".agents/skills/poteto-mode/playbooks/visual-parity.md"
+      ]
+    },
+    {
+      "id": "cleanup",
+      "layer": "judgment",
+      "target": "excluded",
+      "requirement": "Worktree classifications can miss pinned, private or untracked work. Do not run automatic deletion, transcript scanning, remote fetches or simulator cleanup.",
+      "sources": [
+        ".agents/skills/poteto-mode/playbooks/worktree-cleanup.md",
+        ".agents/skills/poteto-mode/scripts/worktree-audit.sh"
+      ]
+    },
+    {
+      "id": "watcher-install",
+      "layer": "structure",
+      "target": "optional",
+      "requirement": "The watcher bootstraps Bun and Commander on manifest or lock changes. Keep this install-on-run path outside local quality checks.",
+      "sources": [
+        ".agents/skills/poteto-mode/scripts/bootstrap.ts",
+        ".agents/skills/poteto-mode/scripts/bun.lock",
+        ".agents/skills/poteto-mode/scripts/package.json",
+        ".agents/skills/poteto-mode/scripts/watch-pr/watch-pr"
+      ]
+    },
+    {
+      "id": "watcher",
+      "layer": "runtime",
+      "target": "optional",
+      "requirement": "Model query failure, pending and merged separately, checking conflicts and review threads before CI. Treat a clean watcher as advice since approval and forge constraints remain separate.",
+      "sources": [
+        ".agents/skills/poteto-mode/scripts/watch-pr/cli.test.ts",
+        ".agents/skills/poteto-mode/scripts/watch-pr/cli.ts",
+        ".agents/skills/poteto-mode/scripts/watch-pr/fakes.test-helper.ts",
+        ".agents/skills/poteto-mode/scripts/watch-pr/github.test.ts",
+        ".agents/skills/poteto-mode/scripts/watch-pr/github.ts",
+        ".agents/skills/poteto-mode/scripts/watch-pr/policy.test.ts",
+        ".agents/skills/poteto-mode/scripts/watch-pr/policy.ts",
+        ".agents/skills/poteto-mode/scripts/watch-pr/render.ts",
+        ".agents/skills/poteto-mode/scripts/watch-pr/tsconfig.json"
+      ]
+    },
+    {
+      "id": "watcher-types",
+      "layer": "compiler",
+      "target": "optional",
+      "requirement": "Require a typed readiness witness and restrict terminal exit codes to matching verdicts. Include negative compile tests.",
+      "sources": [
+        ".agents/skills/poteto-mode/scripts/watch-pr/types.compile.ts",
+        ".agents/skills/poteto-mode/scripts/watch-pr/types.ts"
+      ]
+    },
+    {
+      "id": "history",
+      "layer": "judgment",
+      "target": "optional",
+      "requirement": "Use only permitted topical history and cross-check live records. Filter one-off lessons. Never edit upstream skills or retain private transcripts automatically.",
+      "sources": [
+        ".agents/skills/recall/SKILL.md",
+        ".agents/skills/reflect/SKILL.md"
+      ]
+    },
+    {
+      "id": "phrasing",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Verify terminology in primary sources and propose testable tasks without broadening the user's goal.",
+      "sources": [
+        ".agents/skills/reframe/SKILL.md",
+        ".agents/skills/sharpen/SKILL.md"
+      ]
+    },
+    {
+      "id": "model-choice",
+      "layer": "judgment",
+      "target": "excluded",
+      "requirement": "Keep role budgets and model migrations with the user. Detect availability before changes and preserve existing choices. Avoid global host edits.",
+      "sources": [
+        ".agents/skills/setup-pstack/SKILL.md"
+      ]
+    },
+    {
+      "id": "trail",
+      "layer": "structure",
+      "target": "optional",
+      "requirement": "Append truthful timestamped decision records, clean delimiters and formula prefixes, link evidence and correct mistakes by superseding rows. Disclose absent independent audit.",
+      "sources": [
+        ".agents/skills/show-me-your-work/SKILL.md",
+        ".agents/skills/show-me-your-work/references/decision-log-template.tsv",
+        ".agents/skills/show-me-your-work/scripts/log.sh"
+      ]
+    },
+    {
+      "id": "review",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Prioritize structural regressions, missing simplifications, special cases and atomicity over cosmetic issues. Treat crossing 1000 lines as a review cue with justified exceptions.",
+      "sources": [
+        ".agents/skills/thermo-nuclear-code-quality-review/SKILL.md"
+      ]
+    },
+    {
+      "id": "dormant",
+      "layer": "architecture",
+      "target": "excluded",
+      "requirement": "Separate user configuration from vendor files and credentials. Validate dependencies on a fresh checkout. Leave Benny inactive and outside skill discovery.",
+      "sources": [
+        ".agents/automations/benny/FOR_AGENTS.md",
+        ".agents/automations/benny/README.md",
+        ".agents/automations/benny/skills/setup-benny/SKILL.md",
+        ".agents/automations/benny/templates/configuration.example.yaml"
+      ]
+    },
+    {
+      "id": "notification",
+      "layer": "architecture",
+      "target": "excluded",
+      "requirement": "Restrict external writes to a credential-isolated coordinator. Freeze and recheck source coordinates and trust only one marker from the expected author. On uncertainty write nothing.",
+      "sources": [
+        ".agents/automations/benny/FOR_AGENTS.md",
+        ".agents/automations/benny/skills/reproduce-and-fix-issues/SKILL.md",
+        ".agents/automations/benny/skills/setup-benny/SKILL.md",
+        ".agents/automations/benny/skills/triage-issue-reports/SKILL.md",
+        ".agents/automations/benny/templates/reproduce-automation-prompt.md",
+        ".agents/automations/benny/templates/triage-automation-prompt.md"
+      ]
+    },
+    {
+      "id": "routing-map",
+      "layer": "judgment",
+      "target": "excluded",
+      "requirement": "Inspect attachments and trace probable ownership before classifying. Reroute only on evidence, avoid unsolicited pings and never guess a team.",
+      "sources": [
+        ".agents/automations/benny/skills/triage-issue-reports/SKILL.md",
+        ".agents/automations/benny/skills/triage-issue-reports/references/routing.example.md",
+        ".agents/automations/benny/templates/triage-automation-prompt.md"
+      ]
+    },
+    {
+      "id": "intake",
+      "layer": "architecture",
+      "target": "excluded",
+      "requirement": "Deduplicate by permalink and cause. Never create on a plausible match. Require a verified compensation path for failed ticket handoff.",
+      "sources": [
+        ".agents/automations/benny/skills/triage-issue-reports/SKILL.md",
+        ".agents/automations/benny/templates/configuration.example.yaml"
+      ]
+    },
+    {
+      "id": "control",
+      "layer": "runtime",
+      "target": "packages/verify/index.js",
+      "requirement": "Map visible states, fixture dependencies, stable selectors and reset paths. Arrange inputs without forcing the outcome. Mark environment substitutions explicitly.",
+      "sources": [
+        ".agents/automations/benny/skills/reproduce-and-fix-issues/SKILL.md",
+        ".agents/automations/benny/skills/reproduce-and-fix-issues/references/control-adapter.md",
+        ".agents/automations/benny/skills/reproduce-and-fix-issues/references/feature-map.example.md"
+      ]
+    },
+    {
+      "id": "reproducibility",
+      "layer": "runtime",
+      "target": "optional",
+      "requirement": "Verify existing fixes in isolation without competing edits. Reset and repeat the same discriminating symptom twice per revision with equivalent inputs and read-only state checks.",
+      "sources": [
+        ".agents/automations/benny/skills/reproduce-and-fix-issues/SKILL.md",
+        ".agents/automations/benny/skills/reproduce-and-fix-issues/references/verify-existing-fix.md",
+        ".agents/automations/benny/templates/reproduce-automation-prompt.md"
+      ]
+    },
+    {
+      "id": "limits",
+      "layer": "judgment",
+      "target": "excluded",
+      "requirement": "Require confirmed reproduction, unclaimed ownership, bounded effort, media review and neighboring smoke checks before any draft fix. No automated publication.",
+      "sources": [
+        ".agents/automations/benny/skills/reproduce-and-fix-issues/SKILL.md",
+        ".agents/automations/benny/skills/setup-benny/SKILL.md"
+      ]
+    },
+    {
+      "id": "portability",
+      "layer": "structure",
+      "target": "tooling/agents.js",
+      "requirement": "Translate names and capabilities per host and verify project-scoped discovery. A missing host feature or substituted model needs explicit disclosure.",
+      "sources": [
+        ".agents/README.md",
+        ".agents/docs/guide/01-setup.md",
+        ".agents/docs/harness/claude-code.md"
+      ]
+    },
+    {
+      "id": "prompting",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Begin with the reported symptom, constraints, known facts and proof request. Scope-switch explicitly. Separate what the code does from why.",
+      "sources": [
+        ".agents/docs/guide/02-poteto-mode.md",
+        ".agents/docs/guide/03-understand.md",
+        ".agents/docs/guide/10-recipes-and-pitfalls.md",
+        ".agents/docs/guide/README.md"
+      ]
+    },
+    {
+      "id": "caller",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Start a public contract from a consumer example. Compare costly alternatives on the relevant surface before planning.",
+      "sources": [
+        ".agents/docs/guide/04-design.md"
+      ]
+    },
+    {
+      "id": "cli",
+      "layer": "test",
+      "target": "tooling/smoke.js",
+      "requirement": "Exercise the packaged CLI against a seeded project and check the actual side effects of dry-run and rollback. Preserve established outputs.",
+      "sources": [
+        ".agents/docs/guide/05-build-and-clean.md",
+        ".agents/docs/guide/06-verify-and-ship.md"
+      ]
+    },
+    {
+      "id": "autonomy",
+      "layer": "runtime",
+      "target": "skill",
+      "requirement": "Verify the workflow manually before scheduling. Require each stage to preserve evidence and to be able to stop. A time window alone proves no outcome.",
+      "sources": [
+        ".agents/docs/guide/06-verify-and-ship.md",
+        ".agents/docs/guide/07-overnight.md"
+      ]
+    },
+    {
+      "id": "attribution",
+      "layer": "judgment",
+      "target": "skill",
+      "requirement": "Cite only principles used to change a concrete decision. Prefer structure for recurring mistakes and evaluate skill edits separately from feature work.",
+      "sources": [
+        ".agents/docs/guide/08-principles.md",
+        ".agents/docs/guide/09-make-it-yours.md"
+      ]
+    },
+    {
+      "id": "specification",
+      "layer": "formal",
+      "target": "optional",
+      "requirement": "Name every invariant and distinguish initial-only properties from all-state checks. Check deadlock separately, including excluded initial states and deliberately terminal behavior.",
+      "sources": [
+        ".agents/skills/statechart/SKILL.md",
+        ".agents/skills/statechart/scripts/backends/cfg.ts",
+        ".agents/skills/statechart/scripts/frontends/config.ts",
+        ".agents/skills/statechart/scripts/frontends/spec.ts",
+        ".agents/skills/statechart/scripts/frontends/verdict.ts",
+        ".agents/skills/statechart/scripts/test/corpus/Counter/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/CounterInitPastHolds/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/CounterStop/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/Shadow/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/UserNoDeadlock/report.md"
+      ]
+    },
+    {
+      "id": "incomplete",
+      "layer": "formal",
+      "target": "optional",
+      "requirement": "Failures during evaluation or capped reruns leave explicitly unchecked rules. A partial chart carries no assurance about missing paths.",
+      "sources": [
+        ".agents/skills/statechart/SKILL.md",
+        ".agents/skills/statechart/scripts/backends/report.ts",
+        ".agents/skills/statechart/scripts/frontends/messages.ts",
+        ".agents/skills/statechart/scripts/test/corpus/CounterGuard/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/TypeGuard/report.md"
+      ]
+    },
+    {
+      "id": "witness",
+      "layer": "formal",
+      "target": "optional",
+      "requirement": "Preserve shortest violation paths, including zero-step failures, multiple broken rules, tied paths and boundary-crossing transitions. Distinguish excluded actions from explored ones.",
+      "sources": [
+        ".agents/skills/statechart/SKILL.md",
+        ".agents/skills/statechart/scripts/frontends/dot.ts",
+        ".agents/skills/statechart/scripts/frontends/marks.ts",
+        ".agents/skills/statechart/scripts/frontends/trace.ts",
+        ".agents/skills/statechart/scripts/passes/annotate.ts",
+        ".agents/skills/statechart/scripts/passes/paths.ts",
+        ".agents/skills/statechart/scripts/passes/reach.ts",
+        ".agents/skills/statechart/scripts/test/corpus/CounterAction/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/CounterDeadlock/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/CounterFan/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/CounterInitPast/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/CounterJump/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/CounterOrder/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/CounterRules/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/CounterStart/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/CounterTie/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/CounterTieInGraph/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/FirstRule/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/SpacedNames/report.md"
+      ]
+    },
+    {
+      "id": "liveness",
+      "layer": "formal",
+      "target": "optional",
+      "requirement": "Preserve repeating and stuttering paths and attribute temporal failures to the right rule. A finite clean prefix alone cannot establish progress.",
+      "sources": [
+        ".agents/skills/statechart/SKILL.md",
+        ".agents/skills/statechart/scripts/passes/loop-check.ts",
+        ".agents/skills/statechart/scripts/test/corpus/CounterInstance/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/CounterLoop/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/HiddenClock/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/MediaPlayerProps/report.md"
+      ]
+    },
+    {
+      "id": "projection",
+      "layer": "formal",
+      "target": "optional",
+      "requirement": "Generate charts from checked facts. Retain reachability and violation marks, disclose hidden edges and representative states, preserve text when rendering fails.",
+      "sources": [
+        ".agents/skills/statechart/SKILL.md",
+        ".agents/skills/statechart/references/render.md",
+        ".agents/skills/statechart/scripts/backends/mermaid.ts",
+        ".agents/skills/statechart/scripts/frontends/view.ts",
+        ".agents/skills/statechart/scripts/passes/label.ts",
+        ".agents/skills/statechart/scripts/passes/lift.ts",
+        ".agents/skills/statechart/scripts/passes/region-check.ts",
+        ".agents/skills/statechart/scripts/passes/regions.ts",
+        ".agents/skills/statechart/scripts/pipeline.ts",
+        ".agents/skills/statechart/scripts/test/corpus/CounterView/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/DieHard/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/Login/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/PickWorker/report.md"
+      ]
+    },
+    {
+      "id": "interleaving",
+      "layer": "formal",
+      "target": "optional",
+      "requirement": "Check forbidden joint states and compare broken and corrected transitions. Simultaneous region updates differ from independently advancing actors.",
+      "sources": [
+        ".agents/skills/statechart/SKILL.md",
+        ".agents/skills/statechart/scripts/test/corpus/LoginGuarded/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/LoginParallel/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/MediaPlayer/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/MediaPlayerFixed/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/TwoPhase/report.md",
+        ".agents/skills/statechart/scripts/test/corpus/TwoPhaseFixed/report.md"
+      ]
+    },
+    {
+      "id": "trust",
+      "layer": "formal",
+      "target": "optional",
+      "requirement": "Propagate custom axioms, native assumptions, open goals and failures through transitive dependencies. Never let a display transformation hide an untrusted path.",
+      "sources": [
+        ".agents/skills/statechart/SKILL.md",
+        ".agents/skills/statechart/scripts/lean/Extract.lean",
+        ".agents/skills/statechart/scripts/lean/frontends/facts.ts",
+        ".agents/skills/statechart/scripts/lean/passes/check.ts",
+        ".agents/skills/statechart/scripts/lean/passes/trust.ts",
+        ".agents/skills/statechart/scripts/lean/passes/view-lemmas.ts",
+        ".agents/skills/statechart/scripts/lean/pipeline.ts",
+        ".agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.md",
+        ".agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.md",
+        ".agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/report.md",
+        ".agents/skills/statechart/scripts/test/lean-corpus/WithSorry/report.md"
+      ]
+    },
+    {
+      "id": "proof-shape",
+      "layer": "formal",
+      "target": "optional",
+      "requirement": "Keep complete proof facts separate from bounded diagrams. Branch folding, inline simplification, mutual recursion and term-only proofs must preserve trust and dependencies.",
+      "sources": [
+        ".agents/skills/statechart/SKILL.md",
+        ".agents/skills/statechart/scripts/lean/backends/lemma-chart.ts",
+        ".agents/skills/statechart/scripts/lean/backends/mermaid.ts",
+        ".agents/skills/statechart/scripts/lean/backends/proof-chart.ts",
+        ".agents/skills/statechart/scripts/lean/backends/report.ts",
+        ".agents/skills/statechart/scripts/lean/passes/attribute.ts",
+        ".agents/skills/statechart/scripts/lean/passes/blocks.ts",
+        ".agents/skills/statechart/scripts/lean/passes/budget.ts",
+        ".agents/skills/statechart/scripts/lean/passes/fold.ts",
+        ".agents/skills/statechart/scripts/lean/passes/inline.ts",
+        ".agents/skills/statechart/scripts/lean/passes/reduce.ts",
+        ".agents/skills/statechart/scripts/test/lean-corpus/BranchFold/report.md",
+        ".agents/skills/statechart/scripts/test/lean-corpus/Clean/report.md",
+        ".agents/skills/statechart/scripts/test/lean-corpus/EquationArms/report.md",
+        ".agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.md",
+        ".agents/skills/statechart/scripts/test/lean-corpus/Mutual/report.md",
+        ".agents/skills/statechart/scripts/test/lean-corpus/TermMode/report.md"
+      ]
+    },
+    {
+      "id": "solver-setup",
+      "layer": "structure",
+      "target": "optional",
+      "requirement": "Pin the appropriate toolchain and use disposable outputs. Separate interrupted runs, invalid configuration and proved violations. Keep automatic tool installs outside baseline checks.",
+      "sources": [
+        ".agents/skills/statechart/SKILL.md",
+        ".agents/skills/statechart/scripts/janitor.ts",
+        ".agents/skills/statechart/scripts/kill.ts",
+        ".agents/skills/statechart/scripts/lean/run.ts",
+        ".agents/skills/statechart/scripts/lean/toolchain.ts",
+        ".agents/skills/statechart/scripts/run.ts",
+        ".agents/skills/statechart/scripts/statechart",
+        ".agents/skills/statechart/scripts/statechart.ts",
+        ".agents/skills/statechart/scripts/worker.ts"
+      ]
+    },
+    {
+      "id": "pure-pipeline",
+      "layer": "architecture",
+      "target": "optional",
+      "requirement": "Enforce pure transformations with import graph probes. Separate compiler facts and graph computation from runtime I/O.",
+      "sources": [
+        ".agents/skills/statechart/scripts/ir.ts",
+        ".agents/skills/statechart/scripts/lean/ir.ts",
+        ".agents/skills/statechart/scripts/pipeline.ts",
+        ".agents/skills/statechart/scripts/lean/pipeline.ts",
+        ".agents/skills/statechart/scripts/test/pipeline.test.ts"
+      ]
+    },
+    {
+      "id": "oracle",
+      "layer": "test",
+      "target": "optional",
+      "requirement": "Separate fixture replay from differential checks with an independent oracle. Exercise configuration parsing, malformed values, status and output normalization.",
+      "sources": [
+        ".agents/skills/statechart/scripts/backends/plain-text.ts",
+        ".agents/skills/statechart/scripts/frontends/value.ts",
+        ".agents/skills/statechart/scripts/package.json",
+        ".agents/skills/statechart/scripts/test/ConfigOracle.java",
+        ".agents/skills/statechart/scripts/test/chart.test.ts",
+        ".agents/skills/statechart/scripts/test/cli.test.ts",
+        ".agents/skills/statechart/scripts/test/config-fuzz.test.ts",
+        ".agents/skills/statechart/scripts/test/corpus.test.ts",
+        ".agents/skills/statechart/scripts/test/differential.test.ts",
+        ".agents/skills/statechart/scripts/test/drawn.ts",
+        ".agents/skills/statechart/scripts/test/java.ts",
+        ".agents/skills/statechart/scripts/test/messages.test.ts",
+        ".agents/skills/statechart/scripts/test/plain-tlc.test.ts",
+        ".agents/skills/statechart/scripts/test/tlc-out.test.ts",
+        ".agents/skills/statechart/scripts/test/tlc.ts"
+      ]
+    },
+    {
+      "id": "proof-test",
+      "layer": "test",
+      "target": "optional",
+      "requirement": "Distinguish extraction from replay. Exercise graph contraction, branch attribution and hiding attempts that would drop a doubtful dependency.",
+      "sources": [
+        ".agents/skills/statechart/scripts/lean/frontends/view.ts",
+        ".agents/skills/statechart/scripts/lean/passes/contract.ts",
+        ".agents/skills/statechart/scripts/lean/passes/mark.ts",
+        ".agents/skills/statechart/scripts/test/lean-attribute.test.ts",
+        ".agents/skills/statechart/scripts/test/lean-cli.test.ts",
+        ".agents/skills/statechart/scripts/test/lean-deps.test.ts",
+        ".agents/skills/statechart/scripts/test/lean-live.test.ts",
+        ".agents/skills/statechart/scripts/test/lean-steps.test.ts",
+        ".agents/skills/statechart/scripts/test/lean-view.test.ts"
+      ]
+    },
+    {
+      "id": "presentation",
+      "layer": "test",
+      "target": "optional",
+      "requirement": "Check user labels, delimiters, escaping and colors through real renderers before claiming chart fidelity.",
+      "sources": [
+        ".agents/skills/statechart/scripts/test/charts/Braces.mmd",
+        ".agents/skills/statechart/scripts/test/charts/Escapes.mmd",
+        ".agents/skills/statechart/scripts/test/charts/Phases.mmd",
+        ".agents/skills/statechart/scripts/test/labels.ts",
+        ".agents/skills/statechart/scripts/test/lean-render.test.ts",
+        ".agents/skills/statechart/scripts/test/render.test.ts"
+      ]
+    },
+    {
+      "id": "script-compiler",
+      "layer": "compiler",
+      "target": "optional",
+      "requirement": "Validate standalone TypeScript in strict mode with erase-only syntax before direct Node execution.",
+      "sources": [
+        ".agents/skills/statechart/scripts/tsconfig.json"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { protectedPath, requireApproval } from "../review.js";
+import { validateAdapters } from "../exceptions.js";
+import { removedCases } from "../coverage.js";
 
 test("the base reviewer list, author's identity, latest verdict and head all matter", () => {
   for (const path of [
@@ -29,4 +31,64 @@ test("the base reviewer list, author's identity, latest verdict and head all mat
     })),
   ])
     assert.throws(() => requireApproval({ ...request, ...override }), /approve/);
+});
+
+test("reordering a persistence check before the action changes the contract", () => {
+  const map = (steps) => JSON.stringify({ steps });
+  const steps = [["click", "Save"], ["reload"], ["stored", "1"]];
+  assert.ok(removedCases("a/verification.json", map(steps), map(steps.toReversed())).length);
+  assert.deepEqual(
+    removedCases("a/verification.json", map(steps), map([...steps, ["expect", "yes"]])),
+    [],
+  );
+});
+
+test("exact exceptions require a review and an actual adapter call", () => {
+  const record = {
+    rule: "arrakit/no-direct-use-effect",
+    file: "platform/adapters/resize.ts",
+    apis: ["useEffect"],
+    reason: "resize",
+    owner: "team",
+    review: "PR-9",
+  };
+  const source = () => "import {useEffect as sync} from 'react';sync(fn,[])";
+  validateAdapters([record], source);
+  for (const override of [
+    { file: "platform/adapters/*.ts" },
+    { owner: " " },
+    { review: "" },
+    { expires: "2020-01-01" },
+    { expires: "2099-02-31" },
+    { apis: ["useLayoutEffect"] },
+    { apis: ["useEffect", "useEffect"] },
+  ])
+    assert.throws(() => validateAdapters([{ ...record, ...override }], source));
+  assert.throws(
+    () => validateAdapters([record], () => "import {useEffect} from 'react'"),
+    /Unused/,
+  );
+});
+
+test("a shadowing parameter cannot keep a stale approval alive", () => {
+  const record = {
+    rule: "arrakit/no-direct-use-effect",
+    file: "platform/adapters/resize.ts",
+    apis: ["useEffect"],
+    reason: "resize",
+    owner: "team",
+    review: "PR-9",
+  };
+  assert.throws(
+    () =>
+      validateAdapters(
+        [record],
+        () => "import * as R from 'react';function useOther(R){R.useEffect(fn,[])}",
+      ),
+    /Unused/,
+  );
+  validateAdapters(
+    [record],
+    () => "import * as R from 'react';function useReal(){R.useEffect(fn,[])}",
+  );
 });

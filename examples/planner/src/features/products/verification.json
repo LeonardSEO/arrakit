@@ -1,0 +1,8 @@
+{
+  "id": "products",
+  "path": "/products",
+  "title": "Products",
+  "data": ["Fresh browser profile"],
+  "exceptions": [],
+  "steps": [["expect", "Art direction"]]
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import ts from "typescript";
-import { existsSync, readFileSync, readdirSync, realpathSync, lstatSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { resolve, dirname, relative, sep } from "node:path";
 import { createHash } from "node:crypto";
 import { featureId } from "@arrakit/core";
@@ -10,6 +10,14 @@ const posix = (path) => path.split(sep).join("/");
 const code = /\.[cm]?[jt]sx?$/;
 const argumentsFor = {
   expect: ["string"],
+  hidden: ["string"],
+  enabled: ["string", "boolean"],
+  focused: ["string"],
+  valid: ["string", "boolean"],
+  value: ["string", "string"],
+  url: ["string"],
+  tab: ["string"],
+  profile: ["string"],
   respond: ["number"],
   press: ["string", "string"],
   click: ["string"],
@@ -23,12 +31,20 @@ const argumentsFor = {
   failWrite: [],
 };
 function validStep(step) {
-  if (!Array.isArray(step) || !Object.hasOwn(argumentsFor, step[0])) return false;
+  if (!Array.isArray(step) || typeof step[0] !== "string" || !Object.hasOwn(argumentsFor, step[0]))
+    return false;
+  if (["tab", "profile"].includes(step[0]) && !slug(step[1])) return false;
+  if (step[0] === "url" && !route.test(step[1])) return false;
+  if (step[0] === "count" && (!Number.isInteger(step[2]) || step[2] < 0)) return false;
   const args = argumentsFor[step[0]];
   return (
     step.length === args.length + 1 &&
     args.every(
-      (t, i) => typeof step[i + 1] === t && (t !== "string" || step[i + 1].trim().length > 0),
+      (t, i) =>
+        typeof step[i + 1] === t &&
+        (t !== "string" ||
+          (i === 1 && ["fill", "value"].includes(step[0])) ||
+          step[i + 1].trim().length > 0),
     )
   );
 }
@@ -44,18 +60,87 @@ function titleFor(file) {
   throw Error("Export a literal title with export default { title: 'Orders' } in " + file);
 }
 
+const route = /^\/(?:[\w-]+\/)*[\w-]*$/;
+const slug = (id) => typeof id === "string" && featureId.test(id);
+function responseOK(entry) {
+  return (
+    entry &&
+    typeof entry.path === "string" &&
+    /^\/api\/[a-zA-Z0-9_/-]+$/.test(entry.path) &&
+    Object.hasOwn(entry, "body") &&
+    (entry.method === undefined ||
+      ["GET", "POST", "PUT", "PATCH", "DELETE"].includes(entry.method)) &&
+    (entry.abort === undefined || typeof entry.abort === "boolean") &&
+    (entry.status === undefined ||
+      (!entry.abort &&
+        Number.isInteger(entry.status) &&
+        entry.status >= 200 &&
+        entry.status < 600 &&
+        (entry.status < 300 || entry.status >= 400)))
+  );
+}
+
+export function validateMap(map) {
+  const invalid = () =>
+    Error(
+      "Repair " + map?.id + "/verification.json with its route, data and observable expectations",
+    );
+  if (
+    !slug(map?.id) ||
+    typeof map.path !== "string" ||
+    !route.test(map.path) ||
+    typeof map.title !== "string" ||
+    !map.title.trim() ||
+    !Array.isArray(map.exceptions) ||
+    !Array.isArray(map.data) ||
+    (map.scenarios !== undefined && !Array.isArray(map.scenarios))
+  )
+    throw invalid();
+  const ids = new Set(["default"]);
+  for (const scenario of [map, ...(map.scenarios ?? [])]) {
+    if (scenario !== map) {
+      if (!slug(scenario?.id) || ids.has(scenario.id))
+        throw Error(map.id + " give each scenario a unique lowercase slug other than default");
+      ids.add(scenario.id);
+    }
+    const { steps, responses } = scenario;
+    if (
+      !Array.isArray(steps) ||
+      !steps.length ||
+      !steps.every(validStep) ||
+      !steps.some(([op]) => op === "expect" || (scenario !== map && observations.includes(op)))
+    )
+      throw invalid();
+    assertScenario(
+      {
+        id: scenario === map ? map.id : map.id + "/" + scenario.id,
+        title: map.title,
+        steps,
+        responses,
+      },
+      false,
+    );
+  }
+  return map;
+}
+const observations = [
+  "checked",
+  "count",
+  "stored",
+  "enabled",
+  "valid",
+  "value",
+  "focused",
+  "hidden",
+  "url",
+];
+
 export function assertScenario(map, interactive) {
   const responses = map.responses ?? [];
   const deliveries = map.steps.filter(([op]) => op === "respond").map(([, number]) => number);
   if (
     !Array.isArray(responses) ||
-    responses.some(
-      (entry) =>
-        !entry ||
-        typeof entry.path !== "string" ||
-        !/^\/api\/[a-zA-Z0-9_/-]+$/.test(entry.path) ||
-        !("body" in entry),
-    ) ||
+    !responses.every(responseOK) ||
     deliveries.length !== responses.length ||
     new Set(deliveries).size !== responses.length ||
     deliveries.some((n) => !Number.isInteger(n) || n < 1 || n > responses.length)
@@ -68,16 +153,24 @@ export function assertScenario(map, interactive) {
         " has interactive controls. Add a user action and an observable result in verification.json",
     );
   const lastChange = map.steps.findLastIndex(([op]) =>
-    ["click", "fill", "press", "reload", "corrupt", "clear", "failWrite", "respond"].includes(op),
+    [
+      "click",
+      "fill",
+      "press",
+      "reload",
+      "corrupt",
+      "clear",
+      "failWrite",
+      "respond",
+      "tab",
+      "profile",
+    ].includes(op),
   );
   if (
     lastChange >= 0 &&
     !map.steps
       .slice(lastChange + 1)
-      .some(
-        ([op, value]) =>
-          ["checked", "count", "stored"].includes(op) || (op === "expect" && value !== map.title),
-      )
+      .some(([op, value]) => observations.includes(op) || (op === "expect" && value !== map.title))
   )
     throw Error(
       map.id + " needs an observable result after the last action or reload, beyond its page title",
@@ -96,18 +189,8 @@ export function maps(src) {
           throw Error("Add " + id + "/" + name + " before verification");
       }
       const map = JSON.parse(read(resolve(dir, id, "verification.json")));
-      if (
-        map.id !== id ||
-        map.path !== "/" + id ||
-        typeof map.title !== "string" ||
-        !map.title.trim() ||
-        !Array.isArray(map.steps) ||
-        !map.steps.length ||
-        !map.steps.every(validStep) ||
-        !map.steps.some((s) => s[0] === "expect") ||
-        !Array.isArray(map.exceptions) ||
-        !Array.isArray(map.data)
-      )
+      validateMap(map);
+      if (map.id !== id || map.path !== "/" + id)
         throw Error(
           "Repair " + id + "/verification.json with its route, data and observable expectations",
         );
@@ -116,11 +199,13 @@ export function maps(src) {
       const key = map.title.trim().replace(/\s+/g, " ").toLowerCase();
       if (titles.has(key)) throw Error("Use unique navigation titles for " + id);
       titles.add(key);
-      assertScenario(map, false);
       return map;
     });
 }
-export function audit(root = process.cwd(), { source = "apps/web/src", features = true } = {}) {
+export function audit(
+  root = process.cwd(),
+  { source = "apps/web/src", features = true, indexedDBOwners = [] } = {},
+) {
   root = realpathSync(root);
   const src = resolve(root, source),
     config = resolve(src, "../tsconfig.json");
@@ -146,6 +231,29 @@ export function audit(root = process.cwd(), { source = "apps/web/src", features 
     ids.set(key, n);
     errors.push({ rule, detail, id: key + "-" + n });
   }
+  const owners = new Map(),
+    used = new Set();
+  for (const grant of indexedDBOwners) {
+    const expiry = Date.parse(grant?.expires + "T00:00:00Z");
+    if (
+      !slug(grant?.feature) ||
+      !slug(grant.database) ||
+      owners.has(grant.database) ||
+      (grant.rule !== undefined && grant.rule !== "single-writer") ||
+      ![grant.owner, grant.reason, grant.review].every(
+        (value) => typeof value === "string" && value.trim(),
+      ) ||
+      (grant.expires !== undefined &&
+        !(expiry > Date.now() && new Date(expiry).toISOString().slice(0, 10) === grant.expires))
+    ) {
+      issue(
+        "single-writer",
+        "Assign each IndexedDB database to one exact feature with an owner, reason and current review",
+      );
+      continue;
+    }
+    owners.set(grant.database, grant.feature);
+  }
   if (features)
     try {
       maps(src);
@@ -168,15 +276,42 @@ export function audit(root = process.cwd(), { source = "apps/web/src", features 
       edges = [];
     graph.set(file, edges);
     const tree = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true);
-    const own = posix(relative(src, file)).match(/^features\/([^/]+)\/owner\.ts$/)?.[1];
+    const location = posix(relative(src, file));
+    const publicIndex = /^features\/[^/]+\/index\.ts$/.test(location);
+    const namespaces = new Set();
+    if (publicIndex)
+      for (const statement of tree.statements) {
+        const imports = ts.isImportDeclaration(statement) && statement.importClause?.namedBindings;
+        if (imports && ts.isNamespaceImport(imports)) namespaces.add(imports.name.text);
+      }
+    const indexedNames = new Set();
+    function indexKeys(node) {
+      if (ts.isElementAccessExpression(node) && ts.isIdentifier(node.argumentExpression))
+        indexedNames.add(node.argumentExpression.text);
+      ts.forEachChild(node, indexKeys);
+    }
+    if (/indexedDB|localStorage|sessionStorage/.test(tree.text)) indexKeys(tree);
+    function storageAccess(node) {
+      if (!ts.isStringLiteralLike(node) && !ts.isIdentifier(node)) return false;
+      if (!["localStorage", "sessionStorage", "indexedDB"].includes(node.text)) return false;
+      if (ts.isIdentifier(node)) return true;
+      const parent = node.parent;
+      return (
+        ts.isElementAccessExpression(parent) ||
+        ts.isComputedPropertyName(parent) ||
+        ts.isBindingElement(parent) ||
+        (ts.isVariableDeclaration(parent) && indexedNames.has(parent.name.text))
+      );
+    }
+    const own = location.match(/^features\/([^/]+)\/owner\.ts$/)?.[1];
     function dependency(spec, node) {
       if (!spec || !ts.isStringLiteralLike(spec)) {
         issue("boundary", path + " use a static import path", node.getText());
         return;
       }
       const name = spec.text;
-      const resolved = ts.resolveModuleName(name, file, options, ts.sys).resolvedModule
-        ?.resolvedFileName;
+      const resolved = ts.resolveModuleName(name.split("?")[0], file, options, ts.sys)
+        .resolvedModule?.resolvedFileName;
       if (!resolved && name.startsWith(".") && !/\.(css|svg|json|png)$/.test(name))
         issue("boundary", path + " fix unresolved import " + name);
       const target = resolved && realpathSync(resolved);
@@ -199,6 +334,24 @@ export function audit(root = process.cwd(), { source = "apps/web/src", features 
     }
     function visit(node) {
       if (
+        publicIndex &&
+        ((ts.isExportDeclaration(node) &&
+          node.moduleSpecifier &&
+          (!node.exportClause || ts.isNamespaceExport(node.exportClause))) ||
+          (ts.isExportSpecifier(node) &&
+            !node.parent.parent.moduleSpecifier &&
+            namespaces.has((node.propertyName ?? node.name).text)) ||
+          (ts.isExportAssignment(node) && namespaces.has(node.expression.text)) ||
+          (ts.isVariableDeclaration(node) &&
+            node.parent.parent.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword) &&
+            namespaces.has(node.initializer?.text)))
+      )
+        issue(
+          "boundary",
+          path + " replace wildcard exports with named public commands and read models",
+          node.getText(),
+        );
+      if (
         ts.isImportDeclaration(node) &&
         path.endsWith("/entrypoint.ts") &&
         !node.importClause?.isTypeOnly
@@ -220,28 +373,36 @@ export function audit(root = process.cwd(), { source = "apps/web/src", features 
         file !== resolve(src, "app/main.tsx")
       )
         issue("boundary", path + " keep discovery in the app root");
-      if (
-        (ts.isIdentifier(node) || ts.isStringLiteral(node)) &&
-        ["localStorage", "sessionStorage", "indexedDB"].includes(node.text)
-      ) {
+      if (storageAccess(node)) {
         const storage =
           ts.isPropertyAccessExpression(node.parent) && node.parent.name === node
             ? node.parent
             : node;
         const member = storage.parent,
           call = member.parent;
-        if (
-          !own ||
-          node.text !== "localStorage" ||
-          !ts.isPropertyAccessExpression(member) ||
-          !["getItem", "setItem"].includes(member.name.text) ||
-          !ts.isCallExpression(call) ||
-          !ts.isStringLiteral(call.arguments[0] ?? call) ||
-          call.arguments[0].text !== own
-        )
+        const method =
+          ts.isPropertyAccessExpression(member) &&
+          member.expression === storage &&
+          ts.isCallExpression(call) &&
+          call.expression === member &&
+          member.name.text;
+        const key =
+          method &&
+          call.arguments[0] &&
+          ts.isStringLiteral(call.arguments[0]) &&
+          call.arguments[0].text;
+        if (own && node.text === "indexedDB" && method === "open" && owners.get(key) === own)
+          used.add(key);
+        else if (!(
+          own &&
+          node.text === "localStorage" &&
+          ["getItem", "setItem"].includes(method) &&
+          key === own
+        ))
           issue(
             "single-writer",
-            path + " use the owning feature command in owner.ts with its literal feature ID",
+            path +
+              " use the owning command in owner.ts with its literal feature ID or its approved IndexedDB database",
             node.parent.parent.getText(),
           );
       }
@@ -251,6 +412,28 @@ export function audit(root = process.cwd(), { source = "apps/web/src", features 
   }
   scan(src);
   scan(resolve(root, "packages/core"));
+  for (const [database, feature] of owners)
+    if (!used.has(database))
+      issue("single-writer", "Remove unused IndexedDB approval for " + feature + "/" + database);
+  const stack = new Set(),
+    complete = new Set();
+  function checkCycles(file) {
+    if (complete.has(file)) return;
+    if (stack.has(file)) {
+      const chain = [...stack];
+      issue(
+        "cycle",
+        [...chain.slice(chain.indexOf(file)), file].map(loc).join(" -> ") +
+          " extract the common contract",
+      );
+      return;
+    }
+    stack.add(file);
+    for (const { target } of graph.get(file)) if (target) checkCycles(target);
+    stack.delete(file);
+    complete.add(file);
+  }
+  for (const file of graph.keys()) checkCycles(file);
   const classify = (file) => {
     const path = posix(relative(src, file)),
       [layer, id, ...rest] = path.split("/");
@@ -273,10 +456,6 @@ export function audit(root = process.cwd(), { source = "apps/web/src", features 
           issue("domain", route.join(" -> ") + " extract a pure domain contract");
         if (!target) continue;
         const to = classify(target);
-        if (target === start) {
-          issue("cycle", route.join(" -> ") + " extract the common contract");
-          continue;
-        }
         const cross = to.layer === "features" && (from.layer !== "features" || from.id !== to.id);
         const allowed = cross && ["features", "app"].includes(from.layer) && to.part === "index.ts";
         if (

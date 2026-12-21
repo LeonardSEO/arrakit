@@ -1,5 +1,7 @@
 # 0002 · Verify control coverage
 
+This records the original implementation. [Updated controls](../audit/enforcement-coverage.md) now check the exported component and compiler diagnostics. [Independent evaluation](0003-trust.md) adds ordered contracts and review.
+
 ## Scope
 
 A platform directory alone cannot establish that an effect is justified. The product preset starts with an empty arrakit.adapters.json. Grant only the API needed in one literal TS or TSX adapter path. Require a reason, reject stale paths and check the effective configuration against a versioned catalog. Re-exporting the hook does not expose a reviewed adapter. A configuration diff needs independent review through CODEOWNERS and protected-branch settings. No host configuration follows automatically from this file.

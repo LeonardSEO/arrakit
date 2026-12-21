@@ -1,6 +1,7 @@
 {
   "mutate": [
-    "packages/core/index.js"
+    "packages/core/index.js",
+    "tooling/fixtures/invoices/owner.ts"
   ],
   "testRunner": "vitest",
   "reporters": [

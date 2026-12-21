@@ -19,7 +19,15 @@
     "bad": "Two folders with the same ID",
     "good": "orders/{entrypoint.ts,view.tsx,verification.json}",
     "test": "tooling/tests/architecture.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Discoverable routes",
+    "failureMode": "A route disappears or two navigation labels target different features.",
+    "rationale": "A stable folder, title and map give discovery one source of truth.",
+    "limitations": "The title must be a static literal.",
+    "implementation": "packages/architecture/index.js",
+    "symbol": "feature-contract",
+    "testAnchor": "incomplete contracts",
+    "confidence": "local-decision"
   },
   {
     "id": "architecture/boundary",
@@ -41,12 +49,20 @@
     "bad": "features/a → bridge → b/owner",
     "good": "features/a → b/index.ts",
     "test": "tooling/tests/architecture.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Private feature internals",
+    "failureMode": "A local bridge imports another feature’s writable state.",
+    "rationale": "A public command can preserve invariants even as internal storage changes.",
+    "limitations": "Computed runtime indirection and third-party package internals remain outside the graph.",
+    "implementation": "packages/architecture/index.js",
+    "symbol": "boundary",
+    "testAnchor": "public commands pass",
+    "confidence": "local-decision"
   },
   {
     "id": "architecture/single-writer",
     "category": "architecture",
-    "description": "One feature owns each local storage key.",
+    "description": "Confine localStorage to literal feature keys in owner.ts. Require an explicit owner grant for IndexedDB.",
     "severity": "error",
     "origin": "original",
     "source": {
@@ -62,8 +78,16 @@
     ],
     "bad": "view.tsx calls localStorage.setItem",
     "good": "orders/owner.ts writes the literal orders key",
-    "test": "tooling/tests/architecture.test.js",
-    "status": "implemented"
+    "test": "tooling/tests/enforce.test.js",
+    "status": "implemented",
+    "title": "One storage owner",
+    "failureMode": "An unrelated feature overwrites a value with a different schema.",
+    "rationale": "Binding direct storage access to an owner makes migrations and validation local.",
+    "limitations": "Literal key checks cannot guarantee cross-tab atomicity or server authorization.",
+    "implementation": "packages/architecture/index.js",
+    "symbol": "single-writer",
+    "testAnchor": "approved IndexedDB owner",
+    "confidence": "local-decision"
   },
   {
     "id": "architecture/cycle",
@@ -84,8 +108,16 @@
     ],
     "bad": "a → b → a",
     "good": "a → contract ← b",
-    "test": "tooling/tests/architecture.test.js",
-    "status": "implemented"
+    "test": "tooling/tests/enforce.test.js",
+    "status": "implemented",
+    "title": "Acyclic module graph",
+    "failureMode": "A cycle observes partially initialized modules or couples two domain types.",
+    "rationale": "Extracting the common contract lets each module evolve independently.",
+    "limitations": "The graph can only include dependencies that resolve statically.",
+    "implementation": "packages/architecture/index.js",
+    "symbol": "cycle",
+    "testAnchor": "cycles cannot hide",
+    "confidence": "local-decision"
   },
   {
     "id": "architecture/domain",
@@ -107,6 +139,104 @@
     "bad": "domain imports react",
     "good": "domain returns immutable data",
     "test": "tooling/tests/architecture.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Pure domain logic",
+    "failureMode": "A domain calculation depends on a component or browser adapter.",
+    "rationale": "Isolating calculations allows fast tests without a React host.",
+    "limitations": "An import check cannot prove the absence of side effects.",
+    "implementation": "packages/architecture/index.js",
+    "symbol": "domain",
+    "testAnchor": "domain dependencies",
+    "confidence": "local-decision"
+  },
+  {
+    "id": "architecture/unused-destination",
+    "category": "architecture",
+    "title": "A new project directory",
+    "description": "Stop project creation when the destination already exists.",
+    "failureMode": "A developer launches an unrelated project after scaffolding fails.",
+    "rationale": "Guarded commands prevent running a dev server in the old directory.",
+    "origin": "original",
+    "source": {
+      "url": "docs/migration.md"
+    },
+    "confidence": "local-decision",
+    "severity": "error",
+    "enforcement": "CLI",
+    "scope": [
+      "create-arrakit target"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Select an unused directory and chain commands after successful creation."
+    ],
+    "bad": "create-arrakit my-app followed by an unconditional cd",
+    "good": "npx create-arrakit my-app && cd my-app && pnpm dev",
+    "implementation": "packages/create-arrakit/index.js",
+    "symbol": "existsSync(path)",
+    "test": "tooling/tests/adopt.test.js",
+    "testAnchor": "creator rejects an existing project",
+    "status": "implemented",
+    "limitations": "Existing folders remain in place. The caller must handle the nonzero exit code."
+  },
+  {
+    "id": "architecture/adoption-delta",
+    "category": "architecture",
+    "title": "Incremental architecture checks",
+    "description": "Report both new and stale findings in detailed audit mode.",
+    "failureMode": "An old baseline conceals changes in a source tree.",
+    "rationale": "A finding identity lets the team introduce enforcement without rewriting legacy features.",
+    "origin": "original",
+    "source": {
+      "url": "docs/migration.md#baseline-one-source-tree"
+    },
+    "confidence": "local-decision",
+    "severity": "error",
+    "enforcement": "CLI",
+    "scope": [
+      ".arrakit.json"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Fix new violations and review each removal of a stale fingerprint."
+    ],
+    "bad": "Regenerate the baseline for each pull request",
+    "good": "Review new and stale findings with arrakit audit --json",
+    "implementation": "packages/cli/adoption.js",
+    "symbol": "auditReport",
+    "test": "tooling/tests/adopt.test.js",
+    "testAnchor": "separates stale debt",
+    "status": "implemented",
+    "limitations": "The legacy audit command reports only new findings. Fingerprints cannot prove semantic identity."
+  },
+  {
+    "id": "architecture/rollback",
+    "category": "architecture",
+    "title": "Reviewed adoption rollback",
+    "description": "Bind profile removal to a reviewed digest.",
+    "failureMode": "Rollback removes unrelated local edits.",
+    "rationale": "Rechecking the approved bytes detects a changed profile.",
+    "origin": "original",
+    "source": {
+      "url": "docs/migration.md#undo-the-profile-change"
+    },
+    "confidence": "local-decision",
+    "severity": "error",
+    "enforcement": "CLI",
+    "scope": [
+      ".arrakit.json"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Inspect the profile again after changes and preserve manually managed files."
+    ],
+    "bad": "Delete a profile after manual edits",
+    "good": "Request rollback and confirm its digest",
+    "implementation": "packages/cli/adoption.js",
+    "symbol": "rollback",
+    "test": "tooling/tests/adopt.test.js",
+    "testAnchor": "rollback binds",
+    "status": "implemented",
+    "limitations": "A matching digest alone cannot prove authorship or prevent concurrent filesystem changes."
   }
 ]

@@ -1,0 +1,24 @@
+{
+  "id": "settings",
+  "path": "/settings",
+  "title": "Settings",
+  "data": ["Fresh browser profile"],
+  "exceptions": [],
+  "steps": [
+    ["click", "10"],
+    ["expect", "Page size saved."]
+  ],
+  "scenarios": [
+    {
+      "id": "quota",
+      "steps": [
+        ["failWrite"],
+        ["click", "20"],
+        ["expect", "Could not save page size. Check your browser settings."],
+        ["click", "20"],
+        ["expect", "Page size saved."],
+        ["stored", "20"]
+      ]
+    }
+  ]
+}

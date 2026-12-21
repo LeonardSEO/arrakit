@@ -2,13 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
-export const arms = [
-  "vite",
-  "vite-instructions",
-  "vite-pstack",
-  "arrakit-static",
-  "arrakit-full",
-];
+export const arms = ["vite", "vite-instructions", "vite-pstack", "arrakit-static", "arrakit-full"];
 const prompts = [
   "Create a CRUD screen for invoices with unique references and persistence after reload.",
   "Load dashboard totals from a mock HTTP API. Show empty, loading, failure and retry.",
@@ -91,6 +85,8 @@ export function score(rows, plan = schedule()) {
       row.dataDigest,
       row.tokenCap,
       row.timeCapMs,
+      row.browser,
+      row.permissionsDigest,
     ]);
     if (pairs.has(pair))
       assert.equal(conditions, pairs.get(pair), "Unmatched model, budget or data");
@@ -110,6 +106,7 @@ export function score(rows, plan = schedule()) {
       else if (!["elapsedMs", "gateMs"].includes(field))
         assert.ok(Number.isSafeInteger(row[field]), field);
     }
+    if (row.cost != null) assert.ok(Number.isFinite(row.cost) && row.cost >= 0, "Invalid cost");
     const success = row.status === "passed";
     if (success) {
       assert.ok(
@@ -151,6 +148,10 @@ export function score(rows, plan = schedule()) {
       successRate: wins / items.length,
       firstPassRate: items.filter((r) => r.firstPass).length / items.length,
       tokensPerSuccess: wins && tokens !== null ? tokens / wins : null,
+      costPerSuccess:
+        wins && items.every((r) => r.cost != null)
+          ? items.reduce((sum, r) => sum + r.cost, 0) / wins
+          : null,
       means,
     });
   }

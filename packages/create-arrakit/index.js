@@ -7,7 +7,12 @@ import pkg from "./package.json" with { type: "json" };
 import { payload } from "./payload.js";
 
 export function create(path) {
-  if (!path || existsSync(path)) throw Error("Provide a new, unused project directory");
+  if (!path) throw Error("Provide a new, unused project directory");
+  if (existsSync(path))
+    throw Error(
+      JSON.stringify(path) +
+        " already exists. Its contents are unchanged. Choose an unused directory and only run cd and pnpm dev after successful creation.",
+    );
   const files = payload();
   const dest = resolve(path);
   mkdirSync(dest);
@@ -33,9 +38,7 @@ async function main(args) {
   await banner(process.stdout, process.env);
   if (help) {
     console.log("  A React starter for coding agents.\n");
-    console.log(prompt + "npx " + pkg.name + " my-app");
-    console.log(prompt + "cd my-app");
-    console.log(prompt + "pnpm dev\n");
+    console.log(prompt + "npx " + pkg.name + " my-app && cd my-app && pnpm dev\n");
     console.log("  --no-install   Skip dependency installation.\n");
     return;
   }

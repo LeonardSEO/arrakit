@@ -1,0 +1,1291 @@
+{
+  "unresolvedRelativeLinks": [],
+  "records": [
+    {
+      "id": "reproduce-and-fix-issues",
+      "path": ".agents/automations/benny/skills/reproduce-and-fix-issues/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "dormant",
+      "hidden": false,
+      "entryBytes": 14225,
+      "sourceBytes": 28540,
+      "reviewGroups": [],
+      "toolMentions": [
+        "Cursor",
+        "Slack"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "setup-benny",
+      "path": ".agents/automations/benny/skills/setup-benny/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "dormant",
+      "hidden": false,
+      "entryBytes": 13984,
+      "sourceBytes": 13984,
+      "reviewGroups": [],
+      "toolMentions": [
+        "Cursor",
+        "MCP",
+        "Slack"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "triage-issue-reports",
+      "path": ".agents/automations/benny/skills/triage-issue-reports/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "dormant",
+      "hidden": false,
+      "entryBytes": 10307,
+      "sourceBytes": 12200,
+      "reviewGroups": [],
+      "toolMentions": [
+        "GitHub",
+        "Linear",
+        "Slack"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "agent-browser",
+      "path": ".agents/skills/agent-browser/SKILL.md",
+      "license": ".agents/skills/agent-browser/LICENSE",
+      "spdx": "Apache-2.0",
+      "invocation": "host-default",
+      "hidden": true,
+      "entryBytes": 3306,
+      "sourceBytes": 3306,
+      "reviewGroups": [
+        "approval-scope"
+      ],
+      "toolMentions": [
+        "Cursor",
+        "Playwright",
+        "Slack",
+        "agent-browser",
+        "npm"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "apple-design",
+      "path": ".agents/skills/apple-design/SKILL.md",
+      "license": ".agents/skills/apple-design/LICENSE",
+      "spdx": "MIT",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 30915,
+      "sourceBytes": 135431,
+      "reviewGroups": [
+        "product-design"
+      ],
+      "toolMentions": [
+        "GitHub"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "architect",
+      "path": ".agents/skills/architect/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 722,
+      "sourceBytes": 722,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "arena",
+      "path": ".agents/skills/arena/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 4601,
+      "sourceBytes": 4601,
+      "reviewGroups": [
+        "delegation"
+      ],
+      "toolMentions": [
+        "Task",
+        "git"
+      ],
+      "modelExamples": [
+        "claude-fable-5-2-high",
+        "claude-opus-5-5-high-fast",
+        "gemini-4-neon-xhigh"
+      ]
+    },
+    {
+      "id": "automate-me",
+      "path": ".agents/skills/automate-me/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 7270,
+      "sourceBytes": 7270,
+      "reviewGroups": [
+        "approval-scope"
+      ],
+      "toolMentions": [
+        "AskQuestion",
+        "Cursor",
+        "MCP",
+        "git"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "benchmark-checklist",
+      "path": ".agents/skills/benchmark-checklist/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 4967,
+      "sourceBytes": 4967,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "blast-radius",
+      "path": ".agents/skills/blast-radius/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 3819,
+      "sourceBytes": 3819,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "brainstorming",
+      "path": ".agents/skills/brainstorming/SKILL.md",
+      "license": ".agents/skills/brainstorming/LICENSE",
+      "spdx": "MIT",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 17707,
+      "sourceBytes": 51188,
+      "reviewGroups": [
+        "approval-scope"
+      ],
+      "toolMentions": [
+        "Cursor",
+        "git"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "bro",
+      "path": ".agents/skills/bro/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 267,
+      "sourceBytes": 267,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "correct",
+      "path": ".agents/skills/correct/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 2478,
+      "sourceBytes": 2478,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "create-formal-verification-skill",
+      "path": ".agents/skills/create-formal-verification-skill/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 5626,
+      "sourceBytes": 5626,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "create-verification-skill",
+      "path": ".agents/skills/create-verification-skill/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 6533,
+      "sourceBytes": 15541,
+      "reviewGroups": [],
+      "toolMentions": [
+        "Playwright",
+        "git",
+        "tmux"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "design-taste-frontend",
+      "path": ".agents/skills/design-taste-frontend/SKILL.md",
+      "license": ".agents/skills/design-taste-frontend/LICENSE",
+      "spdx": "MIT",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 30970,
+      "sourceBytes": 3580262,
+      "reviewGroups": [
+        "product-design"
+      ],
+      "toolMentions": [
+        "Cursor",
+        "GitHub",
+        "Linear",
+        "Slack",
+        "ffmpeg",
+        "gh",
+        "git",
+        "lake",
+        "npm",
+        "npx",
+        "pnpm"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "figure-it-out",
+      "path": ".agents/skills/figure-it-out/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 4084,
+      "sourceBytes": 4084,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "find-skills",
+      "path": ".agents/skills/find-skills/SKILL.md",
+      "license": ".agents/skills/find-skills/LICENSE",
+      "spdx": "MIT",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 5472,
+      "sourceBytes": 5472,
+      "reviewGroups": [
+        "approval-scope"
+      ],
+      "toolMentions": [
+        "GitHub",
+        "git",
+        "npx"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "frontend-design",
+      "path": ".agents/skills/frontend-design/SKILL.md",
+      "license": ".agents/skills/frontend-design/LICENSE.txt",
+      "spdx": "Apache-2.0",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 9390,
+      "sourceBytes": 9390,
+      "reviewGroups": [
+        "product-design"
+      ],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "grill-with-docs",
+      "path": ".agents/skills/grill-with-docs/SKILL.md",
+      "license": ".agents/skills/grill-with-docs/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 292,
+      "sourceBytes": 11128,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "how",
+      "path": ".agents/skills/how/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 1207,
+      "sourceBytes": 1207,
+      "reviewGroups": [],
+      "toolMentions": [
+        "Task"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "humanize-writing",
+      "path": ".agents/skills/humanize-writing/SKILL.md",
+      "license": ".agents/skills/humanize-writing/LICENSE",
+      "spdx": "MIT",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 6811,
+      "sourceBytes": 28662,
+      "reviewGroups": [
+        "writing"
+      ],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "improve-codebase-architecture",
+      "path": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "license": ".agents/skills/improve-codebase-architecture/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 6034,
+      "sourceBytes": 35222,
+      "reviewGroups": [],
+      "toolMentions": [
+        "Lean",
+        "git",
+        "npm"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "in-your-own-words",
+      "path": ".agents/skills/in-your-own-words/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 315,
+      "sourceBytes": 315,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "interrogate",
+      "path": ".agents/skills/interrogate/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 2314,
+      "sourceBytes": 2314,
+      "reviewGroups": [
+        "delegation"
+      ],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "ketchup-video",
+      "path": ".agents/skills/ketchup-video/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 3887,
+      "sourceBytes": 3887,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "ketchup",
+      "path": ".agents/skills/ketchup/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 6426,
+      "sourceBytes": 6426,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "lean4",
+      "path": ".agents/skills/lean4/SKILL.md",
+      "license": ".agents/skills/lean4/LICENSE",
+      "spdx": "MIT",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 32353,
+      "sourceBytes": 805176,
+      "reviewGroups": [],
+      "toolMentions": [
+        "GitHub",
+        "Lean",
+        "Linear",
+        "MCP",
+        "Subagent",
+        "Task",
+        "gh",
+        "git",
+        "lake",
+        "python3"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "maintain-formal-verification-skill",
+      "path": ".agents/skills/maintain-formal-verification-skill/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 7012,
+      "sourceBytes": 7012,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "maintain-verification-skill",
+      "path": ".agents/skills/maintain-verification-skill/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 4922,
+      "sourceBytes": 4922,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "make-bot-ui",
+      "path": ".agents/skills/make-bot-ui/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 4649,
+      "sourceBytes": 4649,
+      "reviewGroups": [
+        "product-design"
+      ],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "no-comments",
+      "path": ".agents/skills/no-comments/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 2668,
+      "sourceBytes": 2668,
+      "reviewGroups": [
+        "writing"
+      ],
+      "toolMentions": [
+        "Task"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "no-prose",
+      "path": ".agents/skills/no-prose/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 4332,
+      "sourceBytes": 4332,
+      "reviewGroups": [
+        "writing"
+      ],
+      "toolMentions": [
+        "git"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "poteto-help",
+      "path": ".agents/skills/poteto-help/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 15960,
+      "sourceBytes": 22988,
+      "reviewGroups": [],
+      "toolMentions": [
+        "Cursor",
+        "Lean"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "poteto-mode",
+      "path": ".agents/skills/poteto-mode/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 11238,
+      "sourceBytes": 79460,
+      "reviewGroups": [
+        "delegation"
+      ],
+      "toolMentions": [
+        "AskQuestion",
+        "Cursor",
+        "GitHub",
+        "MCP",
+        "Task",
+        "gh",
+        "git",
+        "pnpm"
+      ],
+      "modelExamples": [
+        "claude-fable-5-2-high",
+        "claude-opus-5-5-high-fast",
+        "claude-opus-5-5-medium-fast",
+        "claude-opus-5-5-xhigh-fast",
+        "gemini-4-neon-xhigh"
+      ]
+    },
+    {
+      "id": "principle-attack-the-premise",
+      "path": ".agents/skills/principle-attack-the-premise/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 958,
+      "sourceBytes": 958,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-boundary-discipline",
+      "path": ".agents/skills/principle-boundary-discipline/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 911,
+      "sourceBytes": 911,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-build-the-lever",
+      "path": ".agents/skills/principle-build-the-lever/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 1127,
+      "sourceBytes": 1127,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-encode-lessons-in-structure",
+      "path": ".agents/skills/principle-encode-lessons-in-structure/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 558,
+      "sourceBytes": 558,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-exhaust-the-design-space",
+      "path": ".agents/skills/principle-exhaust-the-design-space/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 395,
+      "sourceBytes": 395,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-experience-first",
+      "path": ".agents/skills/principle-experience-first/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 1184,
+      "sourceBytes": 1184,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-explain-the-number",
+      "path": ".agents/skills/principle-explain-the-number/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 1200,
+      "sourceBytes": 1200,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-fix-root-causes",
+      "path": ".agents/skills/principle-fix-root-causes/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 1060,
+      "sourceBytes": 1060,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-foundational-thinking",
+      "path": ".agents/skills/principle-foundational-thinking/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 807,
+      "sourceBytes": 807,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-guard-the-context-window",
+      "path": ".agents/skills/principle-guard-the-context-window/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 519,
+      "sourceBytes": 519,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-laziness-protocol",
+      "path": ".agents/skills/principle-laziness-protocol/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 552,
+      "sourceBytes": 552,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-make-operations-idempotent",
+      "path": ".agents/skills/principle-make-operations-idempotent/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 1052,
+      "sourceBytes": 1052,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-migrate-callers-then-delete-legacy-apis",
+      "path": ".agents/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 637,
+      "sourceBytes": 637,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-minimize-reader-load",
+      "path": ".agents/skills/principle-minimize-reader-load/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 1004,
+      "sourceBytes": 1004,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-model-the-domain",
+      "path": ".agents/skills/principle-model-the-domain/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 1035,
+      "sourceBytes": 1035,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-never-block-on-the-human",
+      "path": ".agents/skills/principle-never-block-on-the-human/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 910,
+      "sourceBytes": 910,
+      "reviewGroups": [
+        "approval-scope"
+      ],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-outcome-oriented-execution",
+      "path": ".agents/skills/principle-outcome-oriented-execution/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 1078,
+      "sourceBytes": 1078,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-prove-it-works",
+      "path": ".agents/skills/principle-prove-it-works/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 768,
+      "sourceBytes": 768,
+      "reviewGroups": [
+        "test-policy"
+      ],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-redesign-from-first-principles",
+      "path": ".agents/skills/principle-redesign-from-first-principles/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 758,
+      "sourceBytes": 758,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-separate-before-serializing-shared-state",
+      "path": ".agents/skills/principle-separate-before-serializing-shared-state/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 947,
+      "sourceBytes": 947,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-sequence-verifiable-units",
+      "path": ".agents/skills/principle-sequence-verifiable-units/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 883,
+      "sourceBytes": 883,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-subtract-before-you-add",
+      "path": ".agents/skills/principle-subtract-before-you-add/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 909,
+      "sourceBytes": 909,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-test-behavior-not-implementation",
+      "path": ".agents/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 1408,
+      "sourceBytes": 1408,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "principle-type-system-discipline",
+      "path": ".agents/skills/principle-type-system-discipline/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 1036,
+      "sourceBytes": 1036,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "recall",
+      "path": ".agents/skills/recall/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 5176,
+      "sourceBytes": 5176,
+      "reviewGroups": [],
+      "toolMentions": [
+        "MCP",
+        "gh",
+        "git"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "reflect",
+      "path": ".agents/skills/reflect/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 1396,
+      "sourceBytes": 1396,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "reframe",
+      "path": ".agents/skills/reframe/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 1330,
+      "sourceBytes": 1330,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "setup-pstack",
+      "path": ".agents/skills/setup-pstack/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 8751,
+      "sourceBytes": 8751,
+      "reviewGroups": [
+        "approval-scope",
+        "delegation"
+      ],
+      "toolMentions": [
+        "AskQuestion",
+        "Cursor",
+        "Task"
+      ],
+      "modelExamples": [
+        "claude-fable-5-2-high",
+        "claude-opus-5-5-high-fast",
+        "claude-opus-5-5-low-fast",
+        "claude-opus-5-5-medium-fast",
+        "claude-opus-5-5-xhigh-fast",
+        "gemini-4-neon",
+        "gemini-4-neon-high",
+        "gemini-4-neon-medium",
+        "gemini-4-neon-xhigh"
+      ]
+    },
+    {
+      "id": "sharpen",
+      "path": ".agents/skills/sharpen/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 816,
+      "sourceBytes": 816,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "show-me-your-work",
+      "path": ".agents/skills/show-me-your-work/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 6522,
+      "sourceBytes": 7900,
+      "reviewGroups": [
+        "test-policy"
+      ],
+      "toolMentions": [
+        "GitHub",
+        "git"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "statechart",
+      "path": ".agents/skills/statechart/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 13297,
+      "sourceBytes": 48378,
+      "reviewGroups": [],
+      "toolMentions": [
+        "Lean",
+        "lake",
+        "npm"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "swarm",
+      "path": ".agents/skills/swarm/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 2718,
+      "sourceBytes": 2718,
+      "reviewGroups": [
+        "delegation"
+      ],
+      "toolMentions": [
+        "Task"
+      ],
+      "modelExamples": [
+        "claude-opus-5-5-high-fast"
+      ]
+    },
+    {
+      "id": "systematic-debugging",
+      "path": ".agents/skills/systematic-debugging/SKILL.md",
+      "license": ".agents/skills/systematic-debugging/LICENSE",
+      "spdx": "MIT",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 9536,
+      "sourceBytes": 24197,
+      "reviewGroups": [],
+      "toolMentions": [
+        "git",
+        "npm"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "tdd",
+      "path": ".agents/skills/tdd/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 3143,
+      "sourceBytes": 3143,
+      "reviewGroups": [
+        "test-policy"
+      ],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "teach",
+      "path": ".agents/skills/teach/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 5370,
+      "sourceBytes": 5370,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "technical-writing",
+      "path": ".agents/skills/technical-writing/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 4437,
+      "sourceBytes": 4437,
+      "reviewGroups": [
+        "writing"
+      ],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "test-driven-development",
+      "path": ".agents/skills/test-driven-development/SKILL.md",
+      "license": ".agents/skills/test-driven-development/LICENSE",
+      "spdx": "MIT",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 9578,
+      "sourceBytes": 17847,
+      "reviewGroups": [
+        "test-policy"
+      ],
+      "toolMentions": [
+        "npm"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "thermo-nuclear-code-quality-review",
+      "path": ".agents/skills/thermo-nuclear-code-quality-review/SKILL.md",
+      "license": ".agents/LICENSE-cursor-team-kit",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 12437,
+      "sourceBytes": 12437,
+      "reviewGroups": [
+        "approval-scope"
+      ],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "typescript-best-practices",
+      "path": ".agents/skills/typescript-best-practices/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 2765,
+      "sourceBytes": 12053,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "unslop-design",
+      "path": ".agents/skills/unslop-design/SKILL.md",
+      "license": ".agents/skills/unslop-design/LICENSE",
+      "spdx": "CC-BY-4.0",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 32360,
+      "sourceBytes": 115510,
+      "reviewGroups": [
+        "product-design"
+      ],
+      "toolMentions": [
+        "MCP",
+        "Playwright",
+        "ffmpeg",
+        "npm",
+        "npx"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "unslop-ui",
+      "path": ".agents/skills/unslop-ui/SKILL.md",
+      "license": ".agents/skills/unslop-ui/LICENSE",
+      "spdx": "MIT",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 19969,
+      "sourceBytes": 36203,
+      "reviewGroups": [
+        "product-design"
+      ],
+      "toolMentions": [
+        "Task"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "unslop",
+      "path": ".agents/skills/unslop/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 2380,
+      "sourceBytes": 2380,
+      "reviewGroups": [
+        "writing"
+      ],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "untangle-codebase",
+      "path": ".agents/skills/untangle-codebase/SKILL.md",
+      "license": ".agents/skills/untangle-codebase/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 8881,
+      "sourceBytes": 8881,
+      "reviewGroups": [
+        "delegation"
+      ],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "ux-clarity",
+      "path": ".agents/skills/ux-clarity/SKILL.md",
+      "license": ".agents/skills/ux-clarity/LICENSE",
+      "spdx": "MIT",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 10932,
+      "sourceBytes": 76283,
+      "reviewGroups": [
+        "product-design"
+      ],
+      "toolMentions": [
+        "MCP",
+        "Task",
+        "npx"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "vercel-react-best-practices",
+      "path": ".agents/skills/vercel-react-best-practices/SKILL.md",
+      "license": ".agents/skills/vercel-react-best-practices/LICENSE",
+      "spdx": "MIT",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 7254,
+      "sourceBytes": 229572,
+      "reviewGroups": [],
+      "toolMentions": [
+        "npx",
+        "pnpm"
+      ],
+      "modelExamples": []
+    },
+    {
+      "id": "verification-before-completion",
+      "path": ".agents/skills/verification-before-completion/SKILL.md",
+      "license": ".agents/skills/verification-before-completion/LICENSE",
+      "spdx": "MIT",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 3646,
+      "sourceBytes": 3646,
+      "reviewGroups": [
+        "test-policy"
+      ],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "why",
+      "path": ".agents/skills/why/SKILL.md",
+      "license": ".agents/LICENSE",
+      "spdx": "MIT",
+      "invocation": "manual-hint",
+      "hidden": false,
+      "entryBytes": 551,
+      "sourceBytes": 551,
+      "reviewGroups": [],
+      "toolMentions": [],
+      "modelExamples": []
+    },
+    {
+      "id": "writing-plans",
+      "path": ".agents/skills/writing-plans/SKILL.md",
+      "license": ".agents/skills/writing-plans/LICENSE",
+      "spdx": "MIT",
+      "invocation": "host-default",
+      "hidden": false,
+      "entryBytes": 10307,
+      "sourceBytes": 10307,
+      "reviewGroups": [
+        "approval-scope"
+      ],
+      "toolMentions": [
+        "Subagent",
+        "Task",
+        "git"
+      ],
+      "modelExamples": []
+    }
+  ]
+}

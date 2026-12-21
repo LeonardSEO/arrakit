@@ -38,6 +38,7 @@ jobs:
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: ARRAKIT_BROWSER_TESTS=1 node --test tooling/tests/engine.test.js tooling/tests/agents.test.js
       - run: pnpm verify:evidence
       - run: pnpm demo
       - run: pnpm smoke
@@ -58,4 +59,5 @@ jobs:
           path: |
             artifacts/verification/
             artifacts/compiler/
+            artifacts/agent-evidence/
           retention-days: 7

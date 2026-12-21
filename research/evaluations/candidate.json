@@ -1,0 +1,889 @@
+{
+  "commit": null,
+  "node": "v22.24.0",
+  "pnpm": "10.34.6",
+  "os": [
+    "darwin",
+    "27.3.0",
+    "arm64"
+  ],
+  "cpu": "Apple M4",
+  "logicalCpus": 10,
+  "startedAt": "2026-12-21T17:26:11.057Z",
+  "projects": [
+    {
+      "count": 10,
+      "lock": "1785a7575e8acd8115338633ceec7533f33b79e9b91997f70ae7d6fc3b6584dc",
+      "instructionBytes": 1016,
+      "skillEntryBytes": 492311,
+      "passes": [
+        {
+          "state": "cold",
+          "results": [
+            {
+              "gate": "install",
+              "ms": 1951,
+              "peakRssBytes": 339886080,
+              "code": 0
+            },
+            {
+              "gate": "generate",
+              "ms": 245,
+              "peakRssBytes": 105938944,
+              "code": 0
+            },
+            {
+              "gate": "integrity",
+              "ms": 1769,
+              "peakRssBytes": 199983104,
+              "code": 0
+            },
+            {
+              "gate": "typecheck",
+              "ms": 1117,
+              "peakRssBytes": 225607680,
+              "code": 0
+            },
+            {
+              "gate": "lint",
+              "ms": 2054,
+              "peakRssBytes": 360529920,
+              "code": 0
+            },
+            {
+              "gate": "architecture",
+              "ms": 562,
+              "peakRssBytes": 129368064,
+              "code": 0
+            },
+            {
+              "gate": "cruise",
+              "ms": 817,
+              "peakRssBytes": 165462016,
+              "code": 0
+            },
+            {
+              "gate": "test",
+              "ms": 13895,
+              "peakRssBytes": 458620928,
+              "code": 0
+            },
+            {
+              "gate": "deadcode",
+              "ms": 1279,
+              "peakRssBytes": 204357632,
+              "code": 0
+            },
+            {
+              "gate": "build",
+              "ms": 2122,
+              "peakRssBytes": 283017216,
+              "code": 0
+            },
+            {
+              "gate": "verifyOne",
+              "ms": 5203,
+              "peakRssBytes": 327729152,
+              "code": 0
+            },
+            {
+              "gate": "tsIncremental",
+              "ms": 875,
+              "peakRssBytes": 222969856,
+              "code": 0
+            },
+            {
+              "gate": "lintCached",
+              "ms": 1479,
+              "peakRssBytes": 357826560,
+              "code": 0
+            },
+            {
+              "gate": "lintOne",
+              "ms": 1058,
+              "peakRssBytes": 305577984,
+              "code": 0
+            },
+            {
+              "gate": "architectureConcurrent",
+              "ms": 524,
+              "peakRssBytes": 130187264,
+              "code": 0
+            },
+            {
+              "gate": "typecheckConcurrent",
+              "ms": 784,
+              "peakRssBytes": 222035968,
+              "code": 0
+            }
+          ],
+          "bundle": {
+            "files": 13,
+            "bytes": 301673,
+            "gzipBytes": 97503,
+            "sha256": "58618a7ab0a959be93bccb84f00630c0aa094b6f53935fa869a656fc0e94ff18"
+          },
+          "concurrentWallMs": 784
+        },
+        {
+          "state": "warm",
+          "results": [
+            {
+              "gate": "install",
+              "ms": 399,
+              "peakRssBytes": 178028544,
+              "code": 0
+            },
+            {
+              "gate": "integrity",
+              "ms": 1704,
+              "peakRssBytes": 199983104,
+              "code": 0
+            },
+            {
+              "gate": "typecheck",
+              "ms": 784,
+              "peakRssBytes": 223461376,
+              "code": 0
+            },
+            {
+              "gate": "lint",
+              "ms": 1370,
+              "peakRssBytes": 356302848,
+              "code": 0
+            },
+            {
+              "gate": "architecture",
+              "ms": 551,
+              "peakRssBytes": 129564672,
+              "code": 0
+            },
+            {
+              "gate": "cruise",
+              "ms": 779,
+              "peakRssBytes": 166412288,
+              "code": 0
+            },
+            {
+              "gate": "test",
+              "ms": 13564,
+              "peakRssBytes": 458833920,
+              "code": 0
+            },
+            {
+              "gate": "deadcode",
+              "ms": 1174,
+              "peakRssBytes": 170426368,
+              "code": 0
+            },
+            {
+              "gate": "build",
+              "ms": 2030,
+              "peakRssBytes": 283688960,
+              "code": 0
+            },
+            {
+              "gate": "verifyOne",
+              "ms": 5322,
+              "peakRssBytes": 339968000,
+              "code": 0
+            },
+            {
+              "gate": "tsIncremental",
+              "ms": 1025,
+              "peakRssBytes": 189251584,
+              "code": 0
+            },
+            {
+              "gate": "lintCached",
+              "ms": 3366,
+              "peakRssBytes": 339001344,
+              "code": 0
+            },
+            {
+              "gate": "lintOne",
+              "ms": 1601,
+              "peakRssBytes": 289079296,
+              "code": 0
+            },
+            {
+              "gate": "architectureConcurrent",
+              "ms": 784,
+              "peakRssBytes": 131334144,
+              "code": 0
+            },
+            {
+              "gate": "typecheckConcurrent",
+              "ms": 1405,
+              "peakRssBytes": 225132544,
+              "code": 0
+            }
+          ],
+          "bundle": {
+            "files": 13,
+            "bytes": 301673,
+            "gzipBytes": 97503,
+            "sha256": "58618a7ab0a959be93bccb84f00630c0aa094b6f53935fa869a656fc0e94ff18"
+          },
+          "concurrentWallMs": 1406
+        }
+      ]
+    },
+    {
+      "count": 50,
+      "lock": "1785a7575e8acd8115338633ceec7533f33b79e9b91997f70ae7d6fc3b6584dc",
+      "instructionBytes": 1016,
+      "skillEntryBytes": 492311,
+      "passes": [
+        {
+          "state": "cold",
+          "results": [
+            {
+              "gate": "install",
+              "ms": 2054,
+              "peakRssBytes": 342474752,
+              "code": 0
+            },
+            {
+              "gate": "generate",
+              "ms": 299,
+              "peakRssBytes": 110444544,
+              "code": 0
+            },
+            {
+              "gate": "integrity",
+              "ms": 2013,
+              "peakRssBytes": 199081984,
+              "code": 0
+            },
+            {
+              "gate": "typecheck",
+              "ms": 1111,
+              "peakRssBytes": 231161856,
+              "code": 0
+            },
+            {
+              "gate": "lint",
+              "ms": 2254,
+              "peakRssBytes": 410533888,
+              "code": 0
+            },
+            {
+              "gate": "architecture",
+              "ms": 566,
+              "peakRssBytes": 129581056,
+              "code": 0
+            },
+            {
+              "gate": "cruise",
+              "ms": 813,
+              "peakRssBytes": 169181184,
+              "code": 0
+            },
+            {
+              "gate": "test",
+              "ms": 14836,
+              "peakRssBytes": 454082560,
+              "code": 0
+            },
+            {
+              "gate": "deadcode",
+              "ms": 1309,
+              "peakRssBytes": 202571776,
+              "code": 0
+            },
+            {
+              "gate": "build",
+              "ms": 2458,
+              "peakRssBytes": 286883840,
+              "code": 0
+            },
+            {
+              "gate": "verifyOne",
+              "ms": 6354,
+              "peakRssBytes": 334561280,
+              "code": 0
+            },
+            {
+              "gate": "tsIncremental",
+              "ms": 1408,
+              "peakRssBytes": 228098048,
+              "code": 0
+            },
+            {
+              "gate": "lintCached",
+              "ms": 2542,
+              "peakRssBytes": 370507776,
+              "code": 0
+            },
+            {
+              "gate": "lintOne",
+              "ms": 1492,
+              "peakRssBytes": 316309504,
+              "code": 0
+            },
+            {
+              "gate": "architectureConcurrent",
+              "ms": 906,
+              "peakRssBytes": 130105344,
+              "code": 0
+            },
+            {
+              "gate": "typecheckConcurrent",
+              "ms": 1631,
+              "peakRssBytes": 208027648,
+              "code": 0
+            }
+          ],
+          "bundle": {
+            "files": 53,
+            "bytes": 315769,
+            "gzipBytes": 106473,
+            "sha256": "3eb1c05410d44fd25e6ffefa9edd4c0cd285e4500a769487e08331468dad684c"
+          },
+          "concurrentWallMs": 1631
+        },
+        {
+          "state": "warm",
+          "results": [
+            {
+              "gate": "install",
+              "ms": 654,
+              "peakRssBytes": 179290112,
+              "code": 0
+            },
+            {
+              "gate": "integrity",
+              "ms": 2410,
+              "peakRssBytes": 200523776,
+              "code": 0
+            },
+            {
+              "gate": "typecheck",
+              "ms": 1415,
+              "peakRssBytes": 231522304,
+              "code": 0
+            },
+            {
+              "gate": "lint",
+              "ms": 1947,
+              "peakRssBytes": 407535616,
+              "code": 0
+            },
+            {
+              "gate": "architecture",
+              "ms": 579,
+              "peakRssBytes": 129941504,
+              "code": 0
+            },
+            {
+              "gate": "cruise",
+              "ms": 854,
+              "peakRssBytes": 169017344,
+              "code": 0
+            },
+            {
+              "gate": "test",
+              "ms": 15100,
+              "peakRssBytes": 463798272,
+              "code": 0
+            },
+            {
+              "gate": "deadcode",
+              "ms": 1394,
+              "peakRssBytes": 167870464,
+              "code": 0
+            },
+            {
+              "gate": "build",
+              "ms": 2476,
+              "peakRssBytes": 296583168,
+              "code": 0
+            },
+            {
+              "gate": "verifyOne",
+              "ms": 5691,
+              "peakRssBytes": 355418112,
+              "code": 0
+            },
+            {
+              "gate": "tsIncremental",
+              "ms": 648,
+              "peakRssBytes": 191561728,
+              "code": 0
+            },
+            {
+              "gate": "lintCached",
+              "ms": 2015,
+              "peakRssBytes": 407437312,
+              "code": 0
+            },
+            {
+              "gate": "lintOne",
+              "ms": 1263,
+              "peakRssBytes": 306118656,
+              "code": 0
+            },
+            {
+              "gate": "architectureConcurrent",
+              "ms": 724,
+              "peakRssBytes": 129728512,
+              "code": 0
+            },
+            {
+              "gate": "typecheckConcurrent",
+              "ms": 1227,
+              "peakRssBytes": 228196352,
+              "code": 0
+            }
+          ],
+          "bundle": {
+            "files": 53,
+            "bytes": 315769,
+            "gzipBytes": 106473,
+            "sha256": "3eb1c05410d44fd25e6ffefa9edd4c0cd285e4500a769487e08331468dad684c"
+          },
+          "concurrentWallMs": 1227
+        }
+      ]
+    },
+    {
+      "count": 100,
+      "lock": "1785a7575e8acd8115338633ceec7533f33b79e9b91997f70ae7d6fc3b6584dc",
+      "instructionBytes": 1016,
+      "skillEntryBytes": 492311,
+      "passes": [
+        {
+          "state": "cold",
+          "results": [
+            {
+              "gate": "install",
+              "ms": 2156,
+              "peakRssBytes": 334741504,
+              "code": 0
+            },
+            {
+              "gate": "generate",
+              "ms": 353,
+              "peakRssBytes": 110706688,
+              "code": 0
+            },
+            {
+              "gate": "integrity",
+              "ms": 1824,
+              "peakRssBytes": 198639616,
+              "code": 0
+            },
+            {
+              "gate": "typecheck",
+              "ms": 1243,
+              "peakRssBytes": 233357312,
+              "code": 0
+            },
+            {
+              "gate": "lint",
+              "ms": 2752,
+              "peakRssBytes": 472121344,
+              "code": 0
+            },
+            {
+              "gate": "architecture",
+              "ms": 596,
+              "peakRssBytes": 129744896,
+              "code": 0
+            },
+            {
+              "gate": "cruise",
+              "ms": 982,
+              "peakRssBytes": 169000960,
+              "code": 0
+            },
+            {
+              "gate": "test",
+              "ms": 15189,
+              "peakRssBytes": 460046336,
+              "code": 0
+            },
+            {
+              "gate": "deadcode",
+              "ms": 1435,
+              "peakRssBytes": 206946304,
+              "code": 0
+            },
+            {
+              "gate": "build",
+              "ms": 2975,
+              "peakRssBytes": 309313536,
+              "code": 0
+            },
+            {
+              "gate": "verifyOne",
+              "ms": 6107,
+              "peakRssBytes": 372867072,
+              "code": 0
+            },
+            {
+              "gate": "tsIncremental",
+              "ms": 1019,
+              "peakRssBytes": 230227968,
+              "code": 0
+            },
+            {
+              "gate": "lintCached",
+              "ms": 2292,
+              "peakRssBytes": 481165312,
+              "code": 0
+            },
+            {
+              "gate": "lintOne",
+              "ms": 1317,
+              "peakRssBytes": 310935552,
+              "code": 0
+            },
+            {
+              "gate": "architectureConcurrent",
+              "ms": 690,
+              "peakRssBytes": 129335296,
+              "code": 0
+            },
+            {
+              "gate": "typecheckConcurrent",
+              "ms": 1223,
+              "peakRssBytes": 229064704,
+              "code": 0
+            }
+          ],
+          "bundle": {
+            "files": 103,
+            "bytes": 333359,
+            "gzipBytes": 117616,
+            "sha256": "31e5db8ce3ffe0d0caeaee0b79bd0252af57b725d13a42fba9c687134be146b9"
+          },
+          "concurrentWallMs": 1223
+        },
+        {
+          "state": "warm",
+          "results": [
+            {
+              "gate": "install",
+              "ms": 651,
+              "peakRssBytes": 178192384,
+              "code": 0
+            },
+            {
+              "gate": "integrity",
+              "ms": 2052,
+              "peakRssBytes": 201555968,
+              "code": 0
+            },
+            {
+              "gate": "typecheck",
+              "ms": 1085,
+              "peakRssBytes": 227688448,
+              "code": 0
+            },
+            {
+              "gate": "lint",
+              "ms": 2242,
+              "peakRssBytes": 490930176,
+              "code": 0
+            },
+            {
+              "gate": "architecture",
+              "ms": 585,
+              "peakRssBytes": 130236416,
+              "code": 0
+            },
+            {
+              "gate": "cruise",
+              "ms": 863,
+              "peakRssBytes": 168624128,
+              "code": 0
+            },
+            {
+              "gate": "test",
+              "ms": 14548,
+              "peakRssBytes": 457867264,
+              "code": 0
+            },
+            {
+              "gate": "deadcode",
+              "ms": 1217,
+              "peakRssBytes": 175374336,
+              "code": 0
+            },
+            {
+              "gate": "build",
+              "ms": 2295,
+              "peakRssBytes": 308723712,
+              "code": 0
+            },
+            {
+              "gate": "verifyOne",
+              "ms": 5818,
+              "peakRssBytes": 380731392,
+              "code": 0
+            },
+            {
+              "gate": "tsIncremental",
+              "ms": 511,
+              "peakRssBytes": 191676416,
+              "code": 0
+            },
+            {
+              "gate": "lintCached",
+              "ms": 1638,
+              "peakRssBytes": 480919552,
+              "code": 0
+            },
+            {
+              "gate": "lintOne",
+              "ms": 879,
+              "peakRssBytes": 307576832,
+              "code": 0
+            },
+            {
+              "gate": "architectureConcurrent",
+              "ms": 470,
+              "peakRssBytes": 129515520,
+              "code": 0
+            },
+            {
+              "gate": "typecheckConcurrent",
+              "ms": 791,
+              "peakRssBytes": 227622912,
+              "code": 0
+            }
+          ],
+          "bundle": {
+            "files": 103,
+            "bytes": 333359,
+            "gzipBytes": 117616,
+            "sha256": "31e5db8ce3ffe0d0caeaee0b79bd0252af57b725d13a42fba9c687134be146b9"
+          },
+          "concurrentWallMs": 791
+        }
+      ]
+    },
+    {
+      "count": 500,
+      "lock": "1785a7575e8acd8115338633ceec7533f33b79e9b91997f70ae7d6fc3b6584dc",
+      "instructionBytes": 1016,
+      "skillEntryBytes": 492311,
+      "passes": [
+        {
+          "state": "cold",
+          "results": [
+            {
+              "gate": "install",
+              "ms": 1538,
+              "peakRssBytes": 339640320,
+              "code": 0
+            },
+            {
+              "gate": "generate",
+              "ms": 422,
+              "peakRssBytes": 116654080,
+              "code": 0
+            },
+            {
+              "gate": "integrity",
+              "ms": 1477,
+              "peakRssBytes": 202604544,
+              "code": 0
+            },
+            {
+              "gate": "typecheck",
+              "ms": 1261,
+              "peakRssBytes": 246628352,
+              "code": 0
+            },
+            {
+              "gate": "lint",
+              "ms": 3300,
+              "peakRssBytes": 1089044480,
+              "code": 0
+            },
+            {
+              "gate": "architecture",
+              "ms": 516,
+              "peakRssBytes": 129679360,
+              "code": 0
+            },
+            {
+              "gate": "cruise",
+              "ms": 820,
+              "peakRssBytes": 170180608,
+              "code": 0
+            },
+            {
+              "gate": "test",
+              "ms": 11421,
+              "peakRssBytes": 501596160,
+              "code": 0
+            },
+            {
+              "gate": "deadcode",
+              "ms": 1145,
+              "peakRssBytes": 208650240,
+              "code": 0
+            },
+            {
+              "gate": "build",
+              "ms": 2864,
+              "peakRssBytes": 431603712,
+              "code": 0
+            },
+            {
+              "gate": "verifyOne",
+              "ms": 6011,
+              "peakRssBytes": 505348096,
+              "code": 0
+            },
+            {
+              "gate": "tsIncremental",
+              "ms": 1049,
+              "peakRssBytes": 241762304,
+              "code": 0
+            },
+            {
+              "gate": "lintCached",
+              "ms": 2899,
+              "peakRssBytes": 1088438272,
+              "code": 0
+            },
+            {
+              "gate": "lintOne",
+              "ms": 935,
+              "peakRssBytes": 315064320,
+              "code": 0
+            },
+            {
+              "gate": "architectureConcurrent",
+              "ms": 548,
+              "peakRssBytes": 129417216,
+              "code": 0
+            },
+            {
+              "gate": "typecheckConcurrent",
+              "ms": 1042,
+              "peakRssBytes": 237420544,
+              "code": 0
+            }
+          ],
+          "bundle": {
+            "files": 503,
+            "bytes": 475714,
+            "gzipBytes": 207687,
+            "sha256": "63dbe7cf4e219007b5a87683c339d6fc4612c0f6d1c9aa862279742e35226923"
+          },
+          "concurrentWallMs": 1042
+        },
+        {
+          "state": "warm",
+          "results": [
+            {
+              "gate": "install",
+              "ms": 358,
+              "peakRssBytes": 178126848,
+              "code": 0
+            },
+            {
+              "gate": "integrity",
+              "ms": 1579,
+              "peakRssBytes": 203145216,
+              "code": 0
+            },
+            {
+              "gate": "typecheck",
+              "ms": 1055,
+              "peakRssBytes": 237764608,
+              "code": 0
+            },
+            {
+              "gate": "lint",
+              "ms": 2807,
+              "peakRssBytes": 1081458688,
+              "code": 0
+            },
+            {
+              "gate": "architecture",
+              "ms": 520,
+              "peakRssBytes": 129548288,
+              "code": 0
+            },
+            {
+              "gate": "cruise",
+              "ms": 700,
+              "peakRssBytes": 170065920,
+              "code": 0
+            },
+            {
+              "gate": "test",
+              "ms": 10967,
+              "peakRssBytes": 456278016,
+              "code": 0
+            },
+            {
+              "gate": "deadcode",
+              "ms": 930,
+              "peakRssBytes": 187940864,
+              "code": 0
+            },
+            {
+              "gate": "build",
+              "ms": 2578,
+              "peakRssBytes": 424837120,
+              "code": 0
+            },
+            {
+              "gate": "verifyOne",
+              "ms": 6005,
+              "peakRssBytes": 501792768,
+              "code": 0
+            },
+            {
+              "gate": "tsIncremental",
+              "ms": 587,
+              "peakRssBytes": 199049216,
+              "code": 0
+            },
+            {
+              "gate": "lintCached",
+              "ms": 3010,
+              "peakRssBytes": 1078149120,
+              "code": 0
+            },
+            {
+              "gate": "lintOne",
+              "ms": 932,
+              "peakRssBytes": 315310080,
+              "code": 0
+            },
+            {
+              "gate": "architectureConcurrent",
+              "ms": 540,
+              "peakRssBytes": 129204224,
+              "code": 0
+            },
+            {
+              "gate": "typecheckConcurrent",
+              "ms": 1042,
+              "peakRssBytes": 240369664,
+              "code": 0
+            }
+          ],
+          "bundle": {
+            "files": 503,
+            "bytes": 475714,
+            "gzipBytes": 207687,
+            "sha256": "63dbe7cf4e219007b5a87683c339d6fc4612c0f6d1c9aa862279742e35226923"
+          },
+          "concurrentWallMs": 1042
+        }
+      ]
+    }
+  ],
+  "templateDigest": "fe9591428f622c479b92ed1873d256bfaea9c193a92c1b664cff18dcb329d682",
+  "endedAt": "2026-12-21T17:31:17.876Z"
+}

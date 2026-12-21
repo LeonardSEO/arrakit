@@ -50,6 +50,12 @@ try {
   }
   assert.deepEqual(readdirSync(join(project, "apps/web/src/features")), [".gitkeep"]);
   assert.ok(!existsSync(join(project, ".git")));
+  assert.ok(!existsSync(join(project, "examples/planner")));
+  assert.ok(!existsSync(join(project, "acceptance/planner")));
+  assert.deepEqual(
+    JSON.parse(readFileSync(join(project, ".github/control-reviewers.json"), "utf8")),
+    [],
+  );
   pnpm("install", "--offline", "--frozen-lockfile");
   pnpm("check");
   pnpm("build");

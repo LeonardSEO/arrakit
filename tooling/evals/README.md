@@ -27,3 +27,42 @@ The full configuration took 213.1 ms more at the median on this machine. Median 
 Use `pnpm benchmark:report results.json` with a JSON array, one record per scheduled ID. See [the field example](../tests/study.test.js) for the schema. Include the prompt hash, starting snapshot and test-data digests, exact model and host versions, caps and measurements. Ratios range from 0 to 1. Durations use milliseconds. Store an evidence digest for successful runs. Keep failed, abandoned and timed-out jobs. Unmeasured fields may be null on failure. Duplication, mutation score and false positives may be null on success too. Unknown token use makes cost per success unavailable. Keep evidence for independent review. Digest format validation cannot attest to the underlying observations.
 
 A complete report requires 300 unique scheduled IDs. Use `--partial` for progress checks and inspect missing IDs. Compare paired outcomes only after the same scenarios and conditions are represented in every arm.
+
+## Held-out browser study (development checkout)
+
+Run the following from the full source checkout with installed dependencies and Chromium. The trial driver and private probes stay outside generated starters. Neither of these commands invokes an agent.
+
+```sh
+node tooling/evals/trials/index.js smoke
+node tooling/evals/trials/index.js prepare artifacts/evals/frozen
+```
+
+`smoke` builds 50 positive fixtures (ten tasks on five starting environments) and ten deliberately broken variants on Vite. Each gets a new Chromium context. See [raw local calibration](../../research/evaluations/trials/calibration.json). Calibration checks the evaluator itself. It gives no estimate of agent productivity, relative effectiveness or defect rates. The small calibration components may violate arm-specific advice or lint rules.
+
+`prepare` pins a fresh manifest with 50 workspace digests, the 300 randomized jobs, Node and browser versions, lockfile and evaluator digest. Keep that checkout immutable. Starts are reconstructed by `start(arm, scenario)` in [starts.js](trials/starts.js). The same public TASK.md accompanies each matched prompt. Four maintenance tasks start with implementations to change. Every arm has the same dependency versions, strict TypeScript base, route paths and one feature folder per screen. Vanilla Vite has eager route lookup and recommended ESLint rules. Variants add instructions or the pinned pstack text and scripts. The Arrakit variants add lazy discovery, compiler and static controls. Full also gets verification, instructions and skills. Binary design assets and unrelated development tooling are excluded. This isolates differences in the active toolchain with a shared workspace layout. It does not measure scaffolding from scratch.
+
+### Running real jobs
+
+**All 300 model jobs remain unrun.** They require separately authorized, isolated Codex and Claude host adapters. No vendor login or token-handling code is bundled. A trusted operator provides the absolute executable and SHA-256 of each adapter, the pinned host and model builds, a permission policy, budgets and an explicit allowlist of scheduled IDs. Use one fixed currency for all costs. Keep credentials outside these files.
+
+```json
+{
+  "authorizeAgentExecution": false,
+  "jobs": ["codex/9/1/vite"],
+  "permissions": ["edit-feature", "check", "build", "offline-browser"],
+  "timeCapMs": 600000,
+  "tokenCap": 50000,
+  "codex": {"model":"<build>", "hostVersion":"<version>", "executable":"/absolute/bridge", "sha256":"<hex>"},
+  "claude": {"model":"<build>", "hostVersion":"<version>", "executable":"/absolute/bridge", "sha256":"<hex>"}
+}
+```
+
+Only after authorization, set the flag true and run `node tooling/evals/trials/index.js run artifacts/evals/frozen operator.json`. Include all jobs for a randomized full study. Reuse the directory to resume. Completed rows are retained and conditions are pinned across invocations. Use one coordinator per directory. A missing file after a crash requires checking the adapter's own billing and job logs before retrying.
+
+The trusted executable receives one JSON object on stdin. The fields are `job` (including prompt), `role`, `files` (relative path to UTF-8 content), `startDigest`, `model`, `hostVersion`, `permissions`, `browser`, `timeCapMs` and `tokenCap`. It must create a disposable workspace from only those files, install from a frozen offline store, and run the assigned agent in a separate sandbox with no access to the evaluator, host filesystem or credentials. Enforce budgets externally, including child processes. Never invoke an untrusted agent directly as the bridge. The local coordinator checks declared metadata, composition and usage, and applies an adapter timeout. It cannot attest to the bridge's isolation or accounting. Use an isolated, credential-free evaluator machine for untrusted submissions.
+
+Return exactly one JSON object on stdout. Echo `model`, `hostVersion`, `startDigest` and `browser`. Include `permissionsDigest` (SHA-256 of JSON.stringify(permissions)), `isolated: true`, `status` (completed, failed, abandoned or timeout), `interventions`, `attempts`, `tokens`, `cost` and `patch` (relative path to complete updated file text). Count attempts from the first proposed implementation through corrections. Task nine starts two adapters concurrently with disjoint roles, invoices and settings, half the token cap each and a shared elapsed-time budget. Overlapping file submissions count as conflicts. Other jobs use the solo role. Keep raw adapter records separately for independent reconciliation.
+
+The evaluator accepts only feature TypeScript, TSX and verification maps. It controls the shell and builds with trusted configuration, checks types and runs the same architecture graph across all arms without requiring Arrakit map metadata on Vite. Browser requests use local fixtures. Candidate-written tests cannot award a pass. The [ten probes](trials/probes.js) observe CRUD, HTTP retries, draft retention, simulated session expiry, event ordering and cleanup, concurrent duplicate writes, keyboard recovery, API migration, two independently discovered routes and corrupt settings. The refactor check combines file layout with observable behavior. It cannot establish internal design quality.
+
+Each job saves an evidence digest and the coordinator refreshes `rows.json` and `progress.json`. Compare with `pnpm benchmark:report artifacts/evals/frozen/rows.json --partial`. Correctness is binary for the selected probe. Regression count covers the original home screen. Duplication is the repeated fraction of five consecutive nonempty trimmed source lines in submitted files. First pass uses the adapter's attempt count. Missing usage makes cost per success unknown. Mutation scores and false-positive adjudication remain null pending independent analysis. No benchmark claim should treat absent data as a zero.

@@ -39,6 +39,14 @@ export function collect(skillsOnly) {
     const file = join(root, name),
       stat = lstatSync(file);
     if (!stat.isFile()) throw Error("Expected a regular file " + name);
-    return [name, readFileSync(file).toString("base64"), stat.mode & 0o111 ? 0o755 : 0o644];
+    const bytes =
+      name === ".github/control-reviewers.json"
+        ? Buffer.from("[]\n")
+        : name === ".github/CODEOWNERS"
+          ? Buffer.from(
+              "# Set local owners and .github/control-reviewers.json before opening PRs.\n",
+            )
+          : readFileSync(file);
+    return [name, bytes.toString("base64"), stat.mode & 0o111 ? 0o755 : 0o644];
   });
 }

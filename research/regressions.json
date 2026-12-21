@@ -1,0 +1,152 @@
+[
+  {
+    "id": "heading-only",
+    "control": "verification/interactive-result",
+    "decision": "structural-validation",
+    "cause": "A heading assertion survives a broken submit handler.",
+    "reviewAfter": "2027-03-21",
+    "bad": [
+      [
+        "click",
+        "Save"
+      ],
+      [
+        "expect",
+        "Orders"
+      ]
+    ],
+    "good": [
+      [
+        "click",
+        "Save"
+      ],
+      [
+        "reload"
+      ],
+      [
+        "stored",
+        "ORD-1"
+      ]
+    ]
+  },
+  {
+    "id": "missing-response",
+    "control": "verification/response-order",
+    "decision": "runtime-verification",
+    "cause": "The scenario can finish before the stale result arrives.",
+    "reviewAfter": "2027-03-21",
+    "bad": [
+      [
+        "click",
+        "Refresh"
+      ],
+      [
+        "respond",
+        2
+      ],
+      [
+        "expect",
+        "Done"
+      ]
+    ],
+    "good": [
+      [
+        "click",
+        "Refresh"
+      ],
+      [
+        "respond",
+        2
+      ],
+      [
+        "respond",
+        1
+      ],
+      [
+        "expect",
+        "Done"
+      ]
+    ]
+  },
+  {
+    "id": "aliased-skip",
+    "control": "testing/coverage",
+    "decision": "structural-validation",
+    "cause": "A test keeps its title but its imported alias disables execution.",
+    "reviewAfter": "2027-03-21",
+    "bad": "import {it as example} from 'vitest'; example.skip('orders',fn)",
+    "good": "import {it as example} from 'vitest'; example('orders',fn)"
+  },
+  {
+    "id": "orphan-file",
+    "control": "testing/dead-code",
+    "decision": "regression-test",
+    "cause": "A side effect module becomes unreachable after a refactor.",
+    "reviewAfter": "2027-03-21",
+    "bad": "export {};",
+    "good": "import './subscribe.js';"
+  },
+  {
+    "id": "self-approval",
+    "control": "testing/control-review",
+    "decision": "structural-validation",
+    "cause": "A listed author approves their own acceptance changes.",
+    "reviewAfter": "2027-03-21",
+    "bad": "developer",
+    "good": "reviewer"
+  },
+  {
+    "id": "unused-grant",
+    "control": "testing/adapter-approval",
+    "decision": "structural-validation",
+    "cause": "An import alone keeps a stale approval active.",
+    "reviewAfter": "2027-03-21",
+    "bad": "import {useEffect} from 'react'",
+    "good": "import {useEffect} from 'react'; useEffect(subscribe, [])"
+  },
+  {
+    "id": "check-before-write",
+    "control": "testing/map-order",
+    "decision": "structural-validation",
+    "cause": "A verifier checks the old value before submitting the form.",
+    "reviewAfter": "2027-03-21",
+    "bad": [
+      [
+        "stored",
+        "1"
+      ],
+      [
+        "click",
+        "Save"
+      ]
+    ],
+    "good": [
+      [
+        "click",
+        "Save"
+      ],
+      [
+        "stored",
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": "window-alias",
+    "control": "react/no-ui-io",
+    "decision": "lint",
+    "cause": "A local alias bypasses a global-only network check.",
+    "reviewAfter": "2027-03-21",
+    "bad": "const w=window; w.fetch('/')",
+    "good": "function call(window){const w=window; w.fetch('/')}"
+  },
+  {
+    "id": "hook-key",
+    "control": "react/no-direct-use-effect",
+    "decision": "lint",
+    "cause": "A constant property name hides an effect call.",
+    "reviewAfter": "2027-03-21",
+    "bad": "import * as R from 'react'; const k='useEffect'; R[k](fn)",
+    "good": "const local={useEffect(){}};const k='useEffect';local[k]()"
+  }
+]

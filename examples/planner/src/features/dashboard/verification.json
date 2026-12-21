@@ -1,0 +1,8 @@
+{
+  "id": "dashboard",
+  "path": "/dashboard",
+  "title": "Dashboard",
+  "data": ["Fresh browser profile"],
+  "exceptions": [],
+  "steps": [["expect", "Invoice value"]]
+}

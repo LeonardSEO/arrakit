@@ -66,3 +66,7 @@ De [22 playbooks](https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e72
 | [Portable Skills](https://github.com/pasevin/pstack-portable-skills/tree/74a304705e9cbf7921ce897af3e1d1ebf0e46aa7) | Reject als volledige bron. 55 skills en ontbrekende playbooks. |
 | [T3 Pstack](https://github.com/chhoumann/t3-pstack/tree/5055ebb2ee86696634477f81e5d1204ed6996f4d) en [Pstack T3](https://github.com/mariusflorescu/pstack-t3/tree/cdb933132dad52ff1fc94e3d58648aa1435ce8cd) | Optional hostdetectie en tests op gegenereerde uitvoer. |
 | [Open Pstack](https://github.com/ericlitman/open-pstack/tree/30383d5d8f5ed519fb80950d89485aaf4e782900) | Adapt één getypeerd register voor providers. Houd extra providers buiten de kern. |
+
+## Aanvullende beoordeling
+
+De [besluiten per bron](review.json) vullen [de 24 principes](principles.json) aan. Het oorspronkelijke veld `reviewed` in [de regelindex](instructions.jsonl) verwijst alleen naar de eerste beoordeling. Draai `node tooling/pstack-review.js --ledger` voor de gecombineerde dekking per document. De 3.307 vindplaatsen omvatten 138 regels uit de extra reviewskill van Cursor Team Kit. Van de 3.169 pstack-regels komen er 451 uit verwachte testuitvoer. De controle gebruikt [dezelfde officiële revisie](https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack) en weigert een gewijzigde bronboom totdat de besluiten opnieuw zijn beoordeeld.

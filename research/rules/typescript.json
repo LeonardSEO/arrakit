@@ -19,7 +19,18 @@
     "bad": "function id(x) { return x }",
     "good": "function id(x: string) { return x }",
     "test": "tooling/tests/policy.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Strict checking",
+    "failureMode": "An implicit any lets an invalid input pass through the type checker.",
+    "rationale": "Strict mode requires callers and functions to agree on input and nullability.",
+    "limitations": "External data still needs runtime validation.",
+    "implementation": "packages/typescript-config/base.json",
+    "symbol": "strict",
+    "testAnchor": "7006",
+    "confidence": "local-decision",
+    "controls": {
+      "tsc/strict": true
+    }
   },
   {
     "id": "typescript/optional",
@@ -41,7 +52,18 @@
     "bad": "{name: undefined} for name?: string",
     "good": "{}",
     "test": "tooling/tests/policy.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Absent optional properties",
+    "failureMode": "A patch sends an explicit undefined where omission means leave unchanged.",
+    "rationale": "Separate omission from clearing in the public contract.",
+    "limitations": "Types explicitly including undefined still allow the value.",
+    "implementation": "packages/typescript-config/base.json",
+    "symbol": "exactOptionalPropertyTypes",
+    "testAnchor": "2375",
+    "confidence": "local-decision",
+    "controls": {
+      "tsc/exactOptionalPropertyTypes": true
+    }
   },
   {
     "id": "typescript/indexed",
@@ -63,7 +85,18 @@
     "bad": "items[0].id",
     "good": "items[0]?.id",
     "test": "tooling/tests/policy.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Checked index access",
+    "failureMode": "An empty list causes a property read on undefined.",
+    "rationale": "Check for a missing element before using it.",
+    "limitations": "Tuples with known indices have different guarantees.",
+    "implementation": "packages/typescript-config/base.json",
+    "symbol": "noUncheckedIndexedAccess",
+    "testAnchor": "2532",
+    "confidence": "local-decision",
+    "controls": {
+      "tsc/noUncheckedIndexedAccess": true
+    }
   },
   {
     "id": "typescript/assertions",
@@ -85,7 +118,29 @@
     "bad": "value as User",
     "good": "if (isUser(value)) return value",
     "test": "tooling/tests/policy.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Narrow before use",
+    "failureMode": "A cast treats malformed input as a valid domain object.",
+    "rationale": "A guard must check the actual value at the boundary.",
+    "limitations": "A user-defined type guard can still be incorrect.",
+    "implementation": "packages/eslint-config/index.js",
+    "symbol": "consistent-type-assertions",
+    "testAnchor": "consistent-type-assertions",
+    "confidence": "local-decision",
+    "profiles": [
+      "product",
+      "view",
+      "adapter",
+      "sharedUI"
+    ],
+    "controls": {
+      "eslint/@typescript-eslint/no-non-null-assertion": [],
+      "eslint/@typescript-eslint/consistent-type-assertions": [
+        {
+          "assertionStyle": "never"
+        }
+      ]
+    }
   },
   {
     "id": "typescript/any",
@@ -107,7 +162,29 @@
     "bad": "data: any",
     "good": "data: unknown",
     "test": "tooling/tests/policy.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Typed external values",
+    "failureMode": "Untyped data passes through a call chain without validation.",
+    "rationale": "Unknown values force a deliberate narrowing step.",
+    "limitations": "Type-aware linting requires a configured TypeScript project.",
+    "implementation": "packages/eslint-config/index.js",
+    "symbol": "recommendedTypeChecked",
+    "testAnchor": "no-explicit-any",
+    "confidence": "local-decision",
+    "profiles": [
+      "product",
+      "view",
+      "adapter",
+      "sharedUI"
+    ],
+    "controls": {
+      "eslint/@typescript-eslint/no-explicit-any": [],
+      "eslint/@typescript-eslint/no-unsafe-assignment": [],
+      "eslint/@typescript-eslint/no-unsafe-argument": [],
+      "eslint/@typescript-eslint/no-unsafe-call": [],
+      "eslint/@typescript-eslint/no-unsafe-member-access": [],
+      "eslint/@typescript-eslint/no-unsafe-return": []
+    }
   },
   {
     "id": "typescript/promises",
@@ -129,7 +206,29 @@
     "bad": "save()",
     "good": "await save()",
     "test": "tooling/tests/policy.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Owned async failures",
+    "failureMode": "A rejected save leaves the UI showing success.",
+    "rationale": "Waiting for a result lets the caller choose recovery.",
+    "limitations": "Awaiting a promise does not prove that the caller reports failure.",
+    "implementation": "packages/eslint-config/index.js",
+    "symbol": "no-floating-promises",
+    "testAnchor": "no-floating-promises",
+    "confidence": "local-decision",
+    "profiles": [
+      "product",
+      "view",
+      "adapter",
+      "sharedUI"
+    ],
+    "controls": {
+      "eslint/@typescript-eslint/no-floating-promises": [
+        {
+          "ignoreVoid": false
+        }
+      ],
+      "eslint/@typescript-eslint/no-misused-promises": []
+    }
   },
   {
     "id": "typescript/exhaustive",
@@ -151,7 +250,24 @@
     "bad": "switch without failed",
     "good": "switch handles saved and failed",
     "test": "tooling/tests/policy.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Exhaustive union switches",
+    "failureMode": "A new failure variant falls through an old switch.",
+    "rationale": "An exhaustive check locates consumers when a variant is added.",
+    "limitations": "Open string types do not define a finite set of cases.",
+    "implementation": "packages/eslint-config/index.js",
+    "symbol": "switch-exhaustiveness-check",
+    "testAnchor": "switch-exhaustiveness-check",
+    "confidence": "local-decision",
+    "profiles": [
+      "product",
+      "view",
+      "adapter",
+      "sharedUI"
+    ],
+    "controls": {
+      "eslint/@typescript-eslint/switch-exhaustiveness-check": []
+    }
   },
   {
     "id": "typescript/empty-catch",
@@ -173,6 +289,27 @@
     "bad": "catch {}",
     "good": "catch { return {kind:\"failed\"} }",
     "test": "tooling/tests/policy.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Observable failures",
+    "failureMode": "An empty handler hides a failed write.",
+    "rationale": "Return a failure or propagate the cause so callers can recover.",
+    "limitations": "Nonempty handlers may still discard a failure.",
+    "implementation": "packages/eslint-config/index.js",
+    "symbol": "no-empty",
+    "testAnchor": "no-empty",
+    "confidence": "local-decision",
+    "profiles": [
+      "product",
+      "view",
+      "adapter",
+      "sharedUI"
+    ],
+    "controls": {
+      "eslint/no-empty": [
+        {
+          "allowEmptyCatch": false
+        }
+      ]
+    }
   }
 ]

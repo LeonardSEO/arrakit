@@ -1,0 +1,1 @@
+export { pageSize } from "./owner";

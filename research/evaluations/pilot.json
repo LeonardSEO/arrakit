@@ -1,0 +1,27 @@
+{
+  "scope": "Local generator, graph and same-tab command replay only",
+  "node": "v22.24.0",
+  "trials": [
+    {
+      "repeat": 1,
+      "passed": true,
+      "oneMs": 217.506583,
+      "parallelMs": 215.17766700000004,
+      "gateMs": 7.28916700000002
+    },
+    {
+      "repeat": 2,
+      "passed": true,
+      "oneMs": 217.92729099999997,
+      "parallelMs": 216.77375000000006,
+      "gateMs": 2.1582919999996193
+    },
+    {
+      "repeat": 3,
+      "passed": true,
+      "oneMs": 206.90545900000006,
+      "parallelMs": 216.31912499999999,
+      "gateMs": 2.027291999999761
+    }
+  ]
+}

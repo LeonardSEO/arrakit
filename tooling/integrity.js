@@ -1,9 +1,11 @@
+import { validateAdapters } from "./exceptions.js";
 import { inventory } from "./skills.js";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { cases, reviewDiff } from "./coverage.js";
 import { join } from "node:path";
 import assert from "node:assert/strict";
 const read = (file) => readFileSync(file, "utf8");
+validateAdapters(JSON.parse(read("arrakit.adapters.json")));
 const expected = JSON.parse(read("skills-lock.json"));
 const current = inventory();
 assert.equal(current.skills.length, 83);

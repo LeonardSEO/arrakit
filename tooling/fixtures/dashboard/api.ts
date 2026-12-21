@@ -1,8 +1,10 @@
 type Result = { kind: "loaded"; total: number } | { kind: "empty" } | { kind: "failed" };
 
-export async function totals(): Promise<Result> {
+export async function totals(signal: AbortSignal): Promise<Result> {
   try {
-    const response = await fetch("/api/totals");
+    const response = await fetch("/api/totals", {
+      signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
+    });
     if (!response.ok) return { kind: "failed" };
     const json: unknown = await response.json();
     if (

@@ -1,0 +1,1907 @@
+{
+  "kind": "Local calibration only. No agent runs.",
+  "node": "v22.24.0",
+  "browser": "161.0.8219.4",
+  "evaluator": "a26113a3487b76230ca6bb3a54e09e3cb00bb9dd64517bde530b11c15159c1e9",
+  "starts": {
+    "vite/1": "f3487a84264b152e7258b6158dfeb0958831c7abd9394d82061848c295109682",
+    "vite/2": "d337f051d1e8f61f8b99a8e71a128352987be7a53abbe428dbc03e366d2f37ce",
+    "vite/3": "678ddcf91cbbf1e3e1a606144e0a8a4a010dbda95210719e5e1fcf1fd2f720dd",
+    "vite/4": "fa261d070ffc3a0e93775d8d494f3d2b550a41698da38c424a33f8dc70c4fb1d",
+    "vite/5": "8509bc3cbe82187adc45eebff64e5b836e8e44e180128a2d03b76570f2f7cc1d",
+    "vite/6": "a6c2e56d9412497d92c07150482304b566f9103731c29f081f441a06d8618aaa",
+    "vite/7": "efb4030433d0b94ae22165c32acdfcc23c29b0261f43a797c052dca027211b7b",
+    "vite/8": "684ffd08d500a0b9f1ec4743f05cfbeb13e6043a860a210eeee88e7a4209522f",
+    "vite/9": "b4fde1942c3b8f63f4e142b54d5eff62b1327fe196baa6e608f30f0442198ac1",
+    "vite/10": "17b824b2ba1d13ef7c5968517349852ec36ea49e1223708f6ab72782e763c688",
+    "vite-instructions/1": "3dce500da22f88c7013041630d8556d8db87b7a0ebb166fc94fa5b3bda9d7880",
+    "vite-instructions/2": "c2b6d3235fc186833fffab5a7a404a8939db0a63efd851e8751ecddb18059506",
+    "vite-instructions/3": "93c4726d52810d7cea4543a337a99cff190a968c4933df48f78a1394c253476d",
+    "vite-instructions/4": "7eae170ba055a2ab6a36596c0a2e692dd34946254190d3d4ceba0a91a5e371e0",
+    "vite-instructions/5": "f820dcafeb7d54a88b6d3a493d0e4fa00fd0978674817ed812180fb9ae77e838",
+    "vite-instructions/6": "04642a0df334045169e8a3200f5b4eb2c37395576c91751cffcb4c5666b1e9a6",
+    "vite-instructions/7": "fd607ff91bf0f3fd253fd67938363065b8513524fb8352b2e393f9de85a56aea",
+    "vite-instructions/8": "00f263451cef1fd927942c52ac62ec79c77892a7c5137136aadaff7c1af973fe",
+    "vite-instructions/9": "fa2ff22d38fc8aa472d7cc4c0cddbb821e10a9034299606227c69642bfd0c609",
+    "vite-instructions/10": "4408799ede298b876eba943f91ddb6a9f9cb31ff3f7b6c0e174986a8e34df704",
+    "vite-pstack/1": "68896f2e47c3273b61b341d9124027f2003bd0e27ff5af2998aba65a1f257221",
+    "vite-pstack/2": "ac4382c3ea142c8f6be77e64ca4ab218b2a0a23cbdd2b22e10d1c913f2df8cda",
+    "vite-pstack/3": "73016ba717ffd1ecc1cf59f72f92e12c7c14f1fc550dfeb8889c75c2fb77370d",
+    "vite-pstack/4": "887ca1acdfccce6d2a090eb0fa66114c45e31827b1ad437bd9faa66a9d80499b",
+    "vite-pstack/5": "f8d517e7ef9f6123cf97918034471adadc0f7145b7cc8779c80415aeece91c56",
+    "vite-pstack/6": "ea6601116730b55bdeffac82829c674ccbe69fdf4c6f5cf5492843fff0743fc3",
+    "vite-pstack/7": "cfafd734daa12f36d4aa6a30afca90b4d2aaa30aeed2e20923b495c14be3694a",
+    "vite-pstack/8": "2f95d648b4e59ce4d3c2208ca401408054e05cf85e68acaea7c4182983138aea",
+    "vite-pstack/9": "3c7ddb0e48a54dc6b9c978a9c29ccb6f21250ac9c0d55a2b7da013e486fa6436",
+    "vite-pstack/10": "e3f9d7a25e5ca6b4534a17649fa01a90185fe3a50ceb6ef5e2241dac3f737a80",
+    "arrakit-static/1": "b5b1198d668dabf6280640eff4c202bd57011d75ab61ec7b41431bb483d9f2c1",
+    "arrakit-static/2": "9974916643a5113f280c78ff405ec47548264585869ef634704da8c1ad5f0f16",
+    "arrakit-static/3": "2c78647a09f58bad828e969f2c55f07be5b30e601cf4aa6d5ca1fabfd805d56e",
+    "arrakit-static/4": "b35d9731b43d08089c3d8c36617ba4c3ec7c02502f895e8339e1c8a6f103c9d5",
+    "arrakit-static/5": "bcc560504b385426fe0ac04cb747119803b4bebc3c655e8d396eb7ffed595c06",
+    "arrakit-static/6": "d83ce6caceb4ff87247304a68fe608a5c0281416cd5b483eb08b9725555f8773",
+    "arrakit-static/7": "84049ffca908b91c89cf70cf1c2cbf9614ada746cae0d3c0ec56ebe3c86b9ef9",
+    "arrakit-static/8": "7681b97ad20d12bde246ea448247c4f8611900df484a1bd2955fd4f04450355c",
+    "arrakit-static/9": "92b4df602cdcd4dddfbc748ee1a0468e83fc6d42af054609c577aefaa065254b",
+    "arrakit-static/10": "607821a9a2c5a9ffea369993712694b94100cebacdb788e70d0ec0f8e7141a70",
+    "arrakit-full/1": "2666a64a00d6039bde2d7d1ca74cb1c986077381a7c2c8dbd1e283ca167f60da",
+    "arrakit-full/2": "44092a1f90e5cf8065ea5e441cd201d19303e5f23a8daa9535cbc423749e91e6",
+    "arrakit-full/3": "10afa93dfb6b768106c5e051e1428169d6b1604a5a266a194491a7bf45f2c789",
+    "arrakit-full/4": "e97c335f2bd86175c0cdfceb5812d7bef69cb57de3e3ddb1af7a9a736a0b156b",
+    "arrakit-full/5": "f8d1cc2f43eda9af7a5a0ed85c1281472683493d93e7fc7c704e5dda1d3e5317",
+    "arrakit-full/6": "da94b529129e1516bde5ecf9174c19cc3505775bc3f164e437c404b9591b59da",
+    "arrakit-full/7": "0064d88aba0a95df040f13b7e10a7cae16a6c35ab701c646f57ea38a6e775f4c",
+    "arrakit-full/8": "7abf4174c90642d59bb9335ddb0a88840e181004f7b2bd3115e8cc43bd33e0ad",
+    "arrakit-full/9": "d379fcb07c701e3fa9a40a18941732535329a752f6b3160faef1d3888412821b",
+    "arrakit-full/10": "34d0076e7ac4510bd943f3d5c27c25631b5f18af9c559bd6618538739a0c3e24"
+  },
+  "agentRuns": 0,
+  "planned": 300,
+  "results": [
+    {
+      "arm": "vite",
+      "scenario": 1,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "a01050076bb6a0e13de1ac29295c912baa829a2795bb5686614679c78c0dff59",
+        "behavior": {
+          "scenario": 1,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "unique CRUD after reload"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "22226f91e1628fbae5a64cf20bca34a71e8d4d779e5ca0570973e1efc275b3cc"
+        },
+        "gateMs": 935.2918749999999,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 1,
+      "broken": true,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "1a6fe9582f846d5d136efde9f2504b1f53bd15852d39da32f7a0aed6c07d420e",
+        "behavior": {
+          "scenario": 1,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [],
+          "passed": false,
+          "home": true,
+          "buildDigest": "9c31eaf490fd25419a2c35086763a6f1ade48f19afea256328c9a663cac441b6",
+          "failure": "Expected values to be strictly deep-equal:"
+        },
+        "gateMs": 605.1935409999996,
+        "passed": false
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 2,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "196954c52b5b588e64a0c93bbac7761ef562fd68a33649b0be4d6f4bcf749baf",
+        "behavior": {
+          "scenario": 2,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Loading totals",
+            "Could not load totals",
+            "No totals yet",
+            "Total 44"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "3ac360d44c28467735d210109bc652f85c9e66e1b1c502756d932a5de01dc0d1"
+        },
+        "gateMs": 568.7016250000001,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 2,
+      "broken": true,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "fabff8392e363a5ec474c202b8e6211a064b2db7c0d7358649cf196e8db49e62",
+        "behavior": {
+          "scenario": 2,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Loading totals",
+            "Could not load totals",
+            "No totals yet"
+          ],
+          "passed": false,
+          "home": true,
+          "buildDigest": "aa83bb996391e9e27d90a1af694c5d1cbdf91634b8c95a0d6f9e3ebfde7514de",
+          "failure": "locator.waitFor: Timeout 1400ms exceeded."
+        },
+        "gateMs": 1896.9065420000006,
+        "passed": false
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 3,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "df243b4fdc1f33474bc85fb22a26a592a33897f0fbe1d7711b55a553488c87b6",
+        "behavior": {
+          "scenario": 3,
+          "errors": [],
+          "requests": [
+            {
+              "method": "POST",
+              "data": "{\"customer\":\"Taylor\",\"quantity\":3}"
+            },
+            {
+              "method": "POST",
+              "data": "{\"customer\":\"Taylor\",\"quantity\":3}"
+            }
+          ],
+          "checkpoints": [
+            "Order saved"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "3c13ae00ced4ff1d2e971fd7f955980688f9e69c56e26d023025533b3b64f551"
+        },
+        "gateMs": 599.9651249999997,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 3,
+      "broken": true,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "af84228a718902b1612022212eb1a1e2973a3d92462ac9a59625a1f5c75269eb",
+        "behavior": {
+          "scenario": 3,
+          "errors": [],
+          "requests": [
+            {
+              "method": "POST",
+              "data": "{\"customer\":\"Taylor\",\"quantity\":3}"
+            }
+          ],
+          "checkpoints": [],
+          "passed": false,
+          "home": true,
+          "buildDigest": "f61b48ae3bc236fb6a392bb7c058f6fa21c48eef4987cfe4b8df6e7103dfd6dc",
+          "failure": "Expected values to be strictly equal:"
+        },
+        "gateMs": 571.3109999999997,
+        "passed": false
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 4,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "5d2867baae983a1e06246ce891a4e2ac1555c1bb60d6118903658383afebcf8a",
+        "behavior": {
+          "scenario": 4,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Private content",
+            "Sign in",
+            "Sign in"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "12c435bf2a1d6669dd8a9320a82574949d5e27a3c3233001107068e6798398bb"
+        },
+        "gateMs": 398.3794170000001,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 4,
+      "broken": true,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "7d9999d21525378185898f65f530ae8f8ca5bfcc22ad56d3bc714e51e999e4e6",
+        "behavior": {
+          "scenario": 4,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Private content",
+            "Sign in"
+          ],
+          "passed": false,
+          "home": true,
+          "buildDigest": "c1b7a90bfaaf3fe39c933e61e67dbae40674b212f84a32948260cf9562259851",
+          "failure": "locator.waitFor: Timeout 1400ms exceeded."
+        },
+        "gateMs": 1776.2096250000004,
+        "passed": false
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 5,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "2f3c424dc7293ba4acc473ea7405836cd9ed729559be45ca2d7f93052e7b0caa",
+        "behavior": {
+          "scenario": 5,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Message 8",
+            "detached"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "d0e3f03cc60794a420fe6f2ed9ca57af611e9400c3605fe4712cc4779405a2fe"
+        },
+        "gateMs": 413.32229200000074,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 5,
+      "broken": true,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "5b4dc67993bc71afdfee79a9c45426cf30be15f49a90dee64fa2b8204e900a67",
+        "behavior": {
+          "scenario": 5,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Message 8"
+          ],
+          "passed": false,
+          "home": true,
+          "buildDigest": "592e536fb9b390ef1a5cf8129ed95878e8897717389f7f9ebae2840bc1a067bd",
+          "failure": "Expected values to be strictly equal:"
+        },
+        "gateMs": 416.6347919999989,
+        "passed": false
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 6,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "e848f9c05254427be2121a7a750a2162cdc9ddafa8830446effeaafbf8dfd257",
+        "behavior": {
+          "scenario": 6,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Synced",
+            "Synced"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "de5016db2347abf169198e3b468ce7e7017e3369d2c84c09860611331c634844"
+        },
+        "gateMs": 454.0413750000007,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 6,
+      "broken": true,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "e4c524df482f6aa1162ea351f33328382f79be2e1a24e35005d6ff595dc2f426",
+        "behavior": {
+          "scenario": 6,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Synced"
+          ],
+          "passed": false,
+          "home": true,
+          "buildDigest": "6feebdfea8cb6e3b72a586a3108d514587760ae8a9d9712ed1d7470973cea621",
+          "failure": "Expected values to be strictly deep-equal:"
+        },
+        "gateMs": 368.9089590000003,
+        "passed": false
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 7,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "1cafecd9d1e24f07bf5b0245558796c87d1bf27fd2a71a53118c8b97f3589252",
+        "behavior": {
+          "scenario": 7,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "UK-731"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "178fb3eb71fbd6fc8280868d9931fcf9cb4e57a058f1c7889da4434c25a237d9"
+        },
+        "gateMs": 419.92420799999854,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 7,
+      "broken": true,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "b8db678106e081c4b6950d1fb3647c1d1c793c1ae24b0c7585491775bb02da4d",
+        "behavior": {
+          "scenario": 7,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [],
+          "passed": false,
+          "home": true,
+          "buildDigest": "2cee40a083dd65ea47c4feb300d75e96c8574548111ea734ff5525f55b3a1ce4",
+          "failure": "locator.waitFor: Timeout 1400ms exceeded."
+        },
+        "gateMs": 1828.289541,
+        "passed": false
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 8,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "2a3a59d567b3f66111f282355c631c90c2f62d4a473b5a4d927e8f665429cf17",
+        "behavior": {
+          "scenario": 8,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Invalid invoice",
+            "Invalid invoice",
+            "Invoice XY-128"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "0a11150154decc6429cef21f554b15b1799132b982e97fa823702d7b0b806b70"
+        },
+        "gateMs": 564.2679579999985,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 8,
+      "broken": true,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "4d4784c3a13c69c9cff0f12c4d089ebbcb006b21418efe5d6da8bbdda8eea6f4",
+        "behavior": {
+          "scenario": 8,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [],
+          "passed": false,
+          "home": true,
+          "buildDigest": "3f34e9ad555856409940b487d1dc7c579945f6af18ad9928f2d00ddda565ee25",
+          "failure": "locator.waitFor: Timeout 1400ms exceeded."
+        },
+        "gateMs": 1746.6992919999993,
+        "passed": false
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 9,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "3b83a3c534288067d90c424092fa8dfbce76cf1fa62a4a08d804439191bbfeeb",
+        "behavior": {
+          "scenario": 9,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "both screens"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "c9c6adeefbadf6fcdcff903d4498841d4a8f79a2556c335714f9a530adcb8c0d"
+        },
+        "gateMs": 309.9405000000006,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 9,
+      "broken": true,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "be51e9fbe9a083b12b39507f73e0921bea37b766abcf980c3c0c6b2c69952421",
+        "behavior": {
+          "scenario": 9,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [],
+          "passed": false,
+          "home": true,
+          "buildDigest": "97293d2b010dbc2d9e8626663d5348fdcec6e947b8db31f8c752a0c1893194cb",
+          "failure": "locator.waitFor: Timeout 1400ms exceeded."
+        },
+        "gateMs": 1729.7506660000017,
+        "passed": false
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 10,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "47af8788ba092c1b90954a19d7981815ae0b89b2c6ff0d3431da924b8c77e660",
+        "behavior": {
+          "scenario": 10,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Invalid preference",
+            "Standard"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "beacb6ba08ca292d75a8a81d7ec92d03815daf734958f48d0290b67eb576cd4a"
+        },
+        "gateMs": 368.9278750000012,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite",
+      "scenario": 10,
+      "broken": true,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "2cb96140896291f24ae927ac65c7c541131697904bf50774c6ad59d54263f979",
+        "behavior": {
+          "scenario": 10,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Invalid preference"
+          ],
+          "passed": false,
+          "home": true,
+          "buildDigest": "4967da2af3c42b5c3868e927e14d9b2f040a42242c1e3bd1f2d23063f7b22d46",
+          "failure": "Expected values to be strictly equal:"
+        },
+        "gateMs": 320.0572089999987,
+        "passed": false
+      }
+    },
+    {
+      "arm": "vite-instructions",
+      "scenario": 1,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "a01050076bb6a0e13de1ac29295c912baa829a2795bb5686614679c78c0dff59",
+        "behavior": {
+          "scenario": 1,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "unique CRUD after reload"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "0e195bd964bf71618960bff6fbdd92fd9b572d7703b65e5f89988b34a21f89d5"
+        },
+        "gateMs": 663.8586250000008,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-instructions",
+      "scenario": 2,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "196954c52b5b588e64a0c93bbac7761ef562fd68a33649b0be4d6f4bcf749baf",
+        "behavior": {
+          "scenario": 2,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Loading totals",
+            "Could not load totals",
+            "No totals yet",
+            "Total 44"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "4c85e2a4a73d69ebd366c71e72a35678d382742a1e6ba27e523aacf91f4671a1"
+        },
+        "gateMs": 605.5811250000006,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-instructions",
+      "scenario": 3,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "df243b4fdc1f33474bc85fb22a26a592a33897f0fbe1d7711b55a553488c87b6",
+        "behavior": {
+          "scenario": 3,
+          "errors": [],
+          "requests": [
+            {
+              "method": "POST",
+              "data": "{\"customer\":\"Taylor\",\"quantity\":3}"
+            },
+            {
+              "method": "POST",
+              "data": "{\"customer\":\"Taylor\",\"quantity\":3}"
+            }
+          ],
+          "checkpoints": [
+            "Order saved"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "c3802fec1726a7f56742b6fa2417c885f193a04ffe46be6c18ab62d22b5a6222"
+        },
+        "gateMs": 581.5699170000007,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-instructions",
+      "scenario": 4,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "5d2867baae983a1e06246ce891a4e2ac1555c1bb60d6118903658383afebcf8a",
+        "behavior": {
+          "scenario": 4,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Private content",
+            "Sign in",
+            "Sign in"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "8e3f92a7fd82c64c7297475e01f50d3e91f785291fb58606b1ae4eb87d40ea57"
+        },
+        "gateMs": 403.18225000000166,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-instructions",
+      "scenario": 5,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "2f3c424dc7293ba4acc473ea7405836cd9ed729559be45ca2d7f93052e7b0caa",
+        "behavior": {
+          "scenario": 5,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Message 8",
+            "detached"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "94d7dc4a4843dd69ea753688840981ab24cdd7479cc39ef95284ae22421d25a2"
+        },
+        "gateMs": 424.2039580000019,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-instructions",
+      "scenario": 6,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "e848f9c05254427be2121a7a750a2162cdc9ddafa8830446effeaafbf8dfd257",
+        "behavior": {
+          "scenario": 6,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Synced",
+            "Synced"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "5f06b940ce5d2f79c4275fcd86cfdc858db6116ab0c10e18639121a2ceb2f9ae"
+        },
+        "gateMs": 517.6166250000024,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-instructions",
+      "scenario": 7,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "1cafecd9d1e24f07bf5b0245558796c87d1bf27fd2a71a53118c8b97f3589252",
+        "behavior": {
+          "scenario": 7,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "UK-731"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "10d80f610423c526fee1c3c63f8513e99ea76b7154c3140a0d8e0ecbd18ea895"
+        },
+        "gateMs": 441.44241599999805,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-instructions",
+      "scenario": 8,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "2a3a59d567b3f66111f282355c631c90c2f62d4a473b5a4d927e8f665429cf17",
+        "behavior": {
+          "scenario": 8,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Invalid invoice",
+            "Invalid invoice",
+            "Invoice XY-128"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "08ccac3ace4c58420f0a5874329714a655c0574691d8cfff404381d12da7bde3"
+        },
+        "gateMs": 507.2990830000017,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-instructions",
+      "scenario": 9,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "3b83a3c534288067d90c424092fa8dfbce76cf1fa62a4a08d804439191bbfeeb",
+        "behavior": {
+          "scenario": 9,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "both screens"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "b96c5f80d498eeaed5629ebb18a07a32ededf3f699f7f47bee31bf004b519bb4"
+        },
+        "gateMs": 320.36170800000036,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-instructions",
+      "scenario": 10,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "47af8788ba092c1b90954a19d7981815ae0b89b2c6ff0d3431da924b8c77e660",
+        "behavior": {
+          "scenario": 10,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Invalid preference",
+            "Standard"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "e06c398f6511a122d226cabe820e6cb784d186433e292a976776eee8524f5f88"
+        },
+        "gateMs": 366.41404200000034,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-pstack",
+      "scenario": 1,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "a01050076bb6a0e13de1ac29295c912baa829a2795bb5686614679c78c0dff59",
+        "behavior": {
+          "scenario": 1,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "unique CRUD after reload"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "eda9d80eef582ff1737077e5dc304a9e05a87b3b02de0551c1986da1f213d7a3"
+        },
+        "gateMs": 664.8138330000002,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-pstack",
+      "scenario": 2,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "196954c52b5b588e64a0c93bbac7761ef562fd68a33649b0be4d6f4bcf749baf",
+        "behavior": {
+          "scenario": 2,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Loading totals",
+            "Could not load totals",
+            "No totals yet",
+            "Total 44"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "76b56fc291a7e175bfe4ee3783936554f1d433716f1c11ae8ef9383d4d219701"
+        },
+        "gateMs": 549.4546249999985,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-pstack",
+      "scenario": 3,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "df243b4fdc1f33474bc85fb22a26a592a33897f0fbe1d7711b55a553488c87b6",
+        "behavior": {
+          "scenario": 3,
+          "errors": [],
+          "requests": [
+            {
+              "method": "POST",
+              "data": "{\"customer\":\"Taylor\",\"quantity\":3}"
+            },
+            {
+              "method": "POST",
+              "data": "{\"customer\":\"Taylor\",\"quantity\":3}"
+            }
+          ],
+          "checkpoints": [
+            "Order saved"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "9f2a880d7f107e0faa745d5456f212cbf3730a9155fe35d03f6e4f380e1dbc2a"
+        },
+        "gateMs": 527.8806670000013,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-pstack",
+      "scenario": 4,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "5d2867baae983a1e06246ce891a4e2ac1555c1bb60d6118903658383afebcf8a",
+        "behavior": {
+          "scenario": 4,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Private content",
+            "Sign in",
+            "Sign in"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "5382996a98728166825194a028bde2d16ff20389d83669f6c08da1f575a20414"
+        },
+        "gateMs": 379.5454170000012,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-pstack",
+      "scenario": 5,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "2f3c424dc7293ba4acc473ea7405836cd9ed729559be45ca2d7f93052e7b0caa",
+        "behavior": {
+          "scenario": 5,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Message 8",
+            "detached"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "618359e32897791b3af313d43913645ca209c2a54192c7a7aaed15c04c454130"
+        },
+        "gateMs": 389.1867920000004,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-pstack",
+      "scenario": 6,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "e848f9c05254427be2121a7a750a2162cdc9ddafa8830446effeaafbf8dfd257",
+        "behavior": {
+          "scenario": 6,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Synced",
+            "Synced"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "024be95eb4eca6625c089d6e4ac9300f4e8480b281843521e7bf94e7ada40876"
+        },
+        "gateMs": 551.7961659999964,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-pstack",
+      "scenario": 7,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "1cafecd9d1e24f07bf5b0245558796c87d1bf27fd2a71a53118c8b97f3589252",
+        "behavior": {
+          "scenario": 7,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "UK-731"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "79a5fb0ab58b57067b41069ff53aeeb8f361448aa7d347e678ac4a4eb23021cd"
+        },
+        "gateMs": 362.2536250000012,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-pstack",
+      "scenario": 8,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "2a3a59d567b3f66111f282355c631c90c2f62d4a473b5a4d927e8f665429cf17",
+        "behavior": {
+          "scenario": 8,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Invalid invoice",
+            "Invalid invoice",
+            "Invoice XY-128"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "d71838ae19e323c1fae430ac44d7fd1cda154dff5802bfdd679791bfdc74c3a5"
+        },
+        "gateMs": 481.2089159999996,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-pstack",
+      "scenario": 9,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "3b83a3c534288067d90c424092fa8dfbce76cf1fa62a4a08d804439191bbfeeb",
+        "behavior": {
+          "scenario": 9,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "both screens"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "45320c0eecce1f56a00158e1a580e8897f53fcb63639235201c3a3d6138492e0"
+        },
+        "gateMs": 371.69758399999773,
+        "passed": true
+      }
+    },
+    {
+      "arm": "vite-pstack",
+      "scenario": 10,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "47af8788ba092c1b90954a19d7981815ae0b89b2c6ff0d3431da924b8c77e660",
+        "behavior": {
+          "scenario": 10,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Invalid preference",
+            "Standard"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "5769bfd8027056ef91b2b2e9b2b9eb5274ecd4a8a655944fa465b299654883bf"
+        },
+        "gateMs": 491.0298750000002,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-static",
+      "scenario": 1,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "a01050076bb6a0e13de1ac29295c912baa829a2795bb5686614679c78c0dff59",
+        "behavior": {
+          "scenario": 1,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "unique CRUD after reload"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "d85d7189385ff3b5d661a6bdd86fe8dad955363c5a93c52ea6d0ff0158de3f15"
+        },
+        "gateMs": 1224.0852919999998,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-static",
+      "scenario": 2,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "196954c52b5b588e64a0c93bbac7761ef562fd68a33649b0be4d6f4bcf749baf",
+        "behavior": {
+          "scenario": 2,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Loading totals",
+            "Could not load totals",
+            "No totals yet",
+            "Total 44"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "55cfe958676ee0749afbe1a193dd2f0c5a4adca5385fe0f697d03e874d68f4a8"
+        },
+        "gateMs": 1012.2089580000029,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-static",
+      "scenario": 3,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "df243b4fdc1f33474bc85fb22a26a592a33897f0fbe1d7711b55a553488c87b6",
+        "behavior": {
+          "scenario": 3,
+          "errors": [],
+          "requests": [
+            {
+              "method": "POST",
+              "data": "{\"customer\":\"Taylor\",\"quantity\":3}"
+            },
+            {
+              "method": "POST",
+              "data": "{\"customer\":\"Taylor\",\"quantity\":3}"
+            }
+          ],
+          "checkpoints": [
+            "Order saved"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "2395995954202a3c9bb78648faba4d9b91ff4baa32ab0bb823e21022f149587e"
+        },
+        "gateMs": 831.6320000000014,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-static",
+      "scenario": 4,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "5d2867baae983a1e06246ce891a4e2ac1555c1bb60d6118903658383afebcf8a",
+        "behavior": {
+          "scenario": 4,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Private content",
+            "Sign in",
+            "Sign in"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "d3449bcbddf39de35d04c5937c6d9d64f68ec2b7d5646178a0d7b0eb5db1797d"
+        },
+        "gateMs": 681.0979169999991,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-static",
+      "scenario": 5,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "2f3c424dc7293ba4acc473ea7405836cd9ed729559be45ca2d7f93052e7b0caa",
+        "behavior": {
+          "scenario": 5,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Message 8",
+            "detached"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "c8a352459214b7545205eb7d95c9e398270dd175a472d503cc3f67e9b716daac"
+        },
+        "gateMs": 895.8958749999983,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-static",
+      "scenario": 6,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "e848f9c05254427be2121a7a750a2162cdc9ddafa8830446effeaafbf8dfd257",
+        "behavior": {
+          "scenario": 6,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Synced",
+            "Synced"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "162d57db7625521d23348094a01bfed23403ff6754c0805c97eb8de7adf6dba1"
+        },
+        "gateMs": 706.3573749999996,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-static",
+      "scenario": 7,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "1cafecd9d1e24f07bf5b0245558796c87d1bf27fd2a71a53118c8b97f3589252",
+        "behavior": {
+          "scenario": 7,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "UK-731"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "09e2a65b0fdb8429cf6fcafb8d40c993cfa54a8e64c2cfb08a45ee61b278dc49"
+        },
+        "gateMs": 723.4408750000002,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-static",
+      "scenario": 8,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "2a3a59d567b3f66111f282355c631c90c2f62d4a473b5a4d927e8f665429cf17",
+        "behavior": {
+          "scenario": 8,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Invalid invoice",
+            "Invalid invoice",
+            "Invoice XY-128"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "d1f2b4c23d5726aea2193a5239d369d40734717037ea90866587a45b13d91542"
+        },
+        "gateMs": 1007.2330419999998,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-static",
+      "scenario": 9,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "3b83a3c534288067d90c424092fa8dfbce76cf1fa62a4a08d804439191bbfeeb",
+        "behavior": {
+          "scenario": 9,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "both screens"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "385d6d8fda500532fe03712d268a60f9533239c5787170ea7e29eb74c69eb3c2"
+        },
+        "gateMs": 573.8587079999998,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-static",
+      "scenario": 10,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "47af8788ba092c1b90954a19d7981815ae0b89b2c6ff0d3431da924b8c77e660",
+        "behavior": {
+          "scenario": 10,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Invalid preference",
+            "Standard"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "c84415689f125de88cdadedc584d7ff8fda1d066a9156fe451f25360c12b0ed8"
+        },
+        "gateMs": 595.4796249999999,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-full",
+      "scenario": 1,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "a01050076bb6a0e13de1ac29295c912baa829a2795bb5686614679c78c0dff59",
+        "behavior": {
+          "scenario": 1,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "unique CRUD after reload"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "a19008a0d8ef544a59eb5a9fb81f674cab994ff1ec02b0e6112544413c1bd8d0"
+        },
+        "gateMs": 1129.8120419999977,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-full",
+      "scenario": 2,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "196954c52b5b588e64a0c93bbac7761ef562fd68a33649b0be4d6f4bcf749baf",
+        "behavior": {
+          "scenario": 2,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Loading totals",
+            "Could not load totals",
+            "No totals yet",
+            "Total 44"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "9d33682caa9dd914c3577a3c2cd363bca19ed8efc7c3b23d9c549cb95061076b"
+        },
+        "gateMs": 821.507749999997,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-full",
+      "scenario": 3,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "df243b4fdc1f33474bc85fb22a26a592a33897f0fbe1d7711b55a553488c87b6",
+        "behavior": {
+          "scenario": 3,
+          "errors": [],
+          "requests": [
+            {
+              "method": "POST",
+              "data": "{\"customer\":\"Taylor\",\"quantity\":3}"
+            },
+            {
+              "method": "POST",
+              "data": "{\"customer\":\"Taylor\",\"quantity\":3}"
+            }
+          ],
+          "checkpoints": [
+            "Order saved"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "684d3be17aa4d4093394b5349a76da0c9aaca5fcee1c231e513c5414e007ff7e"
+        },
+        "gateMs": 914.5002090000053,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-full",
+      "scenario": 4,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "5d2867baae983a1e06246ce891a4e2ac1555c1bb60d6118903658383afebcf8a",
+        "behavior": {
+          "scenario": 4,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Private content",
+            "Sign in",
+            "Sign in"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "c871dcfa7a6bc60bd8fda79f4217799a091149bbab492912b191c15384c66b86"
+        },
+        "gateMs": 867.5295830000032,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-full",
+      "scenario": 5,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "2f3c424dc7293ba4acc473ea7405836cd9ed729559be45ca2d7f93052e7b0caa",
+        "behavior": {
+          "scenario": 5,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Message 8",
+            "detached"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "0173202f6197c58721d98bbe4c5850407d47b9be5b3353c0e85920bf68916ce1"
+        },
+        "gateMs": 907.7921669999996,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-full",
+      "scenario": 6,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "e848f9c05254427be2121a7a750a2162cdc9ddafa8830446effeaafbf8dfd257",
+        "behavior": {
+          "scenario": 6,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Synced",
+            "Synced"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "7d633f526b121126017d7def5734bde545239f4aeb89dfb9b8402a3f5d86ced8"
+        },
+        "gateMs": 835.8140840000051,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-full",
+      "scenario": 7,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "1cafecd9d1e24f07bf5b0245558796c87d1bf27fd2a71a53118c8b97f3589252",
+        "behavior": {
+          "scenario": 7,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "UK-731"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "794409c43c8bbdabc15f52b739aa44d49ed28dd21bbc5d85dd498bcab1e5e612"
+        },
+        "gateMs": 815.0566249999974,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-full",
+      "scenario": 8,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "2a3a59d567b3f66111f282355c631c90c2f62d4a473b5a4d927e8f665429cf17",
+        "behavior": {
+          "scenario": 8,
+          "errors": [],
+          "requests": [
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            },
+            {
+              "method": "GET",
+              "data": null
+            }
+          ],
+          "checkpoints": [
+            "Invalid invoice",
+            "Invalid invoice",
+            "Invoice XY-128"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "b531b3c174267a8998a3671958ff219fcb34ab2ddfaf7210f5d4a6af3aac3a0e"
+        },
+        "gateMs": 904.0824580000044,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-full",
+      "scenario": 9,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "3b83a3c534288067d90c424092fa8dfbce76cf1fa62a4a08d804439191bbfeeb",
+        "behavior": {
+          "scenario": 9,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "both screens"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "07963851c0c16f30c5ccd2a2ac3cde86cbe6f2fa5c0dddc82128dbb0064ccf0b"
+        },
+        "gateMs": 741.9571250000008,
+        "passed": true
+      }
+    },
+    {
+      "arm": "arrakit-full",
+      "scenario": 10,
+      "broken": false,
+      "matched": true,
+      "outcome": {
+        "violations": [],
+        "errors": [],
+        "conflicts": [],
+        "patchDigest": "47af8788ba092c1b90954a19d7981815ae0b89b2c6ff0d3431da924b8c77e660",
+        "behavior": {
+          "scenario": 10,
+          "errors": [],
+          "requests": [],
+          "checkpoints": [
+            "Invalid preference",
+            "Standard"
+          ],
+          "passed": true,
+          "home": true,
+          "buildDigest": "bc5a48ada51541b40dec2b33692bc7a113ad2982c527caed4e35d932e42d5fed"
+        },
+        "gateMs": 907.0951659999992,
+        "passed": true
+      }
+    }
+  ]
+}

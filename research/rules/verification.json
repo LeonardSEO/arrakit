@@ -9,7 +9,7 @@
       "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=580s",
       "timestamp": "09:40"
     },
-    "enforcement": "playwright",
+    "enforcement": "architecture",
     "scope": [
       "apps/web/src/**"
     ],
@@ -19,8 +19,16 @@
     ],
     "bad": "steps = []",
     "good": "steps = [[\"expect\",\"Orders\"]]",
-    "test": "tooling/tests/architecture.test.js",
-    "status": "implemented"
+    "test": "tooling/tests/enforce.test.js",
+    "status": "implemented",
+    "title": "Executable expectations",
+    "failureMode": "A route loads with no assertion about what a user sees.",
+    "rationale": "A concrete expectation makes the route testable.",
+    "limitations": "A heading alone only exercises a static page.",
+    "implementation": "packages/architecture/index.js",
+    "symbol": "maps(",
+    "testAnchor": "each named scenario",
+    "confidence": "primary"
   },
   {
     "id": "verification/evidence",
@@ -41,8 +49,16 @@
     ],
     "bad": "Screenshot alone",
     "good": "Assertions and build digest",
-    "test": "packages/verify/index.js",
-    "status": "implemented"
+    "test": "tooling/tests/engine.test.js",
+    "status": "implemented",
+    "title": "Build-bound evidence",
+    "failureMode": "An old screenshot is presented as proof of the current build.",
+    "rationale": "Content identifiers let a reviewer compare evidence to the tested revision.",
+    "limitations": "A digest identifies bytes, not reviewer independence.",
+    "implementation": "packages/verify/evidence.js",
+    "symbol": "buildDigest",
+    "testAnchor": "evidence binds",
+    "confidence": "local-decision"
   },
   {
     "id": "verification/browser",
@@ -63,8 +79,16 @@
     ],
     "bad": "Page renders with script errors",
     "good": "Clean desktop and mobile traces",
-    "test": "packages/verify/index.js",
-    "status": "implemented"
+    "test": "tooling/tests/engine.test.js",
+    "status": "implemented",
+    "title": "Browser health",
+    "failureMode": "A screen loads but logs errors or overflows on mobile.",
+    "rationale": "Browser observations catch interaction and layout failures missed by compilation.",
+    "limitations": "Automated accessibility scans cover only a subset of user needs.",
+    "implementation": "packages/verify/index.js",
+    "symbol": "verifyOne",
+    "testAnchor": "browser observes",
+    "confidence": "local-decision"
   },
   {
     "id": "verification/persistence",
@@ -77,7 +101,7 @@
     },
     "enforcement": "playwright",
     "scope": [
-      "apps/web/src/**"
+      "tooling/fixtures/invoices/**"
     ],
     "exceptions": [],
     "alternatives": [
@@ -86,7 +110,15 @@
     "bad": "Confirmation toast alone",
     "good": "Reloaded row and checked storage value",
     "test": "tooling/fixtures/invoices/verification.json",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Durable results",
+    "failureMode": "A success toast appears without a committed value.",
+    "rationale": "Reload and inspect the persisted record to check durability.",
+    "limitations": "The starter fixture exercises local browser storage in one profile.",
+    "implementation": "tooling/fixtures/invoices/owner.ts",
+    "symbol": "persist(",
+    "testAnchor": "stored",
+    "confidence": "local-decision"
   },
   {
     "id": "verification/interactive-result",
@@ -108,7 +140,15 @@
     "bad": "Heading only on an editable screen",
     "good": "Save, reload, then assert the persisted row",
     "test": "tooling/tests/architecture.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Action before result",
+    "failureMode": "An editable page is marked verified using its heading alone.",
+    "rationale": "A postcondition after the last action checks an observable outcome.",
+    "limitations": "An unrelated visible message can still satisfy a weak local map.",
+    "implementation": "packages/architecture/index.js",
+    "symbol": "assertScenario",
+    "testAnchor": "interactive maps",
+    "confidence": "local-decision"
   },
   {
     "id": "verification/response-order",
@@ -127,9 +167,47 @@
     "alternatives": [
       "Declare same-origin /api/ mock bodies and numbered respond steps."
     ],
-    "bad": "Unchecked stale update",
+    "bad": "Two responses declared but only one delivered",
     "good": "Show the newest result after the older response arrives",
     "test": "tooling/tests/architecture.test.js",
-    "status": "implemented"
+    "status": "implemented",
+    "title": "Controlled request delivery",
+    "failureMode": "A delayed response never arrives, hiding a race.",
+    "rationale": "Releasing each request exactly once makes an ordering test reproducible.",
+    "limitations": "Simulated responses exercise client behavior only.",
+    "implementation": "packages/architecture/index.js",
+    "symbol": "assertScenario",
+    "testAnchor": "controlled responses",
+    "confidence": "local-decision"
+  },
+  {
+    "id": "verification/visual",
+    "category": "verification",
+    "title": "Opt-in visual checks",
+    "description": "Require a reviewed baseline for the same environment and scenario when visual comparison is enabled.",
+    "failureMode": "An automatically regenerated screenshot makes a regression the expected result.",
+    "rationale": "A reviewed fixture keeps rendering changes visible to a second reviewer.",
+    "origin": "original",
+    "source": {
+      "url": "docs/verification.md#approve-a-visual-baseline"
+    },
+    "confidence": "local-decision",
+    "severity": "error",
+    "enforcement": "playwright",
+    "scope": [
+      "arrakit-verify --visual"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Inspect the diff and approve a baseline separately from the implementation."
+    ],
+    "bad": "Use the candidate as its own baseline",
+    "good": "Review the image, digest and threshold independently",
+    "implementation": "packages/verify/visual.js",
+    "symbol": "compareVisual",
+    "test": "tooling/tests/engine.test.js",
+    "testAnchor": "visual gate refuses",
+    "status": "implemented",
+    "limitations": "Font availability and platform differences can change pixels. Review references require independent validation."
   }
 ]
