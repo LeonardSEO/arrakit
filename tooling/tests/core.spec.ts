@@ -112,3 +112,16 @@ it("rename rejects duplicate and stale references, repeated deletion preserves o
   expect(deleteInvoice("C").kind).toBe("deleted");
   expect(readInvoices()).toEqual(["B"]);
 });
+
+it("rejects non-string and duplicate references without overwriting invalid storage", () => {
+  try {
+    for (const raw of ["[123]", '["inv-1","INV-1"]']) {
+      localStorage.setItem("invoices", raw);
+      expect(readInvoices()).toBeNull();
+      expect(saveInvoice("INV-2").kind).toBe("unavailable");
+      expect(localStorage.getItem("invoices")).toBe(raw);
+    }
+  } finally {
+    localStorage.clear();
+  }
+});

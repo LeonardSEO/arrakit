@@ -202,6 +202,15 @@ export function maps(src) {
       return map;
     });
 }
+const imports = {
+  app: ["app", "features", "platform", "shared", "core"],
+  features: ["features", "platform", "shared", "core"],
+  domain: ["domain", "shared", "core"],
+  platform: ["platform", "shared", "core"],
+  shared: ["shared", "core"],
+  core: ["core"],
+};
+
 export function audit(
   root = process.cwd(),
   { source = "apps/web/src", features = true, indexedDBOwners = [] } = {},
@@ -312,6 +321,20 @@ export function audit(
       const name = spec.text;
       const resolved = ts.resolveModuleName(name.split("?")[0], file, options, ts.sys)
         .resolvedModule?.resolvedFileName;
+      if (
+        !resolved &&
+        Object.keys(options.paths ?? {}).some((pattern) => {
+          const [prefix, suffix] = pattern.split("*");
+          return suffix === undefined
+            ? pattern === name
+            : name.startsWith(prefix) && name.endsWith(suffix);
+        }) &&
+        !/\.(css|svg|json|png)$/.test(name)
+      )
+        issue(
+          "import-matrix",
+          path + " resolve configured alias " + name + " to a declared module",
+        );
       if (!resolved && name.startsWith(".") && !/\.(css|svg|json|png)$/.test(name))
         issue("boundary", path + " fix unresolved import " + name);
       const target = resolved && realpathSync(resolved);
@@ -434,19 +457,42 @@ export function audit(
     complete.add(file);
   }
   for (const file of graph.keys()) checkCycles(file);
-  const classify = (file) => {
-    const path = posix(relative(src, file)),
-      [layer, id, ...rest] = path.split("/");
-    return {
-      layer: loc(file).startsWith("packages/core/") ? "core" : layer,
+  function sourceLayer(file, path, folder, id, rest) {
+    if (loc(file).startsWith("packages/core/")) return "core";
+    if (path === "vite-env.d.ts") return "shared";
+    if (/^main\.[jt]sx?$/.test(path)) return "app";
+    if (id && ["app", "platform", "shared"].includes(folder)) return folder;
+    if (folder === "features" && slug(id) && rest.length) return "features";
+    const pkg = loc(file).match(/^packages\/([^/]+)\//)?.[1];
+    if (pkg && path.startsWith("../") && existsSync(resolve(root, "packages", pkg, "package.json")))
+      return "shared";
+    return "unknown";
+  }
+  const modules = new Map();
+  for (const file of graph.keys()) {
+    const path = posix(relative(src, file));
+    const [folder, id, ...rest] = path.split("/");
+    const layer = sourceLayer(file, path, folder, id, rest);
+    if (layer === "unknown")
+      issue(
+        "placement",
+        loc(file) + " move source into app/, features/<slug>/, platform/ or shared/",
+      );
+    modules.set(file, {
+      layer,
+      originalLayer: layer === "core" ? "core" : folder,
       id,
       part: rest.join("/"),
-      domain: layer === "features" && rest[0] === "domain",
-    };
-  };
+      domain: folder === "features" && rest[0] === "domain",
+      test: /(?:^|\/)(?:tests|__tests__)\/|\.(?:test|spec)\.[cm]?[jt]sx?$/.test(
+        layer === "features" ? rest.join("/") : path,
+      ),
+    });
+  }
   for (const start of graph.keys()) {
-    const from = classify(start),
+    const from = modules.get(start),
       seen = new Set();
+    const origin = from.domain ? "domain" : from.layer;
     function walk(file, chain) {
       if (seen.has(file)) return;
       seen.add(file);
@@ -455,21 +501,42 @@ export function audit(
         if (from.domain && /^(react(?:-dom)?|@tanstack|vue|next)(\/|$)/.test(name))
           issue("domain", route.join(" -> ") + " extract a pure domain contract");
         if (!target) continue;
-        const to = classify(target);
-        const cross = to.layer === "features" && (from.layer !== "features" || from.id !== to.id);
-        const allowed = cross && ["features", "app"].includes(from.layer) && to.part === "index.ts";
+        const to = modules.get(target);
+        const cross =
+          to.originalLayer === "features" &&
+          (from.originalLayer !== "features" || from.id !== to.id);
+        const allowed =
+          cross && ["features", "app"].includes(from.originalLayer) && to.part === "index.ts";
+        const destination = from.domain && to.domain ? "domain" : to.layer;
+        const blocked =
+          origin !== "unknown" &&
+          destination !== "unknown" &&
+          (!imports[origin].includes(destination) ||
+            (from.domain && to.layer === "shared" && to.id === "ui"));
         if (
-          (from.domain && to.layer === "features" && !to.domain) ||
+          (from.domain && to.originalLayer === "features" && !to.domain) ||
           (from.layer === "core" && to.layer !== "core") ||
-          (from.layer !== "app" && to.layer === "app") ||
+          (from.originalLayer !== "app" && to.originalLayer === "app") ||
           (cross && !allowed) ||
-          (from.domain && ["platform", "app"].includes(to.layer))
+          (from.domain && ["platform", "app"].includes(to.originalLayer))
         )
           issue(
             "boundary",
             route.join(" -> ") + " depend on a public index.ts or move composition into app",
           );
-        else if (!allowed) walk(target, route);
+        else {
+          if (blocked || (!from.test && to.test))
+            issue(
+              "import-matrix",
+              route.join(" -> ") +
+                (to.test
+                  ? " move reusable logic out of tests"
+                  : from.domain
+                    ? " extract pure logic into domain/ or shared/lib/"
+                    : " " + origin + " may only depend on " + imports[origin].join(", ")),
+            );
+          if (!allowed) walk(target, route);
+        }
       }
     }
     walk(start, [loc(start)]);

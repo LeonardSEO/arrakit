@@ -17,3 +17,26 @@ The runner requires an expectation, checks the heading and URL, delays the lazy 
 For a screen with controls, include a real user action and a specific postcondition after the last action or reload. A title alone only covers a static screen. Declare optional synthetic responses as an ordered array of objects with path and body. Use ["respond", 1] to release the first request. The [dashboard example](../../tooling/fixtures/dashboard/verification.json) releases request 4 before 3 and asserts the newest total again after both finish. Interception is limited to same-origin /api/ requests. This exercises the client under controlled ordering. Run separate integration tests for a real backend.
 
 Effects require [an explicit exception](../rules/no-direct-use-effect.md) per file and API. [Decision 0002](../decisions/0002-controls.md) covers adapter review, deleted tests, browser assertions and production compiler checks.
+
+## Allowed imports
+
+Each local JS or TS source file needs a known location, even when nothing imports it. The checker includes JSX, TSX, module variants and declaration files. Root main files are bootstrap code and vite-env.d.ts supplies shared declarations. CSS, images and JSON are assets. A feature map has its own validator.
+
+| Source | Allowed local destinations |
+| --- | --- |
+| App | App, feature public interfaces, platform, shared, core |
+| Feature | Own files, other features through index.ts, platform, shared, core |
+| Feature domain | Own domain, pure shared helpers, core |
+| Platform | Platform, shared, core |
+| Shared | Shared, core |
+| Core | Core |
+
+The checker follows named re-exports, aliases and literal dynamic imports. Declared sibling packages act as shared modules. Production modules cannot import tests. Domain checks reject shared UI, platform dependencies and known framework imports. Purity beyond the checked dependencies still needs review.
+
+New Arrakit projects enforce the matrix. When adopting Arrakit in an existing project, review the warnings in `arrakit audit --json`. Use `arrakit audit --strict --json` in CI to block remaining layout warnings. Existing checks still enforce the baseline.
+
+## Features with data
+
+In a checkout run `pnpm feature:create orders --data`. The view uses a reference list with a feature-local contract. Only owner.ts accesses localStorage. Tests use an isolated memory implementation and the browser storage adapter. The browser map exercises a failed save, retry, reload and duplicate prevention. This example assumes a single tab. Keep tests under the feature's tests directory.
+
+For concurrent writers see the [planner repository](../../examples/planner/src/features/invoices/owner.ts). It opens an approved IndexedDB database on demand and checks the expected version in a write transaction. The [browser contract](../../examples/planner/contract-probe.js) exercises both adapters. Storage errors never switch a user to fake data.

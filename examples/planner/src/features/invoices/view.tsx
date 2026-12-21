@@ -5,8 +5,6 @@ import { Editor } from "./editor";
 import { statuses, type Invoice } from "./domain/invoice";
 import { pageSize } from "../settings";
 
-const initial = readInvoices();
-
 function Register({
   source,
   open,
@@ -106,7 +104,7 @@ function Register({
   );
 }
 export default function Invoices() {
-  const [source, refresh] = useState(initial);
+  const [source, refresh] = useState(readInvoices);
   const [edit, open] = useState<{ record: Invoice | undefined } | null>(null);
   const [notice, announce] = useState("");
   if (edit)

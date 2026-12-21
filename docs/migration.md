@@ -2,6 +2,12 @@
 
 Choose just the packages you need. The commands below require Arrakit 0.2.0. For a local trial, install the matching [local archives](RELEASE.md) and resolve internal dependencies from the same build. The `arrakit` executable here belongs to `@arrakit/cli`. The unscoped `arrakit` package creates a new project.
 
+## Preview the new checks
+
+The candidate CLI adds a top-level `warnings` field to the init preview and JSON audit. It lists unknown source locations and newly forbidden imports separately from baseline debt. The text audit prints these findings on stderr. Existing regressions still fail. Run `pnpm exec arrakit audit --strict --json` to enforce the new rules in CI once the report is clean. This requires the updated CLI and architecture packages together.
+
+Use `pnpm exec arrakit feature orders --data --source src` to generate a reference list with localStorage, an in-memory test adapter and Vitest contract tests in the chosen source. The host provides routing, React, Vitest with a browser-like environment and the verification runner. The generator does not edit your package manifest.
+
 ## Baseline one source tree
 
 Run from the existing repository root with `@arrakit/cli` installed as a development dependency.

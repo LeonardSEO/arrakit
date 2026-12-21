@@ -1,6 +1,6 @@
 {
   "entry": [
-    "apps/web/src/{app/main.tsx,features/*/entrypoint.ts,features/*/view.tsx}",
+    "apps/web/src/{app/main.tsx,features/*/entrypoint.ts,features/*/view.tsx,features/*/tests/*.test.ts}",
     "tooling/tests/*.{test.js,spec.ts}",
     "apps/web/vite.config.ts"
   ],

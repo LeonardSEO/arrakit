@@ -16,7 +16,7 @@ node examples/planner/check.js
 pnpm accept examples/planner/dist planner
 ```
 
-The [control registry](rules/registry.md) binds 35 requirements to code, tests, decisions and resolved settings. Changes to tests, protected paths, exceptions and policies require [independent review](decisions/0003-trust.md). Check the [dependency inventory](licenses/dependencies.json), [third-party notices](../THIRD_PARTY_NOTICES.md), skill licenses and pinned revisions. Run Gitleaks and inspect both the npm file lists and nested starter payloads.
+The [control registry](rules/registry.md) binds 37 requirements to code, tests, decisions and resolved settings. Changes to tests, protected paths, exceptions and policies require [independent review](decisions/0003-trust.md). Check the [dependency inventory](licenses/dependencies.json), [third-party notices](../THIRD_PARTY_NOTICES.md), skill licenses and pinned revisions. Run Gitleaks and inspect both the npm file lists and nested starter payloads.
 
 ## Starter distribution
 

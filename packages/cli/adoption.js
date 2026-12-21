@@ -137,12 +137,15 @@ function compatibility(root, source) {
 function inspect(root, requested) {
   const current = readProfile(root)?.profile;
   const source = selected(root, requested, current);
-  const issues = audit(root, { source, features: false });
+  const findings = audit(root, { source, features: false });
+  const advisory = (item) => ["placement", "import-matrix"].includes(item.rule);
+  const issues = findings.filter((item) => !advisory(item));
   const profile = current ?? { format, source, baseline: issues.map((e) => e.id), generatedBy };
   const known = new Set(profile.baseline);
   const active = new Set(issues.map((e) => e.id));
   return {
     profile,
+    warnings: findings.filter(advisory),
     existing: issues.filter((e) => known.has(e.id)),
     new: issues.filter((e) => !known.has(e.id)),
     stale: profile.baseline.filter((id) => !active.has(id)),

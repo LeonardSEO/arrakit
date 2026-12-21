@@ -1,10 +1,18 @@
-import { use } from "react";
+import { Suspense, use, useState } from "react";
 import { readInvoices } from "../invoices";
 import { money } from "../../shared/money";
-const initial = readInvoices();
 
 export default function Dashboard() {
-  const rows = use(initial);
+  const [source] = useState(readInvoices);
+  return (
+    <Suspense fallback={<p role="status">Reading invoices…</p>}>
+      <Summary source={source} />
+    </Suspense>
+  );
+}
+
+function Summary({ source }: { source: ReturnType<typeof readInvoices> }) {
+  const rows = use(source);
   if (!rows)
     return (
       <p role="alert">

@@ -35,6 +35,7 @@
     "cruise": "depcruise --config .dependency-cruiser.cjs apps/web/src packages/core",
     "browser:install": "playwright install chromium",
     "agents:link": "node tooling/agents.js",
+    "starter:local": "pnpm pack:local && node tooling/candidate.js",
     "smoke": "pnpm test:distribution",
     "benchmark:compare": "node tooling/evals/compare.js",
     "benchmark:report": "node tooling/evals/study.js",

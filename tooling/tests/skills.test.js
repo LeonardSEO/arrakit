@@ -49,6 +49,7 @@ test("distribution checks reject local files and unlicensed skill folders", () =
     "tooling/fixtures/example.ts",
     "packages/architecture/index.js",
     "tooling/registry.js",
+    "tooling/candidate.js",
     ".github/workflows/publish.yml",
     "src/.env.local",
     "src/.npmrc",

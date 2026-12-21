@@ -1,3 +1,6 @@
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+import { resolve } from "node:path";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, rmSync, readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -130,4 +133,73 @@ test("controlled responses cannot be omitted, repeated, or sent off-origin", () 
       ),
     /exactly once/,
   );
+});
+
+test("every source needs a layer even without imports and only allowed edges pass", (t) => {
+  const { root, put, src } = project(t);
+  generate(root, "orders", undefined, { data: true });
+  put(src + "vite-env.d.ts", '/// <reference types="vite/client" />');
+  put(src + "app/main.tsx", "import '../shared/format';import './theme.css'");
+  put(src + "shared/format.ts", "export const format=String");
+  put(src + "platform/storage.ts", "import '../shared/format'");
+  assert.deepEqual(audit(root), []);
+  put(src + "misc/unused.ts", "export {}");
+  put(src + "shared/access.ts", "export * from '../platform/storage'");
+  put(src + "features/orders/domain/model.ts", "import type {} from '../../../shared/access'");
+  put(src + "features/orders/bad.ts", "import('./tests/repository.test')");
+  const errors = audit(root);
+  assert.ok(errors.some((e) => e.rule === "placement" && e.detail.includes("misc/unused.ts")));
+  assert.ok(
+    errors.some(
+      (e) =>
+        e.rule === "import-matrix" &&
+        e.detail.includes("shared/access.ts -> apps/web/src/platform/storage.ts"),
+    ),
+  );
+  assert.ok(
+    errors.some(
+      (e) => e.rule === "import-matrix" && e.detail.includes("move reusable logic out of tests"),
+    ),
+  );
+  assert.ok(errors.some((e) => e.rule === "boundary" && e.detail.includes("domain/model.ts")));
+});
+
+test("data generation is optional and cannot overwrite a feature", (t) => {
+  const { root, src } = project(t);
+  generate(root, "about");
+  assert.ok(!existsSync(join(root, src, "features/about/owner.ts")));
+  const path = generate(root, "orders", undefined, { data: true });
+  const source = readFileSync(join(path, "owner.ts"), "utf8");
+  assert.throws(() => generate(root, "orders"), /exists/);
+  assert.equal(readFileSync(join(path, "owner.ts"), "utf8"), source);
+  assert.deepEqual(audit(root), []);
+});
+
+test("test directories are relative to the feature and aliases must resolve", (t) => {
+  const { root, src, put } = project(t);
+  generate(root, "tests");
+  put(src + "features/tests/tests/memory.ts", "export const rows=[]");
+  put(src + "features/tests/view.tsx", "import './tests/memory';import '@local/missing'");
+  put(
+    "apps/web/tsconfig.json",
+    JSON.stringify({ compilerOptions: { paths: { "@local/*": ["./src/*"] } } }),
+  );
+  const issues = audit(root);
+  assert.ok(issues.some((e) => e.detail.includes("move reusable logic out of tests")));
+  assert.ok(issues.some((e) => e.detail.includes("resolve configured alias")));
+});
+
+test("data generators race without leaving half a feature", async (t) => {
+  const { root, src } = project(t);
+  const create = (id) =>
+    promisify(execFile)(
+      process.execPath,
+      [resolve("packages/cli/index.js"), "feature", id, "--data"],
+      { cwd: root },
+    );
+  const results = await Promise.allSettled([create("orders"), create("orders"), create("stock")]);
+  assert.equal(results.filter((r) => r.status === "fulfilled").length, 2);
+  assert.deepEqual(audit(root), []);
+  for (const id of ["orders", "stock"])
+    assert.ok(existsSync(join(root, src, "features", id, "tests/repository.test.ts")));
 });

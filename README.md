@@ -42,6 +42,20 @@ node packages/create-arrakit/index.js ../my-app
 
 This creates one private application with its own lockfile and the published Arrakit packages. It includes the quality checks, agent skills and a short project guide. The planner, package sources, release tooling and benchmark data stay in this repository.
 
+### Preview the new architecture and data generator
+
+The source checkout includes stricter module placement and an optional data feature. The regular starter still pins the published 0.2.0 packages. To test the candidate locally, run these commands from a checkout with dependencies installed.
+
+```sh
+pnpm starter:local ../preview-app
+cd ../preview-app
+pnpm feature:create orders --data
+pnpm check
+pnpm verify:feature orders
+```
+
+This preview uses relative links to the local package archives. Keep the checkout and archives in place. Use a fresh preview after repacking. For an ordinary page, omit `--data`. See [storage and import rules](docs/architecture/README.md#allowed-imports).
+
 ## Try the independent check
 
 In a checkout of the [v0.2.0 source](https://github.com/LeonardSEO/arrakit/tree/v0.2.0), run the browser-only [invoice planner](https://github.com/LeonardSEO/arrakit/tree/main/examples/planner) against a [reviewed acceptance contract](https://github.com/LeonardSEO/arrakit/blob/main/docs/decisions/0003-trust.md). Install workspace dependencies and Chromium first.

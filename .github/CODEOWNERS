@@ -23,3 +23,7 @@
 /.arrakit.json @LeonardSEO
 **/baselines/ @LeonardSEO
 /examples/planner/check.js @LeonardSEO
+/examples/planner/recovery.js @LeonardSEO
+/examples/planner/contracts.js @LeonardSEO
+/examples/planner/contract-probe.js @LeonardSEO
+/examples/planner/src/features/invoices/tests/ @LeonardSEO

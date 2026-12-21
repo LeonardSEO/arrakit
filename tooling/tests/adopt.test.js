@@ -160,3 +160,42 @@ test("legacy profiles still work without granting deletion rights", (t) => {
   assert.match(cli(2, "rollback").error, /legacy/);
   assert.ok(existsSync(join(root, ".arrakit.json")));
 });
+
+test("new layout findings are advisory until strict audit, existing controls still block", (t) => {
+  const { root, put, cli } = fixture(t);
+  put("src/misc/x.ts", "export {}");
+  put("src/platform/x.ts", "export {}");
+  put("src/shared/a.ts", "import '../platform/x'");
+  assert.deepEqual(
+    cli(0, "init", "--dry-run")
+      .warnings.map((e) => e.rule)
+      .sort(),
+    ["import-matrix", "placement"],
+  );
+  cli(0, "init", "--apply");
+  assert.equal(cli(0, "audit", "--json").warnings.length, 2);
+  cli(1, "audit", "--strict", "--json");
+  put("src/main.tsx", "export const title = 'app'");
+  put("src/shared/old.ts", "import '../main'");
+  assert.equal(cli(0, "audit", "--json").warnings.length, 3);
+  const result = spawnSync(
+    process.execPath,
+    [resolve("packages/cli/index.js"), "feature", "orders", "--source", "src", "--data"],
+    { cwd: root },
+  );
+  assert.equal(result.status, 0);
+  assert.ok(existsSync(join(root, "src/features/orders/tests/repository.test.ts")));
+  put("src/shared/b.ts", "localStorage.clear()");
+  assert.equal(cli(1, "audit", "--json").new[0].rule, "single-writer");
+});
+
+test("legacy feature spelling cannot relax domain boundaries", (t) => {
+  const { put, cli } = fixture(t);
+  put("src/features/Sales/domain/model.ts", "export {}");
+  put("src/features/Sales/ui.ts", "export {}");
+  cli(0, "init", "--apply");
+  put("src/features/Sales/domain/model.ts", "import 'react'; import '../ui'");
+  const report = cli(1, "audit", "--json");
+  assert.ok(report.warnings.some((item) => item.rule === "placement"));
+  assert.deepEqual(report.new.map((item) => item.rule).sort(), ["boundary", "domain"]);
+});

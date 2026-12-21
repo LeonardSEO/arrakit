@@ -1,3 +1,4 @@
+import { candidate } from "./candidate.js";
 import { execFileSync } from "node:child_process";
 import {
   mkdtempSync,
@@ -170,6 +171,7 @@ try {
   }
   run(node, [join(project, "node_modules/@arrakit/cli/index.js"), "audit"], existing);
   assert.equal(readFileSync(join(existing, "src/existing.ts"), "utf8"), "export const answer = 42");
+  candidate(join(root, "starter-app"), version);
   console.log("Verified packed project and additive adoption");
 } finally {
   rmSync(root, { recursive: true, force: true });

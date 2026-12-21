@@ -238,5 +238,65 @@
     "testAnchor": "rollback binds",
     "status": "implemented",
     "limitations": "A matching digest alone cannot prove authorship or prevent concurrent filesystem changes."
+  },
+  {
+    "id": "architecture/placement",
+    "category": "architecture",
+    "description": "Classify each supported source file, including files with no imports.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/architecture/README.md#allowed-imports"
+    },
+    "enforcement": "architecture",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Move the file under app, a named feature, platform or shared."
+    ],
+    "bad": "src/misc/format.ts",
+    "good": "src/shared/format.ts",
+    "test": "tooling/tests/architecture.test.js",
+    "status": "implemented",
+    "title": "Known source layers",
+    "failureMode": "An orphan module has no ownership policy.",
+    "rationale": "Every module needs an owner before import checks run.",
+    "limitations": "The adoption CLI warns until --strict is selected. Runtime reflection is outside the graph.",
+    "implementation": "packages/architecture/index.js",
+    "symbol": "placement",
+    "testAnchor": "every source needs a layer",
+    "confidence": "local-decision"
+  },
+  {
+    "id": "architecture/import-matrix",
+    "category": "architecture",
+    "description": "Allow only declared layer relationships and isolate test helpers.",
+    "severity": "error",
+    "origin": "original",
+    "source": {
+      "url": "docs/architecture/README.md#allowed-imports"
+    },
+    "enforcement": "architecture",
+    "scope": [
+      "apps/web/src/**"
+    ],
+    "exceptions": [],
+    "alternatives": [
+      "Move composition upwards and keep test helpers out of production imports."
+    ],
+    "bad": "shared/format.ts → platform/io.ts",
+    "good": "platform/io.ts → shared/format.ts",
+    "test": "tooling/tests/architecture.test.js",
+    "status": "implemented",
+    "title": "Explicit layer imports",
+    "failureMode": "Shared code acquires infrastructure dependencies.",
+    "rationale": "An explicit matrix makes changes to allowed directions reviewable.",
+    "limitations": "The adoption CLI warns until --strict is selected. Runtime reflection is outside the graph.",
+    "implementation": "packages/architecture/index.js",
+    "symbol": "import-matrix",
+    "testAnchor": "every source needs a layer",
+    "confidence": "local-decision"
   }
 ]

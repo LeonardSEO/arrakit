@@ -140,6 +140,34 @@ Bind profile removal to a reviewed digest. Rollback removes unrelated local edit
 - **Limits** A matching digest alone cannot prove authorship or prevent concurrent filesystem changes.
 - [original · local-decision](../../docs/migration.md#undo-the-profile-change) · [Implementation](../../packages/cli/adoption.js) · [Test](../../tooling/tests/adopt.test.js)
 
+## Known source layers
+
+`architecture/placement` · implemented · architecture · error
+
+Classify each supported source file, including files with no imports. An orphan module has no ownership policy. Every module needs an owner before import checks run.
+
+- **Scope** `apps/web/src/**`
+- **Exceptions** None
+- **Avoid** `src/misc/format.ts`
+- **Prefer** `src/shared/format.ts`
+- **Repair** Move the file under app, a named feature, platform or shared.
+- **Limits** The adoption CLI warns until --strict is selected. Runtime reflection is outside the graph.
+- [original · local-decision](../../docs/architecture/README.md#allowed-imports) · [Implementation](../../packages/architecture/index.js) · [Test](../../tooling/tests/architecture.test.js)
+
+## Explicit layer imports
+
+`architecture/import-matrix` · implemented · architecture · error
+
+Allow only declared layer relationships and isolate test helpers. Shared code acquires infrastructure dependencies. An explicit matrix makes changes to allowed directions reviewable.
+
+- **Scope** `apps/web/src/**`
+- **Exceptions** None
+- **Avoid** `shared/format.ts → platform/io.ts`
+- **Prefer** `platform/io.ts → shared/format.ts`
+- **Repair** Move composition upwards and keep test helpers out of production imports.
+- **Limits** The adoption CLI warns until --strict is selected. Runtime reflection is outside the graph.
+- [original · local-decision](../../docs/architecture/README.md#allowed-imports) · [Implementation](../../packages/architecture/index.js) · [Test](../../tooling/tests/architecture.test.js)
+
 ## Reviewed synchronization
 
 `react/no-direct-use-effect` · implemented · eslint · error

@@ -1,11 +1,16 @@
 import { customers } from "../customers";
 import { products } from "../products";
-import { invoice, valid, total, type Draft, type Invoice } from "./domain/invoice";
+import { invoice, total, type Invoice } from "./domain/invoice";
+import { invoices, type Change, type Result } from "./data/contract";
 
-type Change =
-  | { kind: "save"; draft: Draft; previous: Invoice | undefined }
-  | { kind: "delete"; previous: Invoice };
-type Result = "saved" | "conflict" | "duplicate";
+let connection: Promise<IDBDatabase> | undefined;
+function database() {
+  connection ??= open().catch((error: unknown) => {
+    connection = undefined;
+    throw error;
+  });
+  return connection;
+}
 function open() {
   return new Promise<IDBDatabase>((resolve, reject) => {
     const request = indexedDB.open("arrakit-planner", 1);
@@ -34,32 +39,30 @@ function open() {
     };
     request.onerror = () => reject(Error("Could not open database"));
     request.onsuccess = () => {
-      request.result.onversionchange = () => request.result.close();
+      request.result.onversionchange = () => {
+        connection = undefined;
+        request.result.close();
+      };
       resolve(request.result);
     };
   });
 }
-const database = open();
-export async function readInvoices() {
-  try {
-    const db = await database;
-    return await new Promise<readonly Invoice[]>((resolve, reject) => {
-      const tx = db.transaction("invoices", "readonly");
-      const read = tx.objectStore("invoices").getAll();
-      tx.onabort = () => reject(Error("Read failed"));
-      tx.oncomplete = () => {
-        const rows: unknown[] = read.result;
-        if (rows.every(invoice)) resolve(rows.toReversed());
-        else reject(Error("Invalid data"));
-      };
-    });
-  } catch {
-    return null;
-  }
+async function read() {
+  const db = await database();
+  return await new Promise<readonly Invoice[]>((resolve, reject) => {
+    const tx = db.transaction("invoices", "readonly");
+    const read = tx.objectStore("invoices").getAll();
+    tx.onabort = () => reject(Error("Read failed"));
+    tx.oncomplete = () => {
+      const rows: unknown[] = read.result;
+      if (rows.every(invoice)) resolve(rows.toReversed());
+      else reject(Error("Invalid data"));
+    };
+  });
 }
-export async function change(command: Change) {
-  if (command.kind === "save" && !valid(command.draft)) throw Error("Invalid invoice");
-  const db = await database;
+
+async function writeInvoice(command: Change) {
+  const db = await database();
   return new Promise<Result>((resolve, reject) => {
     const tx = db.transaction("invoices", "readwrite");
     const store = tx.objectStore("invoices");
@@ -91,3 +94,5 @@ export async function change(command: Change) {
     }
   });
 }
+
+export const { readInvoices, change } = invoices({ read, write: writeInvoice });
