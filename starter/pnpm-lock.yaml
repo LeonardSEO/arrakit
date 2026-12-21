@@ -109,39 +109,39 @@ importers:
 packages:
 
   '@arrakit/architecture@0.3.0':
-    resolution: {integrity: sha512-xUx60vMjGo1WIeiTdPxScSBSw0yaNynyS7DxZtDf4naqLr62SRKe5kk5k0kIEQ09RTjApjB5aWv42itq+V5sJA==}
+    resolution: {integrity: sha512-TkjWcs+oH0lR3WsmYdHTDAY+IXJyjI7EaySBkRUHLIHl1SzAqCzegijSMRcXvPR89pWyCUGv8RizRnHjWzuzwg==}
     engines: {node: '>=22.22.0'}
     hasBin: true
 
   '@arrakit/cli@0.3.0':
-    resolution: {integrity: sha512-GzXYUkMB4+N1tO3oGOiLm+pAkSaq3OpDLW+ehXl6MIafzixX6KMXaMqvMbF7zCqPVC2y+b9Imy27Mun8r5ph4A==}
+    resolution: {integrity: sha512-TXpGOQKKFG6wlt2UCHuJn57PRnBuyjSqh00eWAextCmcE/y5aBSnZWS7udgmZiZ42v6STUDBm1NZJCkLERdSJQ==}
     engines: {node: '>=22.22.0'}
     hasBin: true
 
   '@arrakit/core@0.3.0':
-    resolution: {integrity: sha512-k+PXdQepolddNsK2mcoJp48g8uuyRCha6KC2g4L+5TJsKOyQgbAsPLnQ5BHBizIk+GK0ph8AUP1juJufAbvcLg==}
+    resolution: {integrity: sha512-IJT5eB2Ppwtdgh4jdhD7NWqyytv2tVC3qzxlq0AbVj4YNegpQ9wFhqrbETAwXJZ+hH0FHOgucelFgIsl9KAodQ==}
     engines: {node: '>=22.22.0'}
 
   '@arrakit/eslint-config@0.3.0':
-    resolution: {integrity: sha512-+St2EqgyTv/tSOrrq63JRpeM/pJvh4g/dv/7dvm/tgRUBgLAHpgKieUD2LctBbk7Y6qphLq4Ub1ZSzcfSiTQAg==}
+    resolution: {integrity: sha512-kfMWiGfbY1xFLYBpKEAFKs1MkTGpIYGUj6Esa2QmAha/3XZTFqkc8t9oeCsphyd/0fkfHk2LahNQ+ihctOfDqA==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       eslint: ^10.0.0
       typescript: ^5.9.3
 
   '@arrakit/eslint-plugin@0.3.0':
-    resolution: {integrity: sha512-vOR47U5jxrHBMx5gfyaGz+jdYIH11Pm1v/JygIR+5P7sznAET8RpI0Ja8VmnaB6cF9jBBxsAj9hM0LNSnFhnuA==}
+    resolution: {integrity: sha512-CYz0eLivPkMyKo9/tsHfuJbtekbbMZ7S41Kjbhb+GOcQ24WtzPA9sE3vJoYjACNGEIZB0N6OVyKoeoFclpt5eg==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       eslint: ^10.0.0
       typescript: ^5.9.3
 
   '@arrakit/typescript-config@0.3.0':
-    resolution: {integrity: sha512-XqqmoD/U/dvMO5cCfO9Ju9K3Izf3O9PWtF8fBK3ZVIAiJQQj9BlhjpQqi9Gr3AJm0XmkLJB2X9RTbgrOBFjiFg==}
+    resolution: {integrity: sha512-9M2VMqHgOwgTx4edrpbY3gBFErCziKxld84yw/r1gcPrInYa7zWeqMhRe3u6IwKke2YGdMcfSsdssA7wM2zCpw==}
     engines: {node: '>=22.22.0'}
 
   '@arrakit/verify@0.3.0':
-    resolution: {integrity: sha512-+bIq/dHKQ2t5oe6vexfO0v2lnHkN1O4Qgaqs0dECsOsU4h08TvLDetevvOgW2Jpk00ueQ0x0C1laETweP2KHlg==}
+    resolution: {integrity: sha512-LmpvBHq9yDbonV2ypUgX5ldX9dVkrn1mWsdQTr5MEQxs7x7Olw2qrVPRoSGofVyNIAZDSkBm2RrTNEyQXmV08Q==}
     engines: {node: '>=22.22.0'}
     hasBin: true
     peerDependencies:
