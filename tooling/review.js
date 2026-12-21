@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const controls =
-  /^(?:\.arrakit\.json|\.github\/|\.agents\/|packages\/|acceptance\/|tooling\/|research\/(?:rules\/|regressions\.)|(?:apps\/web\/)?(?:tsconfig|vite\.config|package)\.|arrakit\.adapters|eslint\.config|\.dependency-cruiser|vitest\.config|knip\.|lefthook\.|pnpm-|stryker\.|apps\/web\/src\/(?:platform\/|app\/main\.)|examples\/planner\/(?:check|recovery|eslint\.config|tsconfig|vite\.config)\.|skills-lock\.|AGENTS\.md)/;
+  /^(?:\.arrakit\.json|\.github\/|\.agents\/|packages\/|acceptance\/|tooling\/|starter\/|benchmarks\/|(?:apps\/web\/)?(?:tsconfig|vite\.config|package)\.|arrakit\.adapters|eslint\.config|\.dependency-cruiser|vitest\.config|knip\.|lefthook\.|pnpm-|stryker\.|apps\/web\/src\/(?:platform\/|app\/main\.)|examples\/planner\/(?:check|recovery|eslint\.config|tsconfig|vite\.config)\.|skills-lock\.|AGENTS\.md)/;
 export function protectedPath(path) {
   return (
     controls.test(path) ||

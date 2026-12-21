@@ -108,7 +108,7 @@ test("a private dependency fails without instructions and a public command repai
 });
 
 test("every distributed skill has a current discovery and attribution audit", () => {
-  const report = JSON.parse(readFileSync("research/agent-audit.json", "utf8"));
+  const report = JSON.parse(readFileSync("tooling/policy/agent-audit.json", "utf8"));
   assert.deepEqual(agentAudit(), report);
   assert.deepEqual(report.unresolvedRelativeLinks, []);
   assert.equal(report.records.filter((row) => row.spdx === "review-needed").length, 0);

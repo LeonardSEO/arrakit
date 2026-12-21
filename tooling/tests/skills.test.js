@@ -41,6 +41,15 @@ test("local-only additions never enter the distribution", () => {
 test("distribution checks reject local files and unlicensed skill folders", () => {
   for (const name of [
     "artifacts/run.json",
+    "research/findings.md",
+    "package/Research/sources.json",
+    "docs/audit/baseline.md",
+    "benchmarks/results/run.json",
+    "tooling/evals/README.md",
+    "tooling/fixtures/example.ts",
+    "packages/architecture/index.js",
+    "tooling/registry.js",
+    ".github/workflows/publish.yml",
     "src/.env.local",
     "src/.npmrc",
     ".git/config",

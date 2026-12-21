@@ -42,7 +42,11 @@ async function policies() {
       rows.set(name, row);
     }
   }
-  const { compilerOptions } = read("packages/typescript-config/base.json");
+  const { compilerOptions } = read(
+    existsSync("packages/typescript-config/base.json")
+      ? "packages/typescript-config/base.json"
+      : new URL(import.meta.resolve("@arrakit/typescript-config")),
+  );
   const effective = ts.getParsedCommandLineOfConfigFile(
     "apps/web/tsconfig.json",
     {},
@@ -73,12 +77,12 @@ async function policies() {
     controls: [...rows.values()].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)),
   };
 }
-const path = "research/rules/effective.json";
+const path = "tooling/policy/rules/effective.json";
 const policy = await policies();
 const contents = JSON.stringify(policy, null, 2) + "\n";
 if (process.argv.includes("--write")) writeFileSync(path, contents);
 else if (readFileSync(path, "utf8") !== contents)
   throw Error(
-    "Resolved controls changed. Inspect the diff after pnpm research:catalog and request independent review.",
+    "Resolved controls changed. Inspect the diff after pnpm controls:update and request independent review.",
   );
 console.log(policy.controls.length, "effective rules and compiler options");

@@ -32,6 +32,16 @@ npx create-arrakit@latest my-app && cd my-app && pnpm dev
 
 Use a shell with `&&` (including PowerShell 7). If the directory exists, pick an unused name and run the entire chain again. This avoids starting a different app after a failed scaffold. Open the URL Vite prints. The home page is deliberately empty. You choose the first feature.
 
+### Try the lean starter from main
+
+The npm release above still uses the 0.2.0 workspace layout. For the new application-only layout, clone this repository and run the generator from its root.
+
+```sh
+node packages/create-arrakit/index.js ../my-app
+```
+
+This creates one private application with its own lockfile and the published Arrakit packages. It includes the quality checks, agent skills and a short project guide. The planner, package sources, release tooling and benchmark data stay in this repository.
+
 ## Try the independent check
 
 In a checkout of the [v0.2.0 source](https://github.com/LeonardSEO/arrakit/tree/v0.2.0), run the browser-only [invoice planner](https://github.com/LeonardSEO/arrakit/tree/main/examples/planner) against a [reviewed acceptance contract](https://github.com/LeonardSEO/arrakit/blob/main/docs/decisions/0003-trust.md). Install workspace dependencies and Chromium first.
@@ -58,7 +68,7 @@ This recording comes from <code>pnpm verify:evidence --feature invoices</code> i
 
 The [verification map](https://github.com/LeonardSEO/arrakit/blob/main/tooling/fixtures/invoices/verification.json) describes the clicks, expected messages and stored value. Playwright runs the scenario at **390 and 1280 pixels**.
 
-Run the included examples without adding any of them to your app. Install FFmpeg on your PATH for MP4 output.
+Run the examples from a source checkout. They stay outside your application. Install FFmpeg on your PATH for MP4 output.
 
 ```sh
 pnpm browser:install
@@ -88,7 +98,7 @@ Look in `artifacts/verification/` for the screenshots, video, trace, assertions 
 | Review an agent's work | Set up browser checks and reporting | Run the feature map and inspect a trace or recording |
 | Start small | Use the default starter files | Start with an empty app and the full set of checks |
 
-The extra checks take time. In the [local comparison](https://github.com/LeonardSEO/arrakit/blob/main/tooling/evals/README.md), Arrakit caught all ten seeded violations and the reference configuration caught two. Eight cases targeted Arrakit policies. This measures rule coverage on a selected sample. Agent productivity remains unmeasured.
+The extra checks take time. In the [local comparison](https://github.com/LeonardSEO/arrakit/blob/main/benchmarks/README.md), Arrakit caught all ten seeded violations and the reference configuration caught two. Eight cases targeted Arrakit policies. This measures rule coverage on a selected sample. Agent productivity remains unmeasured.
 
 ## Build your first feature
 
@@ -108,7 +118,7 @@ The generator writes three files under `apps/web/src/features/orders/`. Open `/o
 
 Add domain logic, an API client or a storage owner when the feature needs one. See the [dashboard race condition](https://github.com/LeonardSEO/arrakit/tree/main/tooling/fixtures/dashboard) for a test that deliberately delivers the oldest response last.
 
-## Commands
+## Application commands
 
 | Command | What it does |
 | --- | --- |
@@ -122,11 +132,10 @@ Add domain logic, an API client or a storage owner when the feature needs one. S
 | `pnpm verify` | Run the production app and every discovered map in Chromium |
 | `pnpm verify:feature <slug>` | Run one feature at both widths |
 | `pnpm verify:evidence` | Add screenshots, trace and video to the reports |
-| `pnpm demo` | Exercise invoices, settings and dashboard in an isolated copy |
-| `pnpm smoke` | Pack, install offline, create a feature and check intentional violations |
+| `pnpm controls:update` | Refresh the effective configuration for independent review |
 
 <details>
-<summary>Maintenance and evaluation commands</summary>
+<summary>Maintainer commands in the source checkout</summary>
 
 | Command | Scope |
 | --- | --- |
@@ -138,12 +147,14 @@ Add domain logic, an API client or a storage owner when the feature needs one. S
 | `pnpm benchmark` | Exercise concurrent generators and prepare the agent study schedule |
 | `pnpm benchmark:compare` | Compare static controls on identical source batches |
 | `pnpm benchmark:report results.json` | Validate paired agent measurements |
-| `pnpm research:catalog` | Regenerate the effective TypeScript and ESLint inventory |
-| `pnpm research:extract` | Rebuild the pstack candidate index |
+| `pnpm maintainer:check` | Check application quality, policy links, skill coverage and benchmark records |
+| `pnpm test:packages` | Run package and tooling tests |
+| `pnpm demo` | Exercise invoices, settings and dashboard in an isolated copy |
+| `pnpm test:distribution` or `pnpm smoke` | Pack both starters and check a clean consumer, including intentional violations |
 
 </details>
 
-See [rules and fixes](https://github.com/LeonardSEO/arrakit/blob/main/docs/rules/registry.md), [browser evidence](https://github.com/LeonardSEO/arrakit/blob/main/docs/verification.md), [agent compatibility](https://github.com/LeonardSEO/arrakit/blob/main/docs/agents.md) and [evaluation methods](https://github.com/LeonardSEO/arrakit/blob/main/tooling/evals/README.md).
+See [rules and fixes](https://github.com/LeonardSEO/arrakit/blob/main/docs/rules/registry.md), [browser evidence](https://github.com/LeonardSEO/arrakit/blob/main/docs/verification.md), [agent compatibility](https://github.com/LeonardSEO/arrakit/blob/main/docs/agents.md) and [evaluation methods](https://github.com/LeonardSEO/arrakit/blob/main/benchmarks/README.md).
 
 ## FAQ
 
@@ -181,7 +192,11 @@ It covers the configured rules and the behavior you described. Chromium runs aut
 
 ## Contributing
 
-Start with a reproducible failure. For a new rule, include a case it must reject and one it must allow. Read the [contribution guide](https://github.com/LeonardSEO/arrakit/blob/main/CONTRIBUTING.md) and [release checklist](https://github.com/LeonardSEO/arrakit/blob/main/docs/RELEASE.md). The [research notes](https://github.com/LeonardSEO/arrakit/blob/main/research/findings.md) distinguish Lauren Tan's public work on Dune from Arrakit's own decisions.
+Start with a reproducible failure. For a new rule, include a case it must reject and one it must allow. Read the [contribution guide](https://github.com/LeonardSEO/arrakit/blob/main/CONTRIBUTING.md) and [release checklist](https://github.com/LeonardSEO/arrakit/blob/main/docs/RELEASE.md).
+
+## Acknowledgements
+
+Lauren Tan’s work on agent-friendly architecture and verification informed Arrakit’s design. We thank the maintainers of the tools and skills credited in our [third-party notices](https://github.com/LeonardSEO/arrakit/blob/main/THIRD_PARTY_NOTICES.md).
 
 ## License
 

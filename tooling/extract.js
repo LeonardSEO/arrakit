@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 const lock = JSON.parse(readFileSync("skills-lock.json", "utf8"));
 const order = [
   "architecture",
@@ -20,7 +20,7 @@ const routes = [
   [/formal|statechart|tla\+|lean4/i, 6],
 ];
 const records = [];
-const principles = JSON.parse(readFileSync("research/sources/pstack/principles.json", "utf8"));
+const { principles } = JSON.parse(readFileSync("tooling/policy/skill-coverage.json", "utf8"));
 const decisions = new Map();
 for (const item of principles) {
   const path = ".agents/skills/" + item.skill + "/SKILL.md";
@@ -69,10 +69,4 @@ for (const path of Object.keys(lock.files).filter((p) => p.endsWith(".md"))) {
   if (review && position !== review.bodyLines.length)
     throw Error("Reconcile principle references in " + path);
 }
-const target = "research/sources/pstack/instructions.jsonl";
-const contents = records.join("\n") + "\n";
-if (process.argv.includes("--check")) {
-  if (contents !== readFileSync(target, "utf8"))
-    throw Error("Rebuild and review the source index with pnpm research:extract");
-} else writeFileSync(target, contents);
-console.log(records.length, "candidate lines. Resolve against skills-lock.json before review.");
+export const index = records.join("\n") + "\n";

@@ -19,7 +19,7 @@
   "ignorePatterns": [
     ".agents/**",
     "artifacts/**",
-    "research/**",
+    "benchmarks/**",
     ".claude",
     ".opencode",
     ".claude/**",

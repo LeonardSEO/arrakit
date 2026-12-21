@@ -2,14 +2,12 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 
-const directory = "research/sources/pstack/";
+import { index } from "./extract.js";
 const read = (file) => readFileSync(file, "utf8");
 const digest = (data) => createHash("sha256").update(data).digest("hex");
 const lock = JSON.parse(read("skills-lock.json"));
-const index = read(directory + "instructions.jsonl");
-const principles = JSON.parse(read(directory + "principles.json"));
-const review = JSON.parse(read(directory + "review.json"));
-
+const review = JSON.parse(read("tooling/policy/skill-coverage.json"));
+const { principles } = review;
 const layers = new Set([
   "architecture",
   "types",
@@ -38,8 +36,8 @@ function audit({ commit, treeSHA256, indexSHA256, requirements }) {
   assert.equal(indexSHA256, digest(index), "Reconcile the candidate index");
   const covered = new Set(original);
   const ids = new Set();
-  for (const { id, requirement, layer, sources, target } of requirements) {
-    assert.ok(id && !ids.has(id) && requirement.trim(), "Missing or duplicate decision " + id);
+  for (const { id, layer, sources, target } of requirements) {
+    assert.ok(id && !ids.has(id), "Missing or duplicate binding " + id);
     ids.add(id);
     assert.ok(layers.has(layer), "Unknown layer for " + id);
     assert.ok(["optional", "excluded", "skill"].includes(target) || existsSync(target), id);
@@ -68,7 +66,7 @@ if (process.argv.includes("--self-test")) {
   assert.throws(() => audit({ ...review, requirements: [] }), /Outstanding pstack document/);
   assert.throws(
     () => audit({ ...review, requirements: [...review.requirements, review.requirements[0]] }),
-    /duplicate decision/,
+    /duplicate binding/,
   );
 }
 

@@ -17,7 +17,7 @@ function signature(expression) {
   return "";
 }
 export function cases(file, source) {
-  if (file === "research/rules/verification.json")
+  if (file === "tooling/policy/rules/verification.json")
     return JSON.parse(source)
       .map((rule) => rule.id)
       .sort();
@@ -101,11 +101,18 @@ export function reviewDiff(base, root = process.cwd()) {
     .split("\0")
     .filter(Boolean);
   const lost = [];
+  const registry = "tooling/policy/rules/verification.json";
   for (const file of paths) {
     if (!testFile.test(file) && !file.endsWith("/verification.json")) continue;
     const previous = git("ls-tree", "-z", ancestor, "--", file);
     if (!previous) continue;
     if (!git("ls-tree", "-z", "HEAD", "--", file)) {
+      if (
+        file === "research/rules/verification.json" &&
+        git("ls-tree", "-z", "HEAD", "--", registry) &&
+        git("rev-parse", ancestor + ":" + file) === git("rev-parse", "HEAD:" + registry)
+      )
+        continue;
       lost.push(file);
       continue;
     }

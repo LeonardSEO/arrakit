@@ -1,6 +1,6 @@
 # 0002 · Verify control coverage
 
-This records the original implementation. [Updated controls](../audit/enforcement-coverage.md) now check the exported component and compiler diagnostics. [Independent evaluation](0003-trust.md) adds ordered contracts and review.
+Production builds check the exported component and compiler diagnostics. [Independent evaluation](0003-trust.md) adds ordered contracts and review.
 
 ## Scope
 

@@ -12,6 +12,7 @@ import {
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import assert from "node:assert/strict";
+import { assertDistributable, collect } from "./distribution.js";
 const root = mkdtempSync(join(tmpdir(), "arrakit-release-"));
 const shell = process.platform === "win32";
 const node = process.execPath;
@@ -37,16 +38,49 @@ try {
   assert.equal(manifest.bin.arrakit, "./index.js");
   assert.equal(manifest.private, false);
   run(node, [create, "new-app", "--no-install"], root);
+  const expected = collect(false);
+  for (const dir of [project, join(root, "starter-app")]) {
+    const actual = readdirSync(dir, { recursive: true, withFileTypes: true })
+      .filter((entry) => !entry.isDirectory())
+      .map((entry) =>
+        join(entry.parentPath, entry.name)
+          .slice(dir.length + 1)
+          .replaceAll("\\", "/"),
+      );
+    assert.deepEqual(actual.sort(), expected.map(([name]) => name).sort());
+    for (const [name, bytes] of expected) {
+      assertDistributable(name);
+      assert.equal(readFileSync(join(dir, name), "base64"), bytes, name);
+    }
+    const manifest = JSON.parse(readFileSync(join(dir, "package.json")));
+    for (const key of [
+      "demo",
+      "pack:local",
+      "smoke",
+      "benchmark",
+      "test:packages",
+      "test:distribution",
+      "maintainer:check",
+    ])
+      assert.ok(!Object.hasOwn(manifest.scripts, key), key);
+  }
+  assert.deepEqual(readdirSync(join(project, "tooling/policy")), ["rules"]);
+  assert.deepEqual(readdirSync(join(project, "tooling/policy/rules")), ["effective.json"]);
   for (const file of [
-    "package.json",
-    "pnpm-lock.yaml",
-    "apps/web/src/app/main.tsx",
-    "skills-lock.json",
+    "AGENTS.md",
+    "README.md",
+    "docs/architecture/README.md",
+    "docs/verification.md",
   ]) {
-    assert.deepEqual(
-      readFileSync(join(root, "starter-app", file)),
-      readFileSync(join(project, file)),
-    );
+    for (const [, target] of readFileSync(join(project, file), "utf8").matchAll(
+      /\]\(([^)#]+)(?:#[^)]*)?\)/g,
+    )) {
+      if (!target.startsWith("https://"))
+        assert.ok(
+          existsSync(resolve(project, file, "..", target)),
+          file + " links to missing " + target,
+        );
+    }
   }
   assert.deepEqual(readdirSync(join(project, "apps/web/src/features")), [".gitkeep"]);
   assert.ok(!existsSync(join(project, ".git")));
@@ -56,6 +90,7 @@ try {
     JSON.parse(readFileSync(join(project, ".github/control-reviewers.json"), "utf8")),
     [],
   );
+  pnpm("fetch", "--frozen-lockfile");
   pnpm("install", "--offline", "--frozen-lockfile");
   pnpm("check");
   pnpm("build");
@@ -69,6 +104,7 @@ try {
   pnpm("check");
   pnpm("build");
   const probe = join(project, "apps/web/src/features/orders/probe.ts");
+  mkdirSync(join(project, "packages"));
   const bridge = join(project, "packages/bridge.ts");
   const reject = (args, expected) => {
     try {
@@ -130,9 +166,9 @@ try {
   writeFileSync(join(existing, "src/existing.ts"), "export const answer = 42");
   for (let i = 0; i < 2; i++) {
     run(node, [skills, "--apply"], existing);
-    run(node, [join(project, "packages/cli/index.js"), "init", "--apply"], existing);
+    run(node, [join(project, "node_modules/@arrakit/cli/index.js"), "init", "--apply"], existing);
   }
-  run(node, [join(project, "packages/cli/index.js"), "audit"], existing);
+  run(node, [join(project, "node_modules/@arrakit/cli/index.js"), "audit"], existing);
   assert.equal(readFileSync(join(existing, "src/existing.ts"), "utf8"), "export const answer = 42");
   console.log("Verified packed project and additive adoption");
 } finally {

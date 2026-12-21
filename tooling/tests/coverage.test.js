@@ -30,7 +30,7 @@ test("real modifiers, aliases and options fail while example strings pass", () =
   ]);
 });
 test("the verification registry tracks rule IDs while feature maps require steps", () => {
-  const file = "research/rules/verification.json";
+  const file = "tooling/policy/rules/verification.json";
   const rules = JSON.stringify([{ id: "verification/b" }, { id: "verification/a" }]);
   const edited = JSON.stringify([
     { id: "verification/a", title: "Updated" },

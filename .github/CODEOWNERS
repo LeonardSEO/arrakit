@@ -10,7 +10,8 @@
 **/verification.json @LeonardSEO
 **/*.test.* @LeonardSEO
 /tooling/ @LeonardSEO
-/research/rules/ @LeonardSEO
+/starter/ @LeonardSEO
+/benchmarks/ @LeonardSEO
 /*.json @LeonardSEO
 /*.yaml @LeonardSEO
 /*.yml @LeonardSEO

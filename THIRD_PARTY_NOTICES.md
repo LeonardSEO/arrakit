@@ -4,9 +4,7 @@ The original pstack 0.15.51 content in .agents is from [cursor/plugins](https://
 
 The additional thermo-nuclear-code-quality-review skill comes from [Cursor Team Kit](https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/cursor-team-kit), MIT © 2026 Cursor. See [.agents/LICENSE-cursor-team-kit](.agents/LICENSE-cursor-team-kit). No Codex port modifications are bundled. Retain the accompanying notices when redistributing. The included skills are source material, not authorizations to act.
 
-Research links and rule identifiers refer to third-party work. No implementation from the six comparison projects is vendored.
-
-See [the development dependency inventory](research/dependency-licenses.json) for locally resolved package metadata. Packages remain under their respective licenses. The distribution includes the workspace manifests and lockfile. Installed node_modules, browser binaries, FFmpeg and Gitleaks are excluded.
+See [the development dependency inventory](docs/licenses/dependencies.json) for locally resolved package metadata. Packages remain under their respective licenses. The starter includes a separate lockfile for the application. Refer to the installed package licenses for its resolved versions. Installed node_modules, browser binaries, FFmpeg and Gitleaks are excluded.
 
 ## Additional skill sources
 

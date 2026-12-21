@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=352s",
+    "documentation": "docs/rules/no-direct-use-effect.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=500s",
+    "documentation": "docs/rules/no-product-comments.md"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=580s",
+    "documentation": "docs/verification.md"
+  }
+]

@@ -1,6 +1,6 @@
 # 0001 · Minimal web application, enforceable boundaries
 
-Local implementation decision for Arrakit. Dune is internal. These choices describe our design and its costs. [Evidence index](../../research/findings.md).
+Arrakit enforces feature ownership and verifies observable behavior. The [control registry](../rules/registry.md) links each requirement to implementation and regression tests.
 
 ## Architecture
 

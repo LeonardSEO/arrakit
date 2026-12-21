@@ -228,7 +228,7 @@ if (import.meta.main) {
   if (process.argv[2] === "--probe") await probe();
   else {
     const report = JSON.stringify(agentAudit(), null, 2) + "\n";
-    const path = "research/agent-audit.json";
+    const path = "tooling/policy/agent-audit.json";
     if (process.argv[2] === "--write") writeFileSync(path, report);
     else
       assert.ok(

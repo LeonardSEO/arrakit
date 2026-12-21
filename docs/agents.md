@@ -30,7 +30,7 @@ In a full checkout, `pnpm agents:link` creates Claude and OpenCode links to the 
 
 ## Audit and overlaps
 
-Run `node tooling/agent-audit.js` to check the [audit](../research/agent-audit.json). After a reviewed upstream change, regenerate with `node tooling/agent-audit.js --write` and inspect the diff. The automated test compares the inventory against the skill lock.
+Run `node tooling/agent-audit.js` to check the [audit](../tooling/policy/agent-audit.json). After a reviewed upstream change, regenerate with `node tooling/agent-audit.js --write` and inspect the diff. The automated test compares the inventory against the skill lock.
 
 - The 83 entry files comprise 63 manual invocation hints, 17 using host defaults and three dormant Benny references. One default entry also has a hidden hint. Providers may interpret these fields differently. Keep high-impact workflows such as setup and automation explicit.
 - No unresolved relative Markdown links were found by the inventory scanner. Fenced examples, prose references and external URLs are outside that check.

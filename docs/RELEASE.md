@@ -1,23 +1,27 @@
-# Release checklist
+# Release checks
 
-Local evidence can be reproduced from the [start instructions](../README.md). Local archives do not establish registry availability or a hosted release.
+## From a clean source checkout
 
-| Acceptance item | Evidence and remaining work |
-|---|---|
-| Five research categories | [Findings](../research/findings.md) cover all five. Recheck the [reviewed source snapshot](audit/pstack-coverage.md) and uncertain attributions. |
-| Traceable rules | [Policy groups](../research/rules) and [effective settings](../research/rules/effective.json) distinguish upstream evidence from local decisions. Check catalog drift with pnpm integrity. Review any new control independently. |
-| License review | [Notices](../THIRD_PARTY_NOTICES.md) and [dependency metadata](../research/dependency-licenses.json) cover local inputs. Recheck final redistribution terms, including bundled assets, on the release target. Two local-only skills are excluded. |
-| Single-command project | Local generator and packed offline consumer via pnpm smoke. Validate registry installation after publication is authorized. |
-| Isolated features | Run pnpm feature:create with a new slug. Discovery requires no registry edits. |
-| Automatic boundary detection | Run pnpm check. The packed consumer also tests an indirect dependency through a bridge and a second writer. Static limits are [documented](architecture/README.md). |
-| Lint fixtures | [Rule fixtures](../tooling/tests/lint.test.js) and [typed checks](../tooling/tests/policy.test.js) exercise accepted and rejected examples. |
-| Recovery guidance | Inspect rule messages and the bad and good examples in the registry. Test recommendation quality with real agent tasks. |
-| Behavior | pnpm demo covers persistence, failures and concurrent responses with deterministic test data. API integration with a real service is outside this template. |
-| Visual evidence | pnpm verify:evidence and pnpm demo write screenshots, trace, MP4 and machine-readable assertions for desktop and mobile widths. No pixel baseline is approved. |
-| Independence from prompts | [Static comparison](../tooling/evals/README.md) runs with and without instruction files. |
-| Claude Code and Codex | Local discovery was checked. Independent end-to-end coding tasks with the same acceptance tests remain open. Check Cursor, OpenCode and T3 Code on supported hosts. |
-| Concurrent work | pnpm benchmark checks concurrent generator processes and same-name collisions. Real parallel agents and Git conflict rates remain unmeasured. |
-| Reproducible benchmarks | [Static measurements](../research/evaluations/static.json) and a local pilot are available. Use the frozen starts and independently graded tasks with authorized host adapters. The agent study remains unrun. |
-| CI and installation | [Workflow](../.github/workflows/quality.yml), local smoke test and instructions are present. Review hosted execution, branch protection, reviewer ownership and clean installs for each release. Confirm namespace rights before any registry publication. |
+Use the pinned Node and pnpm versions. Install Chromium and FFmpeg for the browser checks. Run these commands from the repository root.
 
-Run the [independent acceptance procedure](decisions/0003-trust.md) before publishing. Release preflight depends on the acceptance and package checks. Keep template fixtures under tooling/fixtures and the planner outside distribution. Adding one to the shipped application would change the empty starting state. Generate archives from the reviewed file list and skill lock. Never include local artifacts, credentials or ignored skill directories in a release.
+```sh
+pnpm install --frozen-lockfile
+pnpm browser:install
+pnpm maintainer:check
+pnpm build
+pnpm verify:evidence
+pnpm demo
+pnpm test:distribution
+node examples/planner/check.js
+pnpm accept examples/planner/dist planner
+```
+
+The [control registry](rules/registry.md) binds 35 requirements to code, tests, decisions and resolved settings. Changes to tests, protected paths, exceptions and policies require [independent review](decisions/0003-trust.md). Check the [dependency inventory](licenses/dependencies.json), [third-party notices](../THIRD_PARTY_NOTICES.md), skill licenses and pinned revisions. Run Gitleaks and inspect both the npm file lists and nested starter payloads.
+
+## Starter distribution
+
+[The allowlist](../tooling/distribution.json) selects shared files and explicit application overrides under `starter/`. It also includes the pinned, licensed skills. A generated app uses stable registry packages. When upgrading those dependencies, choose versions already available from npm, regenerate the separate lock with `pnpm --dir starter install --lockfile-only`, and review the effective compiler and lint catalog. Publish prerequisite packages before depending on them. Never use prerelease workspace links in a generated project.
+
+The distribution test fetches the locked packages before an offline installation. It verifies both archives, an empty app, generation, adoption and intentional failures. CI repeats this process on a clean runner. The project-specific review list starts empty. Configure it on the trusted base before opening protected pull requests.
+
+Follow the [publishing procedure](../.github/npm-publishing.md) for a separately authorized release. Verify registry integrity, provenance and a fresh install after publication. Use the [benchmark protocol](../benchmarks/README.md) to report performance with its original inputs and limitations.
