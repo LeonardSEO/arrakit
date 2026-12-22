@@ -66,7 +66,7 @@ function responseOK(entry) {
   return (
     entry &&
     typeof entry.path === "string" &&
-    /^\/api\/[a-zA-Z0-9_/-]+$/.test(entry.path) &&
+    /^\/api\/[a-zA-Z0-9_/-]+(?:\?[\w.~%&=+:,-]+)?$/.test(entry.path) &&
     Object.hasOwn(entry, "body") &&
     (entry.method === undefined ||
       ["GET", "POST", "PUT", "PATCH", "DELETE"].includes(entry.method)) &&
@@ -123,7 +123,7 @@ export function validateMap(map) {
   }
   return map;
 }
-const observations = [
+export const observations = [
   "checked",
   "count",
   "stored",
@@ -176,12 +176,12 @@ export function assertScenario(map, interactive) {
       map.id + " needs an observable result after the last action or reload, beyond its page title",
     );
 }
-export function maps(src) {
+export function maps(src, only) {
   const titles = new Set();
   const dir = resolve(src, "features");
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { withFileTypes: true })
-    .filter((e) => e.isDirectory())
+    .filter((e) => e.isDirectory() && (only === undefined || e.name === only))
     .map(({ name: id }) => {
       if (!featureId.test(id)) throw Error("Use a lowercase feature slug instead of " + id);
       for (const name of ["entrypoint.ts", "view.tsx", "verification.json"]) {
@@ -313,12 +313,37 @@ export function audit(
       );
     }
     const own = location.match(/^features\/([^/]+)\/owner\.ts$/)?.[1];
-    function dependency(spec, node) {
+    const declared = new Set();
+    function collectBindings(node) {
+      if (
+        (ts.isVariableDeclaration(node) ||
+          ts.isParameter(node) ||
+          ts.isBindingElement(node) ||
+          ts.isImportSpecifier(node) ||
+          ts.isImportClause(node) ||
+          ts.isNamespaceImport(node) ||
+          ts.isFunctionDeclaration(node)) &&
+        node.name &&
+        ts.isIdentifier(node.name)
+      )
+        declared.add(node.name.text);
+      ts.forEachChild(node, collectBindings);
+    }
+    if (/cookieStore|caches/.test(tree.text)) collectBindings(tree);
+    function sharedBrowserStore(node) {
+      if (!ts.isPropertyAccessExpression(node)) return false;
+      const owner = node.expression.getText();
+      const { text: name } = node.name;
+      if (name === "cookie") return /^(?:(?:window|globalThis|self)\.)?document$/.test(owner);
+      if (["window", "globalThis", "self"].includes(owner))
+        return ["cookieStore", "caches"].includes(name);
+      return ["cookieStore", "caches"].includes(owner) && !declared.has(owner);
+    }
+    function dependency(spec, node, name = spec?.text) {
       if (!spec || !ts.isStringLiteralLike(spec)) {
         issue("boundary", path + " use a static import path", node.getText());
         return;
       }
-      const name = spec.text;
       const resolved = ts.resolveModuleName(name.split("?")[0], file, options, ts.sys)
         .resolvedModule?.resolvedFileName;
       if (
@@ -396,6 +421,25 @@ export function audit(
         file !== resolve(src, "app/main.tsx")
       )
         issue("boundary", path + " keep discovery in the app root");
+      if (
+        ts.isNewExpression(node) &&
+        node.expression.getText() === "URL" &&
+        node.arguments?.[1]?.getText() === "import.meta.url"
+      ) {
+        const [asset] = node.arguments;
+        if (
+          ts.isStringLiteralLike(asset) &&
+          code.test(asset.text) &&
+          !/^[a-z]+:|^\//i.test(asset.text)
+        )
+          dependency(asset, node, asset.text.startsWith(".") ? asset.text : "./" + asset.text);
+      }
+      if (!location.startsWith("platform/adapters/") && sharedBrowserStore(node))
+        issue(
+          "single-writer",
+          path + " move cookie and Cache API access into platform/adapters",
+          node.parent.getText(),
+        );
       if (storageAccess(node)) {
         const storage =
           ts.isPropertyAccessExpression(node.parent) && node.parent.name === node
@@ -557,6 +601,8 @@ export function audit(
   }
   return errors;
 }
+if (import.meta.main === undefined)
+  throw Error("Arrakit needs Node.js 22.22+ or 24.2+. This is " + process.version);
 if (import.meta.main) {
   const errors = audit();
   for (const e of errors) console.error("arrakit/" + e.rule, e.detail);

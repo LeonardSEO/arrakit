@@ -16,7 +16,7 @@
     },
     "apps/web": {
       "entry": [
-        "src/{app/main.tsx,features/*/entrypoint.ts,features/*/view.tsx,features/*/tests/*.test.ts}"
+        "src/{app/main.tsx,features/*/entrypoint.ts,features/*/view.tsx,features/**/*.{test,spec}.{ts,tsx}}"
       ],
       "project": [
         "src/**/*.{ts,tsx}"

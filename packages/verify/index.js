@@ -9,14 +9,14 @@ import {
   writeSummary,
   checkFresh,
 } from "./evidence.js";
-import { runStep, assertObserved, inspectControls } from "./steps.js";
+import { runStep, alreadyTrue, assertObserved, inspectControls } from "./steps.js";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
-import { assertScenario, maps, validateMap } from "@arrakit/architecture";
+import { assertScenario, maps, observations, validateMap } from "@arrakit/architecture";
 import { build, preview } from "vite";
 import { join, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 
@@ -44,6 +44,19 @@ async function inspect(page, log) {
   assert.ok(
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     "Unexpected horizontal scroll",
+  );
+}
+
+async function requireChange(page, id, steps, index) {
+  const next = steps.slice(index + 1);
+  const leaves = next.findIndex(([op]) => op === "tab" || op === "profile");
+  const outcomes = (leaves < 0 ? next : next.slice(0, leaves)).filter(
+    ([op]) => op === "expect" || observations.includes(op),
+  );
+  if (!outcomes.length) return;
+  for (const step of outcomes) if (!(await alreadyTrue(page, id, step))) return;
+  throw Error(
+    "Every later check already passes before this action. Assert a result that the action changes",
   );
 }
 
@@ -114,6 +127,7 @@ async function verifyOne(browser, url, feature, assets, viewport, output, revisi
     checks: [],
     actions: [],
     errors: [],
+    notices: [],
     consoleErrors: [],
     networkErrors: [],
     accessibility: [],
@@ -160,10 +174,12 @@ async function verifyOne(browser, url, feature, assets, viewport, output, revisi
     if (id !== "_shell") assertScenario(feature, (await inspectControls(page, steps, log)) > 0);
     await inspect(page, log);
     if (revision.evidence) await capture(page, join(dir, "before.png"));
-    for (const step of steps) {
+    const lastAction = steps.findLastIndex(([op]) => ["click", "fill", "press"].includes(op));
+    for (const [index, step] of steps.entries()) {
       const [op, name] = step;
       const result = { step, passed: false };
       log.actions.push(result);
+      if (index === lastAction) await requireChange(page, id, steps, index);
       if (op === "respond") result.observed = await network.respond(name);
       else if (op === "tab" || op === "profile") {
         if (op === "profile") profile = name;
@@ -207,19 +223,25 @@ async function verifyOne(browser, url, feature, assets, viewport, output, revisi
           try {
             const video = item.video();
             assert.ok(video, "Missing recording");
-            const file =
-              name === "main" && tab === "main" ? "demonstration.mp4" : name + "." + tab + ".mp4";
-            execFileSync("ffmpeg", [
-              "-loglevel",
-              "error",
-              "-i",
-              await video.path(),
-              "-pix_fmt",
-              "yuv420p",
-              "-movflags",
-              "+faststart",
-              join(dir, file),
-            ]);
+            const file = name === "main" && tab === "main" ? "demonstration" : name + "." + tab;
+            const recording = await video.path();
+            try {
+              execFileSync("ffmpeg", [
+                "-loglevel",
+                "error",
+                "-i",
+                recording,
+                "-pix_fmt",
+                "yuv420p",
+                "-movflags",
+                "+faststart",
+                join(dir, file + ".mp4"),
+              ]);
+            } catch (error) {
+              if (error.code !== "ENOENT") throw error;
+              renameSync(recording, join(dir, file + ".webm"));
+              log.notices.push("FFmpeg not found. Kept " + file + ".webm");
+            }
           } catch (error) {
             record(error);
           }
@@ -269,7 +291,7 @@ export async function verify({
   let browser, server;
   try {
     assert.ok(!!dist === !!map, "Specify both --dist and --map for standalone verification");
-    const all = map ? [validateMap(json(map))] : maps(join(root, "src"));
+    const all = map ? [validateMap(json(map))] : maps(join(root, "src"), feature);
     const tasks = (
       feature
         ? all.filter((m) => m.id === feature)
@@ -283,7 +305,10 @@ export async function verify({
       await build({ root, logLevel: "error", build: { manifest: true, outDir } });
       const manifest = json(join(outDir, ".vite/manifest.json"));
       assets = Object.fromEntries(
-        all.map((m) => [m.id, manifest["src/features/" + m.id + "/view.tsx"]?.file]),
+        Object.entries(manifest).flatMap(([source, { file }]) => {
+          const id = /^src\/features\/([^/]+)\/view\.tsx$/.exec(source)?.[1];
+          return id ? [[id, file]] : [];
+        }),
       );
     }
     browser = await chromium.launch();
@@ -347,6 +372,8 @@ export async function verify({
   if (!summary.passed) throw Error("Verification failed " + run + "\n" + summary.errors.join("\n"));
   return summary;
 }
+if (import.meta.main === undefined)
+  throw Error("Arrakit needs Node.js 22.22+ or 24.2+. This is " + process.version);
 if (import.meta.main) {
   const args = process.argv.slice(2);
   const options = {};

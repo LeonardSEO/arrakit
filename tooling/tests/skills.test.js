@@ -1,4 +1,4 @@
-import { assertDistributable } from "../distribution.js";
+import { assertDistributable, collect } from "../distribution.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { checkSkill } from "../skills.js";
@@ -72,4 +72,16 @@ test("distribution checks reject local files and unlicensed skill folders", () =
     ".agents/skills/architect/SKILL.md",
   ])
     assert.doesNotThrow(() => assertDistributable(name));
+});
+
+test("the starter leaves out the optional design collection and its lock entries", () => {
+  const files = collect(false);
+  const lock = JSON.parse(
+    Buffer.from(files.find(([name]) => name === "skills-lock.json")[1], "base64").toString(),
+  );
+  const optional = (path) => path.includes("skills/design-taste-frontend/");
+  assert.ok(!files.some(([name]) => optional(name)));
+  assert.ok(![...lock.skills, ...Object.keys(lock.files)].some(optional));
+  assert.equal(lock.skills.length, 82);
+  assert.ok(collect(true).some(([name]) => optional(name)));
 });

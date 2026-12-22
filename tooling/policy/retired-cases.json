@@ -1,0 +1,18 @@
+[
+  {
+    "case": "tooling/tests/resources.test.js → one request serves two subscribers and only the latest can commit",
+    "reason": "Moved to tooling/tests/resource.spec.ts so mutation testing covers packages/core/resource.js"
+  },
+  {
+    "case": "tooling/tests/resources.test.js → GET retries temporary failures only and validates external responses",
+    "reason": "Moved to tooling/tests/resource.spec.ts so mutation testing covers packages/core/resource.js"
+  },
+  {
+    "case": "tooling/tests/resources.test.js → failed refresh cannot overwrite newer data and a new mount loads again",
+    "reason": "Moved to tooling/tests/resource.spec.ts so mutation testing covers packages/core/resource.js"
+  },
+  {
+    "case": "tooling/tests/resources.test.js → GET limits retries and cancellation interrupts backoff",
+    "reason": "Moved to tooling/tests/resource.spec.ts so mutation testing covers packages/core/resource.js"
+  }
+]

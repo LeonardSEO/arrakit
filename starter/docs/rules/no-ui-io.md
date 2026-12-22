@@ -6,4 +6,4 @@ Keep timers, DOM and network calls outside views. Call an adapter from a feature
 |---|---|
 | `window.fetch("/orders")` | `await orders.list()` |
 
-No exemptions within the configured UI paths. No automatic fix. Moving effects, IO or explanatory text requires a semantic decision.
+The rule covers every `.tsx` file in a feature, its `ui/` folder and `shared/ui`. Tests are exempt. There are no other exemptions within these paths. No automatic fix. Moving effects, IO or explanatory text requires a semantic decision.

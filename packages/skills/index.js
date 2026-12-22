@@ -83,6 +83,8 @@ export function install(root, apply = false, names = []) {
   return applyPlan(root, apply, select(payload(), names));
 }
 
+if (import.meta.main === undefined)
+  throw Error("Arrakit needs Node.js 22.22+ or 24.2+. This is " + process.version);
 if (import.meta.main) {
   try {
     const { values } = parseArgs({

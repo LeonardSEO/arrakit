@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { stripVTControlCharacters } from "node:util";
 import { banner } from "../../packages/create-arrakit/banner.js";
@@ -50,4 +53,30 @@ test("invoking the generator without a target prints help without creating a pro
   assert.match(help, /npx create-arrakit my-app/);
   assert.match(help, /--no-install/);
   assert.doesNotMatch(help, /\x1b/);
+});
+
+test("a missing pnpm stops the generator before it writes files", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "arrakit-create-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const result = spawnSync(process.execPath, [resolve("packages/create-arrakit/index.js"), "app"], {
+    cwd: dir,
+    env: { ...process.env, PATH: dir },
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Install pnpm first/);
+  assert.ok(!existsSync(join(dir, "app")));
+});
+
+test("every command refuses a Node version without import.meta.main", () => {
+  for (const entry of readdirSync("packages", { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const dir = "packages/" + entry.name + "/";
+    if (!JSON.parse(readFileSync(dir + "package.json", "utf8")).bin) continue;
+    const old = readFileSync(dir + "index.js", "utf8")
+      .match(/^if \(import\.meta\.main === undefined\)\n.*;$/m)?.[0]
+      .replace("import.meta.main", "undefined");
+    assert.ok(old, dir + " needs the Node version guard");
+    assert.throws(() => Function(old)(), /needs Node\.js/);
+  }
 });

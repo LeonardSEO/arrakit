@@ -25,6 +25,19 @@ export function create(path) {
   return dest;
 }
 
+function pnpm(args, options) {
+  const windows = process.platform === "win32";
+  execFileSync(windows ? "pnpm.cmd" : "pnpm", args, { ...options, shell: windows });
+}
+function requirePnpm() {
+  try {
+    pnpm(["--version"], { stdio: "ignore" });
+  } catch (cause) {
+    if (cause.code === "ENOENT" || process.platform === "win32")
+      throw Error("Install pnpm first (npm install -g pnpm) or pass --no-install", { cause });
+  }
+}
+
 async function main(args) {
   const [target, option] = args;
   const help = args.length === 0 || (args.length === 1 && ["--help", "-h"].includes(target));
@@ -42,14 +55,21 @@ async function main(args) {
     console.log("  --no-install   Skip dependency installation.\n");
     return;
   }
+  if (!option) requirePnpm();
   const cwd = create(target);
   if (!option) {
     if (terminal) console.log("  Installing dependencies with pnpm…");
-    execFileSync(
-      process.platform === "win32" ? "pnpm.cmd" : "pnpm",
-      ["install", "--frozen-lockfile", ...(terminal ? ["--loglevel=warn"] : [])],
-      { cwd, stdio: "inherit", shell: process.platform === "win32" },
-    );
+    try {
+      pnpm(["install", "--frozen-lockfile", ...(terminal ? ["--loglevel=warn"] : [])], {
+        cwd,
+        stdio: "inherit",
+      });
+    } catch (cause) {
+      throw Error(
+        "Created " + cwd + " but its dependencies failed to install. Run pnpm install there.",
+        { cause },
+      );
+    }
   }
   if (!terminal) {
     console.log("Created " + cwd + ". Run pnpm check and pnpm dev there.");
@@ -65,6 +85,8 @@ async function main(args) {
   console.log(prompt + "pnpm dev\n");
 }
 
+if (import.meta.main === undefined)
+  throw Error("Arrakit needs Node.js 22.22+ or 24.2+. This is " + process.version);
 if (import.meta.main) {
   try {
     await main(process.argv.slice(2));

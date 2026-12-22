@@ -68,7 +68,7 @@ function origin(source, node) {
   }
   return node;
 }
-const effects = new Set(["useEffect", "useLayoutEffect"]);
+const effects = new Set(["useEffect", "useLayoutEffect", "useInsertionEffect"]);
 function key(source, node) {
   const property = node.property ?? node.key;
   if (!node.computed) return property?.name ?? property?.value;

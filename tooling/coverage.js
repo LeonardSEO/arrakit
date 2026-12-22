@@ -93,6 +93,24 @@ export function removedCases(file, before, after) {
     return false;
   });
 }
+const retirements = "tooling/policy/retired-cases.json";
+function retiredCases(git, ancestor) {
+  const [before, after] = [ancestor, "HEAD"].map((revision) =>
+    git("ls-tree", "-z", revision, "--", retirements)
+      ? JSON.parse(git("show", revision + ":" + retirements))
+      : [],
+  );
+  const known = new Set(before.map((entry) => JSON.stringify(entry)));
+  return new Set(
+    after
+      .filter((entry) => !known.has(JSON.stringify(entry)))
+      .map((entry) => {
+        if (![entry.case, entry.reason].every((v) => typeof v === "string" && v.trim()))
+          throw Error("Give each entry in " + retirements + " a case and a reason");
+        return entry.case;
+      }),
+  );
+}
 export function reviewDiff(base, root = process.cwd()) {
   if (!/^[a-f0-9]{40}$/.test(base)) throw Error("BASE_SHA must be a full Git commit ID");
   const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" });
@@ -123,10 +141,14 @@ export function reviewDiff(base, root = process.cwd()) {
     ))
       lost.push(file + " → " + name);
   }
-  if (lost.length)
+  const retired = lost.length ? retiredCases(git, ancestor) : new Set();
+  const missing = lost.filter((name) => !retired.has(name));
+  if (missing.length)
     throw Error(
-      "Restore removed tests or postconditions. Review intentional contract changes separately.\n" +
-        lost.join("\n"),
+      "Restore removed tests or postconditions. For an intentional change add {case, reason} to " +
+        retirements +
+        " in this pull request.\n" +
+        missing.join("\n"),
     );
   return paths.filter(protectedPath);
 }

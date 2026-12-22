@@ -27,6 +27,12 @@ For a reference list with localStorage, a memory adapter, contract tests and a b
 
 ## Before your first pull request
 
-Set your own owners in `.github/CODEOWNERS` and eligible reviewer logins in `.github/control-reviewers.json` on the base branch. With an empty list only an independent administrator of this repository may approve, as verified through GitHub. An explicit list replaces that fallback. Require quality and review checks on the host. See [independent acceptance](https://github.com/LeonardSEO/arrakit/blob/main/docs/decisions/0003-trust.md) before adding your own suite. Keep sensitive data out of [browser evidence](docs/verification.md).
+Set your own owners in `.github/CODEOWNERS` and eligible reviewer logins in `.github/control-reviewers.json` on the base branch. With an empty list only an independent administrator of this repository may approve, as verified through GitHub. An explicit list replaces that fallback. If you work alone, commit `{"mode":"solo"}` there to let administrators change protected paths without a second reviewer.
+
+When you intentionally rename a test or change an expected result, CI reports the old name. Add it to `tooling/policy/retired-cases.json` in the same pull request, for example `[{"case":"path/to/file → old name","reason":"New wording"}]`.
+
+Add your own skills in new folders under `.agents/skills`. The bundled ones stay locked.
+
+Require quality and review checks on the host. See [independent acceptance](https://github.com/LeonardSEO/arrakit/blob/main/docs/decisions/0003-trust.md) before adding your own suite. Keep sensitive data out of [browser evidence](docs/verification.md).
 
 Retain the [license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) when redistributing.

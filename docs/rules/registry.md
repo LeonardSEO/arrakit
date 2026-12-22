@@ -10,7 +10,7 @@ The validator checks local files, heading fragments, test and implementation mar
 
 Maintainers validate this registry and replay its regressions with `pnpm maintainer:check`. The starter checks its own effective lint and compiler settings with `pnpm integrity`. Run browser scenarios separately. Packed consumer checks require a local pack and smoke run. The separate planner and its independent acceptance exercise belong to the Arrakit source checkout.
 
-The review job uses the reviewer list on the trusted base branch. Configure eligible maintainers in `.github/control-reviewers.json` when adopting the starter. A protected change without an eligible approval fails the review job. Protect the base branch and require the job in the host settings for merge enforcement. A passing local check gives no assurance about hosted settings.
+The review job uses the reviewer list on the trusted base branch. Configure eligible maintainers in `.github/control-reviewers.json` when adopting the starter. A sole maintainer can choose solo mode there. Otherwise a protected change without an eligible approval fails the review job. Protect the base branch and require the job in the host settings for merge enforcement. A passing local check gives no assurance about hosted settings.
 
 ## Regression review
 
@@ -248,7 +248,7 @@ Replace product comments with enforceable intent. An obsolete comment instructs 
 
 Keep browser IO, timers and document access outside views. A view schedules work that outlives the screen. An operation can own cancellation and cleanup across repeated user actions.
 
-- **Scope** `apps/web/src/features/*/view.tsx`, `apps/web/src/features/*/ui/**`, `apps/web/src/shared/ui/**`
+- **Scope** `apps/web/src/features/**/*.tsx`, `apps/web/src/features/*/ui/**`, `apps/web/src/shared/ui/**`
 - **Exceptions** None
 - **Avoid** `window.fetch("/orders")`
 - **Prefer** `await orders.list()`

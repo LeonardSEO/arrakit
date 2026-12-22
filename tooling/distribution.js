@@ -40,11 +40,25 @@ export function assertDistributable(name) {
   )
     throw Error("Unsafe package path " + name);
 }
+const optionalSkills = ["design-taste-frontend"];
+const required = (path) =>
+  !optionalSkills.some((name) => path.startsWith(".agents/skills/" + name + "/"));
+function starterLock(lock) {
+  return {
+    ...lock,
+    extensions: lock.extensions.map((source) => ({
+      ...source,
+      skills: source.skills.filter((name) => !optionalSkills.includes(name)),
+    })),
+    skills: lock.skills.filter(required),
+    files: Object.fromEntries(Object.entries(lock.files).filter(([path]) => required(path))),
+  };
+}
 export function collect(skillsOnly) {
   const names = JSON.parse(readFileSync(join(root, "tooling/distribution.json"), "utf8"));
-  const skills = Object.keys(
-    JSON.parse(readFileSync(join(root, "skills-lock.json"), "utf8")).files,
-  );
+  const complete = JSON.parse(readFileSync(join(root, "skills-lock.json"), "utf8"));
+  const lock = skillsOnly ? complete : starterLock(complete);
+  const skills = Object.keys(lock.files);
   const files = skills.map((name) => {
     if (!name.startsWith(".agents/")) throw Error("Unexpected skill path " + name);
     return [name, name];
@@ -64,6 +78,10 @@ export function collect(skillsOnly) {
       stat = lstatSync(file);
     if (!stat.isFile() || realpathSync(file) !== file)
       throw Error("Expected a regular file " + source);
-    return [name, readFileSync(file).toString("base64"), stat.mode & 0o111 ? 0o755 : 0o644];
+    const data =
+      name === "skills-lock.json" && !skillsOnly
+        ? Buffer.from(JSON.stringify(lock, null, 2) + "\n")
+        : readFileSync(file);
+    return [name, data.toString("base64"), stat.mode & 0o111 ? 0o755 : 0o644];
   });
 }

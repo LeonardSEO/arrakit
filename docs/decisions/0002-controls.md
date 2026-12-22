@@ -8,15 +8,15 @@ A platform directory alone cannot establish that an effect is justified. The pro
 
 ## Regression detection
 
-A test-file count misses a removed test inside a surviving file. The pull request check compares the multiset of declared test titles and persisted map postconditions at the merge base with HEAD. Detect disabled modifiers through syntax, including common aliases. Treat changing a title or removing a postcondition as a contract change. The gate cannot establish that an unchanged title still exercises the same behavior. Review bodies independently. Dynamically assembled suites, renamed files and assertions inside a test need special attention.
+A test-file count misses a removed test inside a surviving file. The pull request check compares the multiset of declared test titles and persisted map postconditions at the merge base with HEAD. Detect disabled modifiers through syntax, including common aliases. Treat changing a title or removing a postcondition as a contract change. Approve an intentional one by adding its reported name and a reason to tooling/policy/retired-cases.json in the same pull request. Entries already on the base branch do not count again. The file is a protected path. The gate cannot establish that an unchanged title still exercises the same behavior. Review bodies independently. Dynamically assembled suites, renamed files and assertions inside a test need special attention.
 
 ## Runtime
 
-A heading is enough for the generated static stub. Once a visible input, button or equivalent supported control exists, require an action and a specific result after the final state-changing step. Controlled responses are numbered by request arrival. Keep old responses pending until newer data is visible to test a real ordering hazard without fixed sleeps. Accept mock data only from the same origin under /api/. Fail on extra requests, missing responses or duplicate deliveries. This test exercises the client. It cannot establish server-side correctness.
+A heading is enough for the generated static stub. Once a visible input, button or equivalent supported control exists, require an action and a specific result after the final state-changing step. The last click, fill or press must change at least one later check. The runner evaluates those checks before the action and fails if all of them already pass. Checks after a tab or profile switch are outside this comparison. Controlled responses are numbered by request arrival. Keep old responses pending until newer data is visible to test a real ordering hazard without fixed sleeps. Accept mock data only from the same origin under /api/. Fail on extra requests, missing responses or duplicate deliveries. This test exercises the client. It cannot establish server-side correctness.
 
 ## Compiler
 
-The production build collects React Compiler events under artifacts/compiler. Reject CompileSkip, CompileError and PipelineError. Require at least one CompileSuccess in the shell entry and in each bundled feature view. This is file-level evidence. A successful sibling component can satisfy the file check, so the count cannot establish coverage of every function. The packed consumer test inserts a compiler opt-out and expects the build to fail.
+The production build collects React Compiler events under artifacts/compiler. Reject CompileSkip, CompileError and PipelineError. Require a CompileSuccess in the shell entry and for the exact component each bundled feature view exports. A compiled sibling does not satisfy the view check. Other functions in the file are reported without being required. The packed consumer test inserts a compiler opt-out and expects the build to fail.
 
 ## Runner results
 

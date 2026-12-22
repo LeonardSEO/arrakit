@@ -15,9 +15,11 @@ export function protectedPath(path) {
 }
 
 export function requireApproval({ head, author, reviewers, reviews, isAdmin = () => false }) {
-  if (!head || !author || !Array.isArray(reviewers))
+  const solo = reviewers?.mode === "solo";
+  if (!head || !author || !(solo || Array.isArray(reviewers)))
     throw Error("Missing trusted revision, author or reviewer list");
-  const trusted = new Set(reviewers.map((login) => login.toLowerCase()));
+  if (solo && isAdmin(author)) return "solo";
+  const trusted = new Set((solo ? [] : reviewers).map((login) => login.toLowerCase()));
   const decisions = new Map();
   for (const { user, state, commit_id } of reviews) {
     if (
@@ -33,7 +35,7 @@ export function requireApproval({ head, author, reviewers, reviews, isAdmin = ()
   }
   if (![...decisions.values()].includes(true))
     throw Error(
-      "A different trusted reviewer must approve this exact revision. Re-run the review job after approval.",
+      'A different trusted reviewer must approve this exact revision. Re-run the review job after approval. A sole maintainer can set {"mode":"solo"} in .github/control-reviewers.json on the base branch.',
     );
 }
 
@@ -73,13 +75,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           "/collaborators/" +
           encodeURIComponent(login) +
           "/permission";
-        const permission = execFileSync("gh", ["api", path, "--jq", ".permission"], {
-          encoding: "utf8",
-        }).trim();
-        admins.set(login, permission === "admin");
+        try {
+          const permission = execFileSync("gh", ["api", path, "--jq", ".permission"], {
+            encoding: "utf8",
+          }).trim();
+          admins.set(login, permission === "admin");
+        } catch {
+          admins.set(login, false);
+        }
       }
       return admins.get(login);
     }
-    requireApproval({ head, author: pr.user.login, reviewers, reviews, isAdmin });
+    if (requireApproval({ head, author: pr.user.login, reviewers, reviews, isAdmin }) === "solo")
+      console.log("Solo mode. An administrator changed these paths without independent review.");
   }
 }

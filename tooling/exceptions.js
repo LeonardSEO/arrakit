@@ -62,7 +62,10 @@ export function validateAdapters(
       Array.isArray(apis) &&
         apis.length &&
         new Set(apis).size === apis.length &&
-        apis.every((api) => ["useEffect", "useLayoutEffect"].includes(api) && calls.has(api)),
+        apis.every(
+          (api) =>
+            ["useEffect", "useLayoutEffect", "useInsertionEffect"].includes(api) && calls.has(api),
+        ),
       "Unused or invalid exception " + file,
     );
   }

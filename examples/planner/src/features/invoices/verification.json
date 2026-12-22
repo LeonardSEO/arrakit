@@ -49,7 +49,8 @@
         ["expect", "Invoice saved."],
         ["reload"],
         ["fill", "Search", "INV-4900"],
-        ["expect", "€900.00"]
+        ["expect", "€900.00"],
+        ["hidden", "INV-4812"]
       ]
     },
     {

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { cases, removedCases, reviewDiff } from "../coverage.js";
@@ -89,6 +89,21 @@ test("compare Git revisions in an isolated repository, including changes inside 
     assert.deepEqual(reviewDiff(base, root), [file]);
     revision('it("save",fn);it("edit",fn)');
     assert.throws(() => reviewDiff(base, root), /invoice.test.ts → load/);
+    const record = "tooling/policy/retired-cases.json";
+    mkdirSync(join(root, "tooling/policy"), { recursive: true });
+    const retire = (reason) => {
+      writeFileSync(join(root, record), JSON.stringify([{ case: file + " → load", reason }]));
+      git("add", record);
+      return revision('it("save",fn);it("edit",fn);' + reason);
+    };
+    retire(" ");
+    assert.throws(() => reviewDiff(base, root), /case and a reason/);
+    retire("replaced");
+    assert.deepEqual(reviewDiff(base, root), [file, record]);
+    revision('it("save",fn);it("edit",fn);it("load",fn)');
+    const restored = git("rev-parse", "HEAD");
+    revision('it("save",fn);it("edit",fn)');
+    assert.throws(() => reviewDiff(restored, root), /→ load/);
   } finally {
     Object.assign(process.env, Object.fromEntries(previous));
   }

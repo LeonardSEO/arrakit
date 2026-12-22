@@ -1,6 +1,6 @@
 # Verify one behavior at a time
 
-Run `pnpm verify` for the starter shell and every discovered feature. Use `pnpm verify:feature orders` after adding an orders feature. `pnpm verify:evidence` also records media. Install the matching Playwright Chromium build with `pnpm browser:install` and provide FFmpeg on PATH for media. Use synthetic data throughout. Traces may contain form inputs, DOM snapshots and responses.
+Run `pnpm verify` for the starter shell and every discovered feature. Use `pnpm verify:feature orders` after adding an orders feature. `pnpm verify:evidence` also records media. Install the matching Playwright Chromium build with `pnpm browser:install` and provide FFmpeg on PATH for MP4 files. Recordings stay in WebM without it. Use synthetic data throughout. Traces may contain form inputs, DOM snapshots and responses.
 
 ## Use the verifier in an existing SPA
 
@@ -44,10 +44,10 @@ Keep the original `steps` as the default scenario. Each additional scenario has 
 ```
 
 - See [the base operations](architecture/README.md#verification-maps) for storage, click, press, fill, checked, reload and count. Label and text matching is exact.
-- Use `["enabled","Save",false]` for a named button. Use `["valid","Name",false]`, `["value","Name",""]` or `["focused","Name"]` for labelled fields. These read state when reached. Await a visible completion signal first for asynchronous changes.
-- Use `["url","/orders"]` to await navigation. `hidden` waits for text to disappear or be invisible. Pair it with a positive precondition or outcome to avoid checking a message that never existed.
+- Use `["enabled","Save",false]` for a named button. Use `["valid","Name",false]`, `["value","Name",""]` or `["focused","Name"]` for labelled fields. These checks, `count` and `stored` retry for up to five seconds.
+- Use `["url","/orders"]` to await navigation. `hidden` waits for text to disappear or be invisible. The last click, fill or press must change at least one check that follows it, up to the next tab or profile switch. A map whose later checks all pass beforehand fails.
 - `["tab","peer"]` opens or revisits a tab sharing browser storage. `["profile","guest"]` opens or revisits the main tab of an isolated browser context. New pages start on the feature route. Return with `["tab","main"]` or `["profile","main"]`. This demonstrates client isolation only.
-- Requests match the declared order across tabs and profiles. Release them in any order using one-based response numbers, exactly once each. Methods include GET by default, POST, PUT, PATCH and DELETE. Supply a JSON body and optionally a status in the 2xx, 4xx or 5xx range. For transport failure supply `abort: true` without status. Expected HTTP failures and transport errors are recorded against the intercepted request. Other failures and unrelated console errors fail verification.
+- Requests match the declared order across tabs and profiles. Release them in any order using one-based response numbers, exactly once each. Methods include GET by default, POST, PUT, PATCH and DELETE. A path may include a query string, such as `/api/orders?page=2`. Supply a JSON body and optionally a status in the 2xx, 4xx or 5xx range. For transport failure supply `abort: true` without status. Expected HTTP failures and transport errors are recorded against the intercepted request. Other failures and unrelated console errors fail verification.
 
 ## Read the evidence
 

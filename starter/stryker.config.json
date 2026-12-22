@@ -1,7 +1,7 @@
 {
   "mutate": [
     "apps/web/src/features/**/*.{ts,tsx}",
-    "!apps/web/src/**/*.test.{ts,tsx}"
+    "!apps/web/src/**/*.{test,spec}.{ts,tsx}"
   ],
   "testRunner": "vitest",
   "reporters": [

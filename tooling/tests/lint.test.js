@@ -83,3 +83,10 @@ test("approved adapter only", () => {
   ])
     assert.throws(() => preset("src", [{ ...adapters[0], file: invalid }]), /exact adapter/);
 });
+
+test("every component in a feature follows the UI rules, tests stay free", () => {
+  assert.ok(check("fetch('/')", "features/a/editor.tsx").length);
+  assert.deepEqual(check("fetch('/')", "features/a/service.ts"), []);
+  assert.deepEqual(check("fetch('/')", "features/a/tests/view.test.tsx"), []);
+  assert.ok(check("import {useInsertionEffect} from 'react'", "features/a/editor.tsx").length);
+});

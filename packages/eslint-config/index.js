@@ -11,7 +11,7 @@ export default function preset(root = "apps/web/src", adapters = []) {
       seen.has(file) ||
       !Array.isArray(apis) ||
       !apis.length ||
-      apis.some((api) => !["useEffect", "useLayoutEffect"].includes(api)) ||
+      apis.some((api) => !["useEffect", "useLayoutEffect", "useInsertionEffect"].includes(api)) ||
       typeof reason !== "string" ||
       !reason.trim()
     )
@@ -46,10 +46,11 @@ export default function preset(root = "apps/web/src", adapters = []) {
     },
     {
       files: [
-        root + "/features/*/view.tsx",
+        root + "/features/*/**/*.tsx",
         root + "/features/*/ui/**/*.{ts,tsx}",
         root + "/shared/ui/**/*.{ts,tsx}",
       ],
+      ignores: [root + "/**/tests/**", root + "/**/*.{test,spec}.{ts,tsx}"],
       rules: { "arrakit/no-ui-io": "error" },
     },
     {

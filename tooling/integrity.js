@@ -8,9 +8,12 @@ const read = (file) => readFileSync(file, "utf8");
 validateAdapters(JSON.parse(read("arrakit.adapters.json")));
 const expected = JSON.parse(read("skills-lock.json"));
 const current = inventory();
-assert.equal(current.skills.length, 83);
-assert.deepEqual(current.extensions, expected.extensions);
-for (const source of current.extensions) {
+const locked = new Set(expected.skills.map((file) => file.replace(/SKILL\.md$/, "")));
+const bundled = (file) =>
+  !/^\.agents\/skills\//.test(file) || locked.has(file.split("/").slice(0, 3).join("/") + "/");
+for (const source of expected.extensions) {
+  const pinned = current.extensions.find((entry) => entry.repository === source.repository);
+  assert.equal(source.commit, pinned?.commit, "Unexpected revision of " + source.repository);
   for (const name of source.skills) {
     const dir = ".agents/skills/" + name + "/";
     assert.ok(current.skills.includes(dir + "SKILL.md"), name);
@@ -22,16 +25,18 @@ for (const source of current.extensions) {
 }
 assert.equal(current.commit, expected.commit);
 assert.equal(current.repository, expected.repository);
-assert.equal(current.unresolvedRelativeLinks.length, 0);
-for (const key of new Set([...Object.keys(expected.files), ...Object.keys(current.files)])) {
+for (const key of new Set([
+  ...Object.keys(expected.files),
+  ...Object.keys(current.files).filter(bundled),
+])) {
   assert.deepEqual(current.files[key], expected.files[key], "Upstream drift in " + key);
 }
 assert.deepEqual(
-  current.unresolvedRelativeLinks,
+  current.unresolvedRelativeLinks.filter(({ file }) => bundled(file)),
   expected.unresolvedRelativeLinks,
   "Check relative links",
 );
-assert.deepEqual(current.skills, expected.skills);
+assert.deepEqual(current.skills.filter(bundled), expected.skills);
 assert.ok(current.files[".agents/LICENSE"] && current.files[".agents/LICENSE-cursor-team-kit"]);
 for (const adapter of ["CLAUDE.md", "opencode.json", ".cursor/rules/arrakit.mdc"])
   assert.ok(read(adapter).includes("AGENTS.md"));
@@ -52,4 +57,9 @@ if (base) {
   const protectedPaths = reviewDiff(base);
   if (protectedPaths.length) console.log("Independent review requested for", protectedPaths);
 }
-console.log(current.skills.length, "verified skills");
+console.log(
+  expected.skills.length,
+  "verified skills,",
+  current.skills.length - expected.skills.length,
+  "of your own",
+);

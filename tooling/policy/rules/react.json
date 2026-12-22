@@ -94,7 +94,7 @@
     },
     "enforcement": "eslint",
     "scope": [
-      "apps/web/src/features/*/view.tsx",
+      "apps/web/src/features/**/*.tsx",
       "apps/web/src/features/*/ui/**",
       "apps/web/src/shared/ui/**"
     ],

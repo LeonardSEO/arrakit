@@ -1,12 +1,5 @@
 import { execFileSync } from "node:child_process";
-import {
-  readdirSync,
-  appendFileSync,
-  realpathSync,
-  mkdirSync,
-  writeFileSync,
-  readFileSync,
-} from "node:fs";
+import { readdirSync, realpathSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import assert from "node:assert/strict";
 
@@ -40,9 +33,12 @@ function install(project, version, smokeTest) {
       JSON.stringify("file:" + relative(realpathSync(project), file).replaceAll("\\", "/"))
     );
   });
-  appendFileSync(
-    join(project, "pnpm-workspace.yaml"),
-    "\noverrides:\n" + overrides.join("\n") + "\n",
+  const workspace = join(project, "pnpm-workspace.yaml");
+  const settings = readFileSync(workspace, "utf8");
+  assert.match(settings, /^overrides:$/m);
+  writeFileSync(
+    workspace,
+    settings.replace(/^overrides:$/m, () => "overrides:\n" + overrides.join("\n")),
   );
   if (smokeTest) {
     run("install", "--lockfile-only", "--no-frozen-lockfile");

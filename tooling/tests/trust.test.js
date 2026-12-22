@@ -105,3 +105,21 @@ test("a shadowing parameter cannot keep a stale approval alive", () => {
     () => "import * as R from 'react';function useReal(){R.useEffect(fn,[])}",
   );
 });
+
+test("solo mode covers only an administrator's own changes", () => {
+  const request = {
+    head: "a",
+    author: "owner",
+    reviewers: { mode: "solo" },
+    reviews: [],
+    isAdmin: (login) => login === "owner",
+  };
+  assert.equal(requireApproval(request), "solo");
+  assert.throws(() => requireApproval({ ...request, author: "guest" }), /approve/);
+  requireApproval({
+    ...request,
+    author: "guest",
+    reviews: [{ user: { login: "owner", type: "User" }, state: "APPROVED", commit_id: "a" }],
+  });
+  assert.throws(() => requireApproval({ ...request, reviewers: { mode: "open" } }), /Missing/);
+});

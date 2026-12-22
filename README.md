@@ -24,7 +24,7 @@ Give two agents separate features. Each can add a route, UI and browser scenario
 
 ## Quickstart
 
-Use Node.js 22.24.0 and pnpm 10.34.6. Pick a new directory name. The generator installs the locked dependencies.
+Use Node.js 22.24.0 (22.22+ or 24.2+ also work) and pnpm 10.34.6. Pick a new directory name. The generator installs the locked dependencies.
 
 ```sh
 npx create-arrakit@latest my-app && cd my-app && pnpm dev
@@ -32,7 +32,7 @@ npx create-arrakit@latest my-app && cd my-app && pnpm dev
 
 Use a shell with `&&` (including PowerShell 7). If the directory exists, pick an unused name and run the entire chain again. This avoids starting a different app after a failed scaffold. Open the URL Vite prints. The home page is deliberately empty. You choose the first feature.
 
-Arrakit creates one private React application with its own lockfile, architecture checks and 83 agent skills. Package sources, the invoice planner, benchmarks and release tooling stay in this repository.
+Arrakit creates one private React application with its own lockfile, architecture checks and 82 agent skills. The large `design-taste-frontend` collection is optional. Add it with `npx @arrakit/skills@latest --skill design-taste-frontend --apply`. Package sources, the invoice planner, benchmarks and release tooling stay in this repository.
 
 ### Try a feature with storage
 
@@ -45,7 +45,7 @@ pnpm browser:install
 pnpm verify:feature orders
 ```
 
-The 0.4.0 development version adds a feature-local composition root, an injected repository, request deduplication, retry and a flow guide to `--data`. The [optional server reference](https://github.com/LeonardSEO/arrakit/tree/main/examples/ledger) stays outside the starter.
+`--data` adds a feature-local composition root, an injected repository, request deduplication, retry and a flow guide. The [optional server reference](https://github.com/LeonardSEO/arrakit/tree/main/examples/ledger) stays outside the starter.
 
 Open `/orders` to try the reference list. The generated test checks failed writes, retry, persistence after reload and duplicate prevention. Omit `--data` for an ordinary page. See [storage and import rules](https://github.com/LeonardSEO/arrakit/blob/main/docs/architecture/README.md#allowed-imports).
 
@@ -75,7 +75,7 @@ This recording comes from <code>pnpm verify:evidence --feature invoices</code> i
 
 The [verification map](https://github.com/LeonardSEO/arrakit/blob/main/tooling/fixtures/invoices/verification.json) describes the clicks, expected messages and stored value. Playwright runs the scenario at **390 and 1280 pixels**.
 
-Run the examples from a source checkout. They stay outside your application. Install FFmpeg on your PATH for MP4 output.
+Run the examples from a source checkout. They stay outside your application. Install FFmpeg on your PATH for MP4 output. Recordings stay in WebM without it.
 
 ```sh
 pnpm browser:install
@@ -167,12 +167,12 @@ See [rules and fixes](https://github.com/LeonardSEO/arrakit/blob/main/docs/rules
 
 ### Can I use this in an existing project?
 
-Yes. Set `arrakit_root` to the absolute path of this checkout. From your project, preview the proposed audit baseline first.
+Yes. From your project, preview the proposed audit baseline first.
 
 ```sh
-node "$arrakit_root/packages/cli/index.js" init --dry-run
-node "$arrakit_root/packages/cli/index.js" init --apply
-node "$arrakit_root/packages/cli/index.js" audit --json
+npx @arrakit/cli@latest init --dry-run
+npx @arrakit/cli@latest init --apply
+npx @arrakit/cli@latest audit --json
 ```
 
 Review `.arrakit.json` before tracking it. See [migration and rollback](https://github.com/LeonardSEO/arrakit/blob/main/docs/migration.md) for additional layouts. It keeps existing ESLint and package configuration intact. Review resolved fingerprints before removing them from the baseline.
@@ -191,7 +191,7 @@ No. The checks run locally without model credentials. [AGENTS.md](https://github
 
 ### Can I install just the skills?
 
-Run `node "$arrakit_root/packages/skills/index.js"` in the target project to preview the files. Add `--apply` to install. Conflicts stop installation. To roll back, remove only newly created files after checking for local edits. The [notices](https://github.com/LeonardSEO/arrakit/blob/main/THIRD_PARTY_NOTICES.md) list the sources and exclusions.
+Run `npx @arrakit/skills@latest` in the target project to preview the files. Add `--apply` to install. Conflicts stop installation. To roll back, remove only newly created files after checking for local edits. The [notices](https://github.com/LeonardSEO/arrakit/blob/main/THIRD_PARTY_NOTICES.md) list the sources and exclusions.
 
 ### What does a passing check prove?
 

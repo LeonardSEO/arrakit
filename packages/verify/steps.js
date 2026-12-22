@@ -1,6 +1,43 @@
 import assert from "node:assert/strict";
 
-export async function runStep(page, id, [op, a, b]) {
+const stateChecks = new Set(["enabled", "focused", "valid", "value", "checked", "count", "stored"]);
+
+export async function runStep(page, id, step) {
+  if (!stateChecks.has(step[0])) return perform(page, id, step);
+  const deadline = Date.now() + 5000;
+  for (;;) {
+    const observed = await perform(page, id, step);
+    if (matches(step, observed) || Date.now() >= deadline) return observed;
+    await page.waitForTimeout(50);
+  }
+}
+
+function matches(step, observed) {
+  try {
+    assertObserved(step, observed);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function alreadyTrue(page, id, step) {
+  const [op, a] = step;
+  const text = page.getByText(a, { exact: true });
+  if (op === "expect") return (await text.count()) === 1 && (await text.isVisible());
+  if (op === "hidden") return !(await text.first().isVisible());
+  if (op === "url") return new URL(page.url()).pathname === a;
+  if (!["count", "stored"].includes(op)) {
+    const target =
+      op === "enabled"
+        ? page.getByRole("button", { name: a, exact: true })
+        : page.getByLabel(a, { exact: true });
+    if ((await target.count()) !== 1) return false;
+  }
+  return matches(step, await perform(page, id, step));
+}
+
+async function perform(page, id, [op, a, b]) {
   const exact = { exact: true };
   const label = () => page.getByLabel(a, exact);
   const text = () => page.getByText(a, exact);

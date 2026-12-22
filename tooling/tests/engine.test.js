@@ -187,6 +187,46 @@ if (process.env.ARRAKIT_BROWSER_TESTS === "1") {
       assert.ok(log.actions.every((step) => step.passed));
     }
   });
+  test("an action must change a later result", async (t) => {
+    const button = '<p>Stored locally</p><button onclick="void 0">Save</button>';
+    for (const outcome of [
+      ["expect", "Stored locally"],
+      ["hidden", "Could not svae"],
+      ["count", "button", 1],
+    ])
+      await assert.rejects(
+        verify(fixture(t, button, { steps: [["expect", "Orders"], ["click", "Save"], outcome] })),
+        /already passes before this action/,
+      );
+  });
+  test("state checks wait for asynchronous updates", async (t) => {
+    const f = fixture(
+      t,
+      "<button onclick=\"setTimeout(()=>document.querySelector('ul').innerHTML='<li>One</li>',300)\">Add</button><ul></ul>",
+      {
+        steps: [
+          ["expect", "Orders"],
+          ["click", "Add"],
+          ["count", "listitem", 1],
+        ],
+      },
+    );
+    assert.equal((await verify(f)).passed, true);
+  });
+  test("a missing FFmpeg keeps the WebM recording", async (t) => {
+    const f = fixture(t, "<p>Ready</p>", { steps: [["expect", "Ready"]] });
+    const path = process.env.PATH;
+    process.env.PATH = f.output;
+    let run;
+    try {
+      run = await verify({ ...f, evidence: true });
+    } finally {
+      process.env.PATH = path;
+    }
+    const log = read(join(f.output, run.results[0].path.replace("report.html", "assertions.json")));
+    assert.ok(log.files.includes("demonstration.webm"));
+    assert.equal(log.notices.length, 1);
+  });
   test("visual gate refuses missing baselines, compares fixtures, emits failure evidence", async (t) => {
     const f = fixture(t, "<p>Ready</p>", { steps: [["expect", "Ready"]] });
     const visual = join(f.output, "fixtures");

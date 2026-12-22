@@ -2728,7 +2728,6 @@
   {
     "name": "minimatch",
     "versions": [
-      "10.2.6",
       "11.0.19"
     ],
     "license": "BlueOak-1.0.0"
@@ -2982,7 +2981,7 @@
   {
     "name": "qs",
     "versions": [
-      "6.15.1"
+      "6.17.2"
     ],
     "license": "BSD-3-Clause"
   },

@@ -96,6 +96,9 @@ try {
   );
   await fetchStarter(project, pnpm);
   pnpm("install", "--offline", "--frozen-lockfile");
+  const ownSkill = join(project, ".agents/skills/team-rules/SKILL.md");
+  mkdirSync(join(ownSkill, ".."), { recursive: true });
+  writeFileSync(ownSkill, "---\nname: team-rules\ndescription: Local\n---\n\nUse our client.\n");
   pnpm("check");
   pnpm("build");
   pnpm("verify");

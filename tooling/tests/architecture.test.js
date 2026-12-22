@@ -235,3 +235,49 @@ test("data adoption checks core before writing a partial feature", (t) => {
   assert.equal(existsSync(join(root, src, "features/orders")), false);
   generate(root, "about");
 });
+
+test("worker URLs, cookies and the Cache API respect ownership", (t) => {
+  const { root, put, src } = project(t);
+  generate(root, "a");
+  generate(root, "b");
+  put(src + "features/b/private.ts", "export const value = 1");
+  put(src + "platform/adapters/session.ts", "export const read = () => document.cookie");
+  put(
+    src + "features/a/local.ts",
+    "const caches = new Map(); caches.get('x'); new URL('./logo.png', import.meta.url); new URL('https://example.com/a.js', import.meta.url)",
+  );
+  assert.deepEqual(audit(root), []);
+  put(
+    src + "features/a/use.ts",
+    "new Worker(new URL('../b/private.ts', import.meta.url)); document.cookie='b=1'; caches.open('b'); window.cookieStore.get('b')",
+  );
+  const rules = audit(root).map((e) => e.rule);
+  assert.equal(rules.filter((rule) => rule === "single-writer").length, 3);
+  assert.equal(rules.filter((rule) => rule === "boundary").length, 1);
+});
+test("selecting one feature ignores another feature's unfinished map", (t) => {
+  const { root, put, src } = project(t);
+  generate(root, "a");
+  generate(root, "b");
+  put(src + "features/b/verification.json", "{}");
+  assert.deepEqual(
+    maps(join(root, src), "a").map((map) => map.id),
+    ["a"],
+  );
+  assert.deepEqual(maps(join(root, src), "missing"), []);
+  assert.throws(() => maps(join(root, src)), /Repair/);
+});
+test("mocked API paths accept a query string on the same origin", () => {
+  const map = (path) => ({
+    id: "a",
+    title: "A",
+    steps: [
+      ["respond", 1],
+      ["expect", "B"],
+    ],
+    responses: [{ path, body: [] }],
+  });
+  assertScenario(map("/api/items?page=2&sort=name"), false);
+  for (const path of ["/items?page=2", "//api/items", "/api/items#x", "/api/items?a?b c"])
+    assert.throws(() => assertScenario(map(path), false), /declare/);
+});
