@@ -18,10 +18,7 @@ test("both direct clones and starter payloads leave reviewer choice to the owner
   const { readFileSync } = await import("node:fs");
   for (const dir of [".github", "starter/.github"]) {
     assert.doesNotMatch(readFileSync(dir + "/CODEOWNERS", "utf8"), /^[^#\n].*@LeonardSEO/im);
-    assert.ok(
-      !JSON.parse(readFileSync(dir + "/control-reviewers.json", "utf8")).some(
-        (login) => login.toLowerCase() === "leonardseo",
-      ),
-    );
+    assert.doesNotMatch(readFileSync(dir + "/control-reviewers.json", "utf8"), /leonardseo/i);
   }
+  assert.deepEqual(JSON.parse(readFileSync("starter/.github/control-reviewers.json", "utf8")), []);
 });
