@@ -14,7 +14,7 @@
     "@eslint/js": "^10.0.1",
     "@arrakit/eslint-plugin": "workspace:*",
     "eslint-plugin-react-hooks": "7.1.1",
-    "typescript-eslint": "8.76.0"
+    "typescript-eslint": "8.77.0"
   },
   "peerDependencies": {
     "eslint": "^10.0.0",
